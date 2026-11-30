@@ -306,7 +306,7 @@
  "Master's student — Artificial Intelligence for Industrial Applications, OTH Amberg-Weiden": "Masterstudent — Artificial Intelligence for Industrial Applications, OTH Amberg-Weiden",
  "Measures · Time intelligence": "Measures · Zeitintelligenz",
  "Merged": "Zusammengeführt",
- "Merged contributor to PyTorch, with active pull requests in pandas.": "Beitragender zu PyTorch mit übernommener Pull Request und aktiven Pull Requests in pandas.",
+ "Merged contributor to PyTorch, Matplotlib, with active pull requests in pandas.": "Beitragender zu PyTorch, Matplotlib mit übernommener Pull Request und aktiven Pull Requests in pandas.",
  "Model documentation for the Power BI edition of this dashboard — the star-schema CSVs, DAX measures,\n    business questions and page layout live in the": "Modelldokumentation für die Power-BI-Ausgabe dieses Dashboards — die Sternschema-CSVs, DAX-Measures,\n    Geschäftsfragen und das Seitenlayout liegen im",
  "Monday is the busiest day (15,701 orders), Saturday the quietest (10,555); ordering peaks at 16:00 and nearly stops between 03:00 and 05:00.": "Montag ist der geschäftigste Tag (15,701 Bestellungen), Samstag der ruhigste (10,555); das Bestellen spitzt sich um 16:00 zu und stoppt zwischen 03:00 und 05:00 fast.",
  "Money reconciles: payments across delivered orders total R$15,422,462 ≈ items R$13,221,498 + freight R$2,198,276 (within 0.02%); the small residual is source rounding and voucher bookkeeping, kept as-is.": "Das Geld geht auf: Zahlungen über gelieferte Bestellungen summieren sich auf R$15,422,462 ≈ Artikel R$13,221,498 + Fracht R$2,198,276 (innerhalb von 0.02%); der kleine Rest ist Quellen-Rundung und Gutschein-Buchhaltung, wie er ist belassen.",
