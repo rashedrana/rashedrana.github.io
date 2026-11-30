@@ -337,7 +337,7 @@
  "Per-capita emissions fall with the cleaner mix.": "Die Pro-Kopf-Emissionen fallen mit dem saubereren Mix.",
  "Period": "Zeitraum",
  "PivotTables · Reporting": "PivotTables · Berichtswesen",
- "Portfolio snapshot — every figure on this page comes from a real, published dataset.": "Portfolio auf einen Blick — jede Zahl auf dieser Seite stammt aus einem echten, veröffentlichten Datensatz.",
+ "Note: every figure on this page comes from a real, published dataset.": "Hinweis: Jede Zahl auf dieser Seite stammt aus einem echten, veröffentlichten Datensatz.",
  "Previous website": "Frühere Website",
  "Product category": "Produktkategorie",
  "Productivity — Germany": "Produktivität — Deutschland",
