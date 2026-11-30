@@ -648,6 +648,22 @@
     markActive();
   }
 
+  function flagEmojiWorks() {
+    try {
+      var c = document.createElement("canvas");
+      c.width = 32; c.height = 32;
+      var x = c.getContext("2d");
+      x.font = "28px serif";
+      x.fillText("\uD83C\uD83C\uDDE7", 0, 28);
+      var d = x.getImageData(0, 0, 32, 32).data;
+      for (var i = 0; i < d.length; i += 4) {
+        var r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+        if (a > 0 && ((r > 120 && g < 110 && b < 110) || (b > 90 && r < 110 && g < 110))) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function injectButtons() {
     if (document.getElementById("i18n-switch")) return;
     var style = document.createElement("style");
@@ -655,7 +671,8 @@
       "#i18n-switch{display:inline-flex;gap:4px;align-items:center;margin-left:12px;vertical-align:middle}" +
       "#i18n-switch.fixed{position:fixed;top:10px;right:10px;z-index:9999;margin-left:0;background:rgba(20,20,28,.85);padding:4px;border-radius:999px;backdrop-filter:blur(6px)}" +
       "#i18n-switch button{cursor:pointer;border:1px solid rgba(140,140,160,.45);background:transparent;color:inherit;font-size:13px;line-height:1;padding:5px 9px;border-radius:999px;opacity:.65}" +
-      "#i18n-switch button.on{opacity:1;border-color:#5e6ad2;background:rgba(94,106,210,.18);font-weight:600}";
+      "#i18n-switch button.on{opacity:1;border-color:#5e6ad2;background:rgba(94,106,210,.18);font-weight:600}" +
+      "#i18n-switch svg.flg{width:19px;height:13px;border-radius:2px;vertical-align:-2px}";
     document.head.appendChild(style);
     var box = document.createElement("span");
     box.id = "i18n-switch";
@@ -669,6 +686,16 @@
     document.getElementById("i18n-en").addEventListener("click", function () { setLang("en"); });
     document.getElementById("i18n-de").addEventListener("click", function () { setLang("de"); });
     markActive();
+    // Windows' emoji font contains no flags, so there the buttons would
+    // show plain "GB"/"DE" letters. Only where the flag emoji cannot
+    // render, swap in small SVG flags; phones and Macs keep the original
+    // emoji flags untouched.
+    if (!flagEmojiWorks()) {
+      var gb = '<svg class="flg" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#00247d"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>';
+      var de = '<svg class="flg" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="10" fill="#000"/><rect y="10" width="60" height="10" fill="#DD0000"/><rect y="20" width="60" height="10" fill="#FFCC00"/></svg>';
+      document.getElementById("i18n-en").innerHTML = gb + " EN";
+      document.getElementById("i18n-de").innerHTML = de + " DE";
+    }
   }
 
   function init() {
