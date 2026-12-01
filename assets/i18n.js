@@ -86,6 +86,7 @@
  "340 rows · country × year": "340 Zeilen · Land × Jahr",
  "36,897 fact rows": "36,897 Fakt-Zeilen",
  "36,897 rows": "36,897 Zeilen",
+ "315,977 rows": "315,977 Zeilen",
  "4 dimensions": "4 Dimensionen",
  "4 fact tables": "4 Fakttabellen",
  "4 rows · paper panel": "4 Zeilen · Panel der Arbeit",
