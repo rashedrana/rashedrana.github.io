@@ -153,6 +153,8 @@ footer{margin-top:96px;border-top:1px solid var(--hairline);padding:56px 0 48px}
 .rash-head .avatar{width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:13px}
 .rash-head .nm{font-weight:600;font-size:14px}
 .rash-head .st{font-size:12px;color:var(--ink-subtle)}
+#rashMin{margin-left:auto;background:none;border:none;color:var(--ink-subtle);cursor:pointer;padding:6px;display:flex;align-items:center;justify-content:center;border-radius:6px;flex:none}
+#rashMin:hover{color:var(--ink);background:var(--surface-2)}
 #rashMsgs{flex:1;overflow-y:auto;padding:14px 16px;font-size:14px;line-height:1.55}
 .msg{max-width:88%;padding:8px 12px;border-radius:8px;margin-bottom:8px}
 .msg.bot{background:var(--surface-2);color:var(--ink);border:1px solid var(--hairline)}
@@ -255,7 +257,7 @@ html[data-theme="light"] .theme-toggle .tt-knob .k-moon{display:none}
         <p class="sub">I'm Rashed Rana, a data analyst in Germany. I build interactive Power BI dashboards and data research that turn raw operational data into clear next steps.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="dashboards/">Portfolio</a>
-          <a class="btn btn-secondary" href="#papers">Read the research</a>
+          <a class="btn btn-secondary" href="#papers">Research Paper</a>
         </div>
         <p class="hero-note">Master's student — Artificial Intelligence for Industrial Applications, OTH Amberg-Weiden</p>
       </div>
@@ -441,6 +443,7 @@ html[data-theme="light"] .theme-toggle .tt-knob .k-moon{display:none}
   <div class="rash-head">
     <div class="avatar">R</div>
     <div><div class="nm">Rash</div><div class="st">Online — ask me about Rashed</div></div>
+    <button id="rashMin" type="button" aria-label="Minimize chat" title="Minimize"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
   </div>
   <div id="rashMsgs"></div>
   <div class="rash-chips">
@@ -534,6 +537,7 @@ document.querySelectorAll(".rash-chips button").forEach(function(b){
 <script>
 (function(){var b=document.getElementById('themeToggle');if(!b)return;
 b.addEventListener('click',function(){var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('site-theme',next);}catch(e){}});})();
+(function(){var p=document.getElementById('rashPanel'),m=document.getElementById('rashMin'),b2=document.getElementById('rashBtn');if(!p)return;function close(){p.classList.remove('open');}if(m){m.addEventListener('click',close);}document.addEventListener('click',function(e){if(p.classList.contains('open')&&!p.contains(e.target)&&!(b2&&b2.contains(e.target))){close();}});})();
 </script>
 </body>
 </html>
