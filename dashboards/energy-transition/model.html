@@ -97,32 +97,32 @@ footer a{color:var(--primary-hover)}
       <tr><th>Table</th><th>Grain</th><th style="text-align:right">Rows</th><th>Key columns &amp; contents</th></tr>
           <tr><td class="t">FactGeneration<span class="tag fact">Fact</span></td><td>country &times; year &times; source</td><td class="n">700</td><td>CountryKey, YearKey, SourceKey <span class='k'>(FKs)</span> &middot; Generation_TWh, Share_Pct</td></tr>
           <tr><td class="t">FactCountryYear<span class="tag fact">Fact</span></td><td>country &times; year</td><td class="n">100</td><td>CountryKey, YearKey <span class='k'>(FKs)</span> &middot; RenewableShare_Pct, CarbonIntensity_gCO2_kWh, CO2_PerCapita_t, TotalGeneration_TWh, ElectricityDemand_TWh</td></tr>
-          <tr><td class="t">FactGeneration_Full<span class="tag fact">Fact</span></td><td>country &times; year &times; source</td><td class="n">36,897</td><td><span class='k'>Full OWID extract &mdash; all 213 countries, same grain and columns as FactGeneration</span></td></tr>
-          <tr><td class="t">FactCountryYear_Full<span class="tag fact">Fact</span></td><td>country &times; year</td><td class="n">5,271</td><td><span class='k'>Full OWID extract &mdash; all 213 countries, same grain and columns as FactCountryYear</span></td></tr>
-          <tr><td class="t">DimCountry<span class="tag">Dim</span></td><td>country</td><td class="n">4</td><td>CountryKey <span class='k'>(PK)</span> &middot; Country, ISO_Code &mdash; Germany, France, Poland, Denmark</td></tr>
+          <tr><td class="t">FactGeneration_Full<span class="tag fact">Fact</span></td><td>country &times; year &times; source</td><td class="n">36,897</td><td><span class='k'>Full OWID extract: all 213 countries, same grain and columns as FactGeneration</span></td></tr>
+          <tr><td class="t">FactCountryYear_Full<span class="tag fact">Fact</span></td><td>country &times; year</td><td class="n">5,271</td><td><span class='k'>Full OWID extract: all 213 countries, same grain and columns as FactCountryYear</span></td></tr>
+          <tr><td class="t">DimCountry<span class="tag">Dim</span></td><td>country</td><td class="n">4</td><td>CountryKey <span class='k'>(PK)</span> &middot; Country, ISO_Code: Germany, France, Poland, Denmark</td></tr>
           <tr><td class="t">DimCountry_Full<span class="tag">Dim</span></td><td>country</td><td class="n">213</td><td>CountryKey <span class='k'>(PK)</span> &middot; every country in the OWID extract</td></tr>
-          <tr><td class="t">DimYear<span class="tag">Dim</span></td><td>year</td><td class="n">25</td><td>YearKey <span class='k'>(PK)</span> &middot; Year, Decade &mdash; 2000&ndash;2024</td></tr>
-          <tr><td class="t">DimSource<span class="tag">Dim</span></td><td>source</td><td class="n">7</td><td>SourceKey <span class='k'>(PK)</span> &middot; Source, Category, IsRenewable &mdash; Coal, Gas, Nuclear, Hydro, Wind, Solar, Other Renewables</td></tr>
+          <tr><td class="t">DimYear<span class="tag">Dim</span></td><td>year</td><td class="n">25</td><td>YearKey <span class='k'>(PK)</span> &middot; Year, Decade: 2000&ndash;2024</td></tr>
+          <tr><td class="t">DimSource<span class="tag">Dim</span></td><td>source</td><td class="n">7</td><td>SourceKey <span class='k'>(PK)</span> &middot; Source, Category, IsRenewable: Coal, Gas, Nuclear, Hydro, Wind, Solar, Other Renewables</td></tr>
     </table></div>
   </div>
 
   <div class="card">
     <h3>Structured &amp; unstructured data</h3>
     <div class="cols">
-      <div class="subbox"><h4>Structured data</h4><p>Our World in Data&rsquo;s energy and CO&#8322; datasets are a fully structured statistical panel &mdash; one row per country-year (and per source) with published numeric measures. The model keeps two sizes side by side: the paper&rsquo;s 4-country extract (100 country-years) and the full 213-country extract the report is built on.</p></div>
-      <div class="subbox"><h4>Unstructured data</h4><p>Fully structured source &mdash; no free text. The OWID datasets contain no comments, documents or other unstructured content, so no text processing was needed; every value in the model is a published numeric statistic.</p></div>
+      <div class="subbox"><h4>Structured data</h4><p>Our World in Data&rsquo;s energy and CO&#8322; datasets are a fully structured statistical panel: one row per country-year (and per source) with published numeric measures. The model keeps two sizes side by side: the paper&rsquo;s 4-country extract (100 country-years) and the full 213-country extract the report is built on.</p></div>
+      <div class="subbox"><h4>Unstructured data</h4><p>Fully structured source: no free text. The OWID datasets contain no comments, documents or other unstructured content, so no text processing was needed; every value in the model is a published numeric statistic.</p></div>
     </div>
   </div>
 
   <div class="card">
     <h3>How the data was cleaned</h3>
     <ul class="clean">
-      <li>&ldquo;Other Renewables&rdquo; is derived during data prep &mdash; total renewables &minus; (hydro + wind + solar), i.e. mostly bioenergy and geothermal &mdash; computed so the electricity mix stacks exactly to the published totals.</li><li>Two fact shapes share the conformed DimCountry and DimYear: source-level generation detail (FactGeneration) alongside country-year indicators that have no source dimension, such as carbon intensity and CO&#8322; per capita (FactCountryYear).</li><li>No gaps in the series used: the paper&rsquo;s extract is a complete 4 countries &times; 25 years (2000&ndash;2024).</li><li>The dashboard, the QUESTIONS answers and the research paper all read the same source file (<code>data/analysis_subset.csv</code> in the repo), so every number agrees across the three.</li>
+      <li>&ldquo;Other Renewables&rdquo; is derived during data prep: total renewables &minus; (hydro + wind + solar), i.e. mostly bioenergy and geothermal, computed so the electricity mix stacks exactly to the published totals.</li><li>Two fact shapes share the conformed DimCountry and DimYear: source-level generation detail (FactGeneration) alongside country-year indicators that have no source dimension, such as carbon intensity and CO&#8322; per capita (FactCountryYear).</li><li>No gaps in the series used: the paper&rsquo;s extract is a complete 4 countries &times; 25 years (2000&ndash;2024).</li><li>The dashboard, the QUESTIONS answers and the research paper all read the same source file (<code>data/analysis_subset.csv</code> in the repo), so every number agrees across the three.</li>
     </ul>
   </div>
 
   <footer>
-    Model documentation for the Power BI edition of this dashboard &mdash; the star-schema CSVs, DAX measures,
+    Model documentation for the Power BI edition of this dashboard: the star-schema CSVs, DAX measures,
     business questions and page layout live in the <a href="https://github.com/rashedrana/germany-renewable-energy-analysis" target="_blank" rel="noopener">GitHub project</a> under
     <code>dashboard/powerbi/</code>. Built by <strong>Rashed Rana</strong> &middot; <a href="index.html">Back to the dashboard</a>
   </footer>

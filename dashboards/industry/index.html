@@ -91,7 +91,7 @@ footer a{color:var(--accent)}
     <div class="links">
       <a href="model.html">Data Model</a>
       <a href="https://github.com/rashedrana/germany-industrial-transition" target="_blank" rel="noopener">GitHub Project</a>
-      <a href="https://github.com/rashedrana/germany-industrial-transition" target="_blank" rel="noopener">Research Paper (repo)</a>
+      <a href="https://github.com/rashedrana/germany-industrial-transition" target="_blank" rel="noopener">Research papers</a>
       <a href="https://rashedrana.github.io">Home</a>
     </div>
   </header>
@@ -134,7 +134,7 @@ footer a{color:var(--accent)}
       <div style="margin-bottom:8px" class="btnrow" id="trendToggles"></div>
       <div class="chartbox"><canvas id="trendChart"></canvas></div>
       <div class="statline" id="statTrend"></div>
-      <div class="note">Full 1991–2024 series by design, the year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
+      <div class="note">Full 1991–2024 series by design. The year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
     </div>
     <div class="panel">
       <h3 id="compareTitle">Manufacturing share by country: 2024</h3>
@@ -183,14 +183,14 @@ footer a{color:var(--accent)}
   <div class="panel">
     <h3>Q15 · Bump chart: how the league table moved (manufacturing share rank, 1991 · 2000 · 2010 · 2024)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
     <div class="bumpwrap" id="bumpChart"></div>
-    <div class="statline"><b>Stat:</b> ranked among the panel countries with data in that year (1991: 5 · 2000: 9 · 2010: 10 · 2024: 9). Germany starts on top, is passed by Japan by 2000 and by China by 2010, and holds #3 in 2024; the UK slides from #4 to last (#9), France from #5 to #8. <b>Takeaway:</b> the table was remade from the top, China entered the series in 2004 at 31.5% and never gave the lead back.</div>
+    <div class="statline"><b>Stat:</b> ranked among the panel countries with data in that year (1991: 5 · 2000: 9 · 2010: 10 · 2024: 9). Germany starts on top, is passed by Japan by 2000 and by China by 2010, and holds #3 in 2024; the UK slides from #4 to last (#9), France from #5 to #8. <b>Takeaway:</b> the table was remade from the top. China entered the series in 2004 at 31.5% and never gave the lead back.</div>
   </div>
 
   <div class="panel">
     <h3>Q16 · Heatmap: manufacturing share of GDP (%), panel countries × 1991–2024<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
     <div class="heat" id="heatMap"></div>
     <div class="legend"><span>7%</span><div class="grad"></div><span>32%</span><span style="margin-left:8px">Darker = higher share · hover a cell for the exact value · hatched = no data</span></div>
-    <div class="statline"><b>Stat:</b> China is the darkest row throughout (peak 32.0% in 2006; still the panel's highest at 24.8% in 2024). The 2009 crisis column pales visibly for the European rows, Germany 17.3%, Italy 13.7%, EU 13.8%, each at or near its row minimum. <b>Takeaway:</b> the whole panel faded since the 1990s; the UK row fades most steadily of all, 16.2% → 8.0% with no recovery column anywhere.</div>
+    <div class="statline"><b>Stat:</b> China is the darkest row throughout (peak 32.0% in 2006; still the panel's highest at 24.8% in 2024). The 2009 crisis column pales visibly for the European rows. Germany 17.3%, Italy 13.7%, EU 13.8%, each at or near its row minimum. <b>Takeaway:</b> the whole panel faded since the 1990s; the UK row fades most steadily of all, 16.2% → 8.0% with no recovery column anywhere.</div>
   </div>
 
   <div class="grid2b">
@@ -210,14 +210,14 @@ footer a{color:var(--accent)}
   <div class="panel">
     <h3>Q18 · Small multiples: the same story, ten shapes (manufacturing share 1991–2024, uniform 0–35% scale)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
     <div class="smgrid" id="smGrid"></div>
-    <div class="statline"><b>Stat:</b> ten different shapes, Germany, Italy and the EU drop steeply in the 1990s then plateau; France slides almost without pause; the UK's line is the steepest continuous descent; China arcs to a 2006 peak of 32.0%; Poland alone draws a U-turn, dipping to 14.1% in 2002 before recovering to 16.1% by 2024. <b>Takeaway:</b> the same transition did not happen ten times, each country has its own shape.</div>
+    <div class="statline"><b>Stat:</b> ten different shapes: Germany, Italy and the EU drop steeply in the 1990s then plateau; France slides almost without pause; the UK's line is the steepest continuous descent; China arcs to a 2006 peak of 32.0%; Poland alone draws a U-turn, dipping to 14.1% in 2002 before recovering to 16.1% by 2024. <b>Takeaway:</b> the same transition did not happen ten times. Each country has its own shape.</div>
   </div>
 
   <!-- ============ DATA SOURCE ============ -->
   <div class="panel">
     <h3>Data source</h3>
     <div class="srcgrid">
-      <div><b>World Bank, World Development Indicators (WDI)</b><br>
+      <div><b>World Bank: World Development Indicators (WDI)</b><br>
       <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener">databank.worldbank.org/source/world-development-indicators</a><br>
       Key series: manufacturing value added (% of GDP, NV.IND.MANF.ZS) and in constant 2015 US$ (NV.IND.MANF.KD), industry employment shares (SL.IND.EMPL.ZS), GDP per person employed (SL.GDP.PCAP.EM.KD) and high-tech exports (TX.VAL.TECH.MF.ZS).</div>
       <div><b>Coverage</b><br>
@@ -229,7 +229,7 @@ footer a{color:var(--accent)}
 
   <footer>
     Built by <strong>Rashed Rana</strong> as the interactive companion to the research paper
-    <em>“Still the Workshop of Europe? Germany's Industrial Transition, 1991–2024”</em>, the full analysis, SQL queries and paper live in the
+    <em>“Still the Workshop of Europe? Germany's Industrial Transition, 1991–2024”</em>. The full analysis, SQL queries and paper live in the
     <a href="https://github.com/rashedrana/germany-industrial-transition" target="_blank" rel="noopener">GitHub project</a>.
     This web edition mirrors the Power BI report (star-schema model, DAX measures and page layout in the repo under
     <code>dashboard/powerbi/</code>). Data: World Bank World Development Indicators, accessed 2026.
@@ -257,11 +257,16 @@ const yi = y => YEARS.indexOf(y);
 const S = c => DATA.series[c];
 const firstIdx = (arr) => arr.findIndex(v => v !== null && v !== undefined);
 
+/* language helpers (provided by assets/i18n.js) */
+function ctry(n){ return window.translateCountry ? window.translateCountry(n) : n; }
+function T(s){ return window.translateText ? window.translateText(s) : s; }
+function isDE(){ return window.siteLang ? window.siteLang() === "de" : false; }
+
 /* ---------- controls ---------- */
 const cb = document.getElementById("countryBtns");
 DATA.countries.forEach(c=>{
-  const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c;
-  b.onclick=()=>{ primary=c; cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.textContent===c)); refresh(); };
+  const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c; b.dataset.en=c;
+  b.onclick=()=>{ primary=c; cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.dataset.en===c)); refresh(); };
   cb.appendChild(b);
 });
 const tt = document.getElementById("trendToggles");
@@ -282,14 +287,14 @@ function kpiHTML(){
   const s=S(primary), i=yi(focusYear);
   function card(key, valFmt, unit, label, goodUp, pct){
     const arr=s[key], i0=firstIdx(arr);
-    if(i0<0 || arr[i]===null || arr[i]===undefined) return `<div class="kpi"><div><span class="v">—</span></div><div class="l">${label}, ${primary}, ${focusYear}: no data</div></div>`;
+    if(i0<0 || arr[i]===null || arr[i]===undefined) return `<div class="kpi"><div><span class="v">n/a</span></div><div class="l">${label}<br>${primary}, ${focusYear}: no data</div></div>`;
     const d = pct ? (arr[i]/arr[i0]-1)*100 : arr[i]-arr[i0];
     const up = d>0.05, dn = d<-0.05;
     const cls = !up && !dn ? "flat" : ((up && goodUp) || (dn && !goodUp) ? "up" : "dn");
     const arrow = up ? "▲" : dn ? "▼" : "■";
     const dv = (d>0?"+":"") + d.toFixed(1) + (pct?"%":"");
     const du = pct ? `% vs ${YEARS[i0]}` : `${unit==="%"?"pp":""} vs ${YEARS[i0]}`.trim();
-    return `<div class="kpi"><div><span class="v">${valFmt(arr[i])}</span> <span class="u">${unit}</span></div><div class="l">${label}, ${primary}, ${focusYear}</div><div class="d ${cls}">${arrow} ${dv} ${du}</div></div>`;
+    return `<div class="kpi"><div><span class="v">${valFmt(arr[i])}</span> <span class="u">${unit}</span></div><div class="l">${label}<br>${primary}, ${focusYear}</div><div class="d ${cls}">${arrow} ${dv} ${du}</div></div>`;
   }
   const f1 = v=>v.toFixed(1), f0 = v=>Math.round(v).toLocaleString("en-US");
   return [
@@ -306,7 +311,7 @@ function kpiHTML(){
 let trendChart, compareChart, empChart, ojChart, prodChart, htChart, crossChart;
 function drawTrend(){
   const ds = DATA.countries.filter(c=>trendOn[c]).map(c=>({
-    label:c, data:S(c)[metric], borderColor:CCOLORS[c], backgroundColor:CCOLORS[c],
+    label:ctry(c), data:S(c)[metric], borderColor:CCOLORS[c], backgroundColor:CCOLORS[c],
     borderWidth: c===primary?3:2, pointRadius:0, pointHoverRadius:4, tension:.25, spanGaps:true
   }));
   document.getElementById("trendTitle").textContent = METRICS[metric].label;
@@ -318,63 +323,63 @@ function drawTrend(){
       plugins:{legend:{position:"bottom"}}}});
 }
 function drawCompare(){
-  document.getElementById("compareTitle").textContent = `Manufacturing share by country, ${focusYear}`;
+  document.getElementById("compareTitle").textContent = `Manufacturing share by country: ${focusYear}`;
   const pairs = DATA.countries.map(c=>[c, S(c).manufShare[yi(focusYear)]]).filter(p=>p[1]!==null && p[1]!==undefined);
   if(compareChart) compareChart.destroy();
   compareChart = new Chart(document.getElementById("compareChart"), {type:"bar",
-    data:{labels:pairs.map(p=>p[0]), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>CCOLORS[p[0]]), borderRadius:6}]},
+    data:{labels:pairs.map(p=>ctry(p[0])), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>CCOLORS[p[0]]), borderRadius:6}]},
     options:{responsive:true, maintainAspectRatio:false,
-      scales:{y:{beginAtZero:true, title:{display:true, text:"% of GDP"}}, x:{grid:{display:false}}},
+      scales:{y:{beginAtZero:true, title:{display:true, text:T("% of GDP")}}, x:{grid:{display:false}}},
       plugins:{legend:{display:false}},
       onClick:(e,els)=>{ if(els.length){ const c=pairs[els[0].index][0]; primary=c;
-        cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.textContent===c)); refresh(); } }}});
+        cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.dataset.en===c)); refresh(); } }}});
 }
 function drawEmp(){
-  document.getElementById("empTitle").textContent = `Employment mix, ${primary} (% of jobs, stacked)`;
+  document.getElementById("empTitle").textContent = `Employment mix: ${primary} (% of jobs, stacked)`;
   const s=S(primary);
   if(empChart) empChart.destroy();
   empChart = new Chart(document.getElementById("empChart"), {type:"bar",
     data:{labels:YEARS, datasets:[
-      {label:"Agriculture", data:s.empAgri, backgroundColor:ECOLORS.Agriculture, stack:"e", borderWidth:0},
-      {label:"Industry", data:s.empIndustry, backgroundColor:ECOLORS.Industry, stack:"e", borderWidth:0},
-      {label:"Services", data:s.empServices, backgroundColor:ECOLORS.Services, stack:"e", borderWidth:0}]},
+      {label:T("Agriculture"), data:s.empAgri, backgroundColor:ECOLORS.Agriculture, stack:"e", borderWidth:0},
+      {label:T("Industry"), data:s.empIndustry, backgroundColor:ECOLORS.Industry, stack:"e", borderWidth:0},
+      {label:T("Services"), data:s.empServices, backgroundColor:ECOLORS.Services, stack:"e", borderWidth:0}]},
     options:{responsive:true, maintainAspectRatio:false,
-      scales:{x:{stacked:true, grid:{display:false}, ticks:{maxTicksLimit:9}}, y:{stacked:true, min:0, max:100, title:{display:true, text:"% of employment"}}},
+      scales:{x:{stacked:true, grid:{display:false}, ticks:{maxTicksLimit:9}}, y:{stacked:true, min:0, max:100, title:{display:true, text:T("% of employment")}}},
       plugins:{legend:{position:"bottom", labels:{boxWidth:11, font:{size:10.5}}}}}});
 }
 function drawOJ(){
-  document.getElementById("ojTitle").textContent = `Output vs industrial jobs, ${primary}`;
+  document.getElementById("ojTitle").textContent = `Output vs industrial jobs: ${primary}`;
   const s=S(primary);
   if(ojChart) ojChart.destroy();
   ojChart = new Chart(document.getElementById("ojChart"), {type:"line",
     data:{labels:YEARS, datasets:[
-      {label:"Manufacturing output ($bn, real)", data:s.manufVA, borderColor:"#7c3aed", backgroundColor:"#7c3aed", yAxisID:"y", borderWidth:2.5, pointRadius:0, tension:.25, spanGaps:true},
-      {label:"Industrial employment (millions)", data:s.indEmp, borderColor:"#dc2626", backgroundColor:"#dc2626", yAxisID:"y1", borderWidth:2.5, pointRadius:0, tension:.25, spanGaps:true}]},
+      {label:T("Manufacturing output ($bn, real)"), data:s.manufVA, borderColor:"#7c3aed", backgroundColor:"#7c3aed", yAxisID:"y", borderWidth:2.5, pointRadius:0, tension:.25, spanGaps:true},
+      {label:T("Industrial employment (millions)"), data:s.indEmp, borderColor:"#dc2626", backgroundColor:"#dc2626", yAxisID:"y1", borderWidth:2.5, pointRadius:0, tension:.25, spanGaps:true}]},
     options:{responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
-      scales:{y:{position:"left", title:{display:true, text:"$bn (constant 2015 US$)"}}, y1:{position:"right", grid:{drawOnChartArea:false}, title:{display:true, text:"millions"}},
+      scales:{y:{position:"left", title:{display:true, text:T("$bn (constant 2015 US$)")}}, y1:{position:"right", grid:{drawOnChartArea:false}, title:{display:true, text:T("millions")}},
         x:{grid:{display:false}, ticks:{maxTicksLimit:9}}},
       plugins:{legend:{position:"bottom"}}}});
 }
 function drawProd(){
-  document.getElementById("prodTitle").textContent = `Productivity, ${primary}`;
+  document.getElementById("prodTitle").textContent = `Productivity: ${primary}`;
   const s=S(primary);
   if(prodChart) prodChart.destroy();
   prodChart = new Chart(document.getElementById("prodChart"), {type:"line",
     data:{labels:YEARS, datasets:[
-      {label:"GDP per person employed (PPP $)", data:s.gdpPerWorker, borderColor:"#0078d4", backgroundColor:"#0078d4", borderWidth:2.5, pointRadius:0, tension:.25, spanGaps:true},
-      {label:"Manufacturing VA per industrial worker ($)", data:s.vaPerWorker, borderColor:"#059669", backgroundColor:"#059669", borderWidth:2.5, pointRadius:0, tension:.25, spanGaps:true}]},
+      {label:T("GDP per person employed (PPP $)"), data:s.gdpPerWorker, borderColor:"#0078d4", backgroundColor:"#0078d4", borderWidth:2.5, pointRadius:0, tension:.25, spanGaps:true},
+      {label:T("Manufacturing VA per industrial worker ($)"), data:s.vaPerWorker, borderColor:"#059669", backgroundColor:"#059669", borderWidth:2.5, pointRadius:0, tension:.25, spanGaps:true}]},
     options:{responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
-      scales:{y:{title:{display:true, text:"US$ per worker"}}, x:{grid:{display:false}, ticks:{maxTicksLimit:9}}},
+      scales:{y:{title:{display:true, text:T("US$ per worker")}}, x:{grid:{display:false}, ticks:{maxTicksLimit:9}}},
       plugins:{legend:{position:"bottom"}}}});
 }
 function drawHT(){
-  document.getElementById("htTitle").textContent = `High-tech exports, share of manufactured exports, ${focusYear}`;
+  document.getElementById("htTitle").textContent = `High-tech exports: share of manufactured exports, ${focusYear}`;
   const pairs = DATA.countries.map(c=>[c, S(c).hightech[yi(focusYear)]]).filter(p=>p[1]!==null && p[1]!==undefined).sort((a,b)=>b[1]-a[1]);
   if(htChart) htChart.destroy();
   htChart = new Chart(document.getElementById("htChart"), {type:"bar",
-    data:{labels:pairs.map(p=>p[0]), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>CCOLORS[p[0]]), borderRadius:6}]},
+    data:{labels:pairs.map(p=>ctry(p[0])), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>CCOLORS[p[0]]), borderRadius:6}]},
     options:{indexAxis:"y", responsive:true, maintainAspectRatio:false,
-      scales:{x:{title:{display:true, text:"% of manufactured exports"}}, y:{grid:{display:false}}}, plugins:{legend:{display:false}}}});
+      scales:{x:{title:{display:true, text:T("% of manufactured exports")}}, y:{grid:{display:false}}}, plugins:{legend:{display:false}}}});
 }
 function drawCross(){
   const pts = DATA.cross2023.map(d=>({x:d.gdpPcapPPP, y:d.manufShare, iso:d.iso, country:d.country}));
@@ -382,13 +387,13 @@ function drawCross(){
   if(crossChart) crossChart.destroy();
   crossChart = new Chart(document.getElementById("crossChart"), {type:"scatter",
     data:{datasets:[
-      {label:"Countries (2023)", data:rest, backgroundColor:"rgba(0,120,212,.45)", pointRadius:3.5},
-      {label:"Germany", data:deu, backgroundColor:"#7c3aed", pointRadius:7, pointStyle:"rectRot"}]},
+      {label:T("Countries (2023)"), data:rest, backgroundColor:"rgba(0,120,212,.45)", pointRadius:3.5},
+      {label:ctry("Germany"), data:deu, backgroundColor:"#7c3aed", pointRadius:7, pointStyle:"rectRot"}]},
     options:{responsive:true, maintainAspectRatio:false,
-      scales:{x:{type:"logarithmic", title:{display:true, text:"GDP per capita, PPP (constant 2021 intl $, log scale)"}},
-              y:{title:{display:true, text:"Manufacturing share of GDP (%)"}}},
+      scales:{x:{type:"logarithmic", title:{display:true, text:T("GDP per capita, PPP (constant 2021 intl $, log scale)")}},
+              y:{title:{display:true, text:T("Manufacturing share of GDP (%)")}}},
       plugins:{legend:{position:"bottom"},
-        tooltip:{callbacks:{label:(c)=>`${c.raw.country}: ${c.raw.y}% of GDP, $${Math.round(c.raw.x).toLocaleString("en-US")} per capita`}}}}});
+        tooltip:{callbacks:{label:(c)=> isDE() ? `${ctry(c.raw.country)}: ${c.raw.y}% des BIP, $${Math.round(c.raw.x).toLocaleString("en-US")} pro Kopf` : `${c.raw.country}: ${c.raw.y}% of GDP, $${Math.round(c.raw.x).toLocaleString("en-US")} per capita`}}}}});
 }
 /* ---------- retrofit visuals (Q15–Q19) ---------- */
 function lastIdx(arr){ let i=arr.length-1; while(i>0 && (arr[i]===null||arr[i]===undefined)) i--; return i; }
@@ -427,8 +432,8 @@ function drawHeat(){
   order.forEach(c=>{
     h+=`<div class="hlab" style="color:${CCOLORS[c]}">${c}</div>`;
     S(c).manufShare.forEach((v,i)=>{
-      if(v===null||v===undefined) h+=`<div class="hcell hnone" title="${c} · ${YEARS[i]} · no data"></div>`;
-      else { const sc=shareColor(v,7); h+=`<div class="hcell" style="background:${sc.bg}" title="${c} · ${YEARS[i]} · ${v.toFixed(1)}%"></div>`; }
+      if(v===null||v===undefined) h+=`<div class="hcell hnone" title="${ctry(c)} · ${YEARS[i]} · ${T("no data")}"></div>`;
+      else { const sc=shareColor(v,7); h+=`<div class="hcell" style="background:${sc.bg}" title="${ctry(c)} · ${YEARS[i]} · ${v.toFixed(1)}%"></div>`; }
     });
   });
   const el=document.getElementById("heatMap");
@@ -441,11 +446,12 @@ function drawDiv(){
     const arr=S(c).manufShare, i0=firstIdx(arr), i1=lastIdx(arr);
     return {c, y0:YEARS[i0], y1:YEARS[i1], v0:arr[i0], v1:arr[i1], d:arr[i1]-arr[i0]};
   }).sort((a,b)=>a.d-b.d);
+  if(divChart) divChart.destroy();
   divChart=new Chart(document.getElementById("divChart"), {type:"bar",
-    data:{labels:rows.map(r=>`${r.c} (${r.y0}→${r.y1})`),
+    data:{labels:rows.map(r=>`${ctry(r.c)} (${r.y0}→${r.y1})`),
       datasets:[{data:rows.map(r=>+r.d.toFixed(2)), backgroundColor:rows.map(r=>r.c==="Germany"?"#7c3aed":"rgba(220,38,38,.72)"), borderRadius:5}]},
     options:{indexAxis:"y", responsive:true, maintainAspectRatio:false,
-      scales:{x:{min:-9, max:2, title:{display:true, text:"Change in manufacturing share (percentage points)"},
+      scales:{x:{min:-9, max:2, title:{display:true, text:T("Change in manufacturing share (percentage points)")},
                  grid:{color:(ctx)=>ctx.tick&&ctx.tick.value===0?"#8f89a3":"#eee9f7"}},
               y:{grid:{display:false}}},
       plugins:{legend:{display:false},
@@ -478,7 +484,7 @@ function drawTiles(){
   el.style.gridTemplateColumns="repeat(10,1fr)";
   el.innerHTML=Object.keys(TILEXY).filter(iso=>byIso[iso]).map(iso=>{
     const d=byIso[iso], sc=shareColor(d.manufShare,3), pos=TILEXY[iso];
-    return `<div class="tile${iso==="DEU"?" deu":""}" style="grid-column:${pos[0]+1};grid-row:${pos[1]+1};background:${sc.bg};color:${sc.fg}" title="${d.country}: ${d.manufShare}% of GDP (2023)"><div class="c">${iso}</div><div class="v">${d.manufShare.toFixed(1)}</div></div>`;
+    return `<div class="tile${iso==="DEU"?" deu":""}" style="grid-column:${pos[0]+1};grid-row:${pos[1]+1};background:${sc.bg};color:${sc.fg}" title="${ctry(d.country)}: ${d.manufShare}% ${isDE()?"des BIP":"of GDP"} (2023)"><div class="c">${iso}</div><div class="v">${d.manufShare.toFixed(1)}</div></div>`;
   }).join("");
 }
 
@@ -546,7 +552,7 @@ function drawStats(){
   const pe=pairs(s.empIndustry), pv=pairs(s.empServices);
   if(pe.length>1&&pv.length>1){
     const di=pe[pe.length-1][1]-pe[0][1], ds=pv[pv.length-1][1]-pv[0][1];
-    const tw=di<0&&ds>0?"the jobs mix shifted from industry toward services.":di>0&&ds>0?"both industry and services gained share as agriculture shrank.":"the mix moved, industry "+(di>0?"+":"")+di.toFixed(1)+" pp, services "+(ds>0?"+":"")+ds.toFixed(1)+" pp.";
+    const tw=di<0&&ds>0?"the jobs mix shifted from industry toward services.":di>0&&ds>0?"both industry and services gained share as agriculture shrank.":"the mix moved: industry "+(di>0?"+":"")+di.toFixed(1)+" pp, services "+(ds>0?"+":"")+ds.toFixed(1)+" pp.";
     setStat("statEmp", `<b>Stat:</b> industry ${pe[0][1].toFixed(1)}% → ${pe[pe.length-1][1].toFixed(1)}% of jobs (${pe[0][0]}→${pe[pe.length-1][0]}, ${di>0?"+":""}${di.toFixed(1)} pp), services ${pv[0][1].toFixed(1)}% → ${pv[pv.length-1][1].toFixed(1)}% (${ds>0?"+":""}${ds.toFixed(1)} pp). <b>Takeaway:</b> ${tw}`);
   } else {
     setStat("statEmp", `<b>Stat:</b> no employment-mix data for ${primary} in this WDI vintage.`);
@@ -559,7 +565,7 @@ function drawStats(){
     const r=pearson(common);
     const jobsUp=pj[pj.length-1][1]>pj[0][1];
     const tw=oc>0&&!jobsUp?"output grew while the workforce shrank, the two decoupled.":oc>0&&jobsUp?"output and jobs grew together.":oc<0&&!jobsUp?"output and jobs fell together.":"output and jobs moved in opposite directions.";
-    setStat("statOJ", `<b>Stat:</b> manufacturing output ${oc>0?"+":""}${oc.toFixed(1)}% since ${po[0][0]} while industrial employment ${jobsUp?"rose":"fell"} from ${pj[0][1].toFixed(2)}m to ${pj[pj.length-1][1].toFixed(2)}m (r = ${r===null?"—":r.toFixed(2)}). <b>Takeaway:</b> ${tw}`);
+    setStat("statOJ", `<b>Stat:</b> manufacturing output ${oc>0?"+":""}${oc.toFixed(1)}% since ${po[0][0]} while industrial employment ${jobsUp?"rose":"fell"} from ${pj[0][1].toFixed(2)}m to ${pj[pj.length-1][1].toFixed(2)}m (r = ${r===null?"n/a":r.toFixed(2)}). <b>Takeaway:</b> ${tw}`);
   } else if(po.length===1){
     setStat("statOJ", `<b>Stat:</b> only the ${po[0][0]} manufacturing-output value ($${Math.round(po[0][1]).toLocaleString("en-US")}bn) exists for ${primary} in this WDI vintage, no output-vs-jobs comparison can be drawn.`);
   } else {
@@ -597,6 +603,17 @@ drawHeat();
 drawDiv();
 drawSM();
 drawTiles();
+
+/* re-render charts when the site language changes
+   Chart.js draws on canvas, so the i18n text-node walker cannot reach it.
+   i18n.js fires "site-lang-change" once on load (initial: true) and on
+   every DE/EN toggle; rebuild from DATA so labels, tooltips and titles
+   pick up the current language. Slicer state (primary, focusYear, metric,
+   trendOn) is kept in module variables and survives the rebuild. */
+window.addEventListener("site-lang-change", function (e) {
+  if (e.detail && e.detail.initial && !isDE()) return;
+  refresh(); drawCross(); drawBump(); drawHeat(); drawDiv(); drawSM(); drawTiles();
+});
 </script>
 <script src="../../assets/i18n.js"></script>
 </body>

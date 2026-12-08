@@ -81,7 +81,7 @@ footer a{color:var(--accent)}
     <div class="links">
       <a href="model.html">Data Model</a>
       <a href="https://github.com/rashedrana/germany-renewable-energy-analysis" target="_blank" rel="noopener">GitHub Project</a>
-      <a href="https://github.com/rashedrana/germany-renewable-energy-analysis" target="_blank" rel="noopener">Research Paper (repo)</a>
+      <a href="https://github.com/rashedrana/germany-renewable-energy-analysis" target="_blank" rel="noopener">Research papers</a>
       <a href="https://rashedrana.github.io">Home</a>
     </div>
   </header>
@@ -124,7 +124,7 @@ footer a{color:var(--accent)}
       <div style="margin-bottom:8px" class="btnrow" id="trendToggles"></div>
       <div class="chartbox"><canvas id="trendChart"></canvas></div>
       <div class="statline" id="statTrend"></div>
-      <div class="note">Full 2000–2024 series, the year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
+      <div class="note">Full 2000–2024 series. The year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
     </div>
     <div class="panel">
       <h3 id="compareTitle">Renewable share by country: 2024</h3>
@@ -140,7 +140,7 @@ footer a{color:var(--accent)}
       <h3 id="mixTitle">Electricity mix: Germany (TWh, stacked)</h3>
       <div class="chartbox sm"><canvas id="mixChart"></canvas></div>
       <div class="statline" id="statMix"></div>
-      <div class="note">Full 2000–2024 series, the year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
+      <div class="note">Full 2000–2024 series. The year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
     </div>
     <div class="panel">
       <h3 id="srcTitle">Generation by source: Germany, 2024 (TWh)</h3>
@@ -153,7 +153,7 @@ footer a{color:var(--accent)}
     <h3 id="ciTitle">Carbon intensity vs renewable share: Germany</h3>
     <div class="chartbox sm"><canvas id="ciChart"></canvas></div>
     <div class="statline" id="statCI"></div>
-    <div class="note">Full 2000–2024 series, the year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
+    <div class="note">Full 2000–2024 series. The year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
   </div>
 
   <!-- ============ RETROFIT: ADVANCED VISUALS ============ -->
@@ -162,7 +162,7 @@ footer a{color:var(--accent)}
     <div class="mapbox" id="mapBox"><div class="maptip" id="mapTip"></div></div>
     <div class="maplegend"><span>0%</span><span class="mapgrad"></span><span>100% renewable</span>
       <span style="margin-left:10px"><span class="mapnodata"></span>No data / not on simplified map</span></div>
-    <div class="statline"><b>Stat:</b> 20 of 195 countries ran on ≥ 90% renewable electricity in 2024; seven (Albania, Bhutan, DR Congo, Ethiopia, Iceland, Nepal, Paraguay) reached 100%. <b>Takeaway:</b> small hydro states dominate the global list, Germany is #55 worldwide but #5 among the 36 large producers (≥ 100 TWh). 27 small island states in the data are not drawn on this simplified map.</div>
+    <div class="statline"><b>Stat:</b> 20 of 195 countries ran on ≥ 90% renewable electricity in 2024; seven (Albania, Bhutan, DR Congo, Ethiopia, Iceland, Nepal, Paraguay) reached 100%. <b>Takeaway:</b> small hydro states dominate the global list. Germany is #55 worldwide but #5 among the 36 large producers (≥ 100 TWh). 27 small island states in the data are not drawn on this simplified map.</div>
   </div>
 
   <div class="grid2b">
@@ -182,7 +182,7 @@ footer a{color:var(--accent)}
     <div class="panel">
       <h3>Waterfall: Germany generation bridge 2000 → 2024 (TWh)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
       <div class="chartbox sm"><canvas id="wfChart"></canvas></div>
-      <div class="statline"><b>Stat:</b> the bridge closes exactly, 569.0 + (−73.0) = 496.0 TWh. Coal (−190) and the nuclear exit (−170) outweigh wind (+132), solar (+74), bioenergy (+47) and gas (+29). <b>Takeaway:</b> renewables replaced most, but not all, of the fossil/nuclear exit, so Germany generates less electricity overall than in 2000. Bioenergy is split out of “Other renewables” and oil is included, per the raw OWID source columns.</div>
+      <div class="statline"><b>Stat:</b> the bridge closes exactly: 569.0 + (−73.0) = 496.0 TWh. Coal (−190) and the nuclear exit (−170) outweigh wind (+132), solar (+74), bioenergy (+47) and gas (+29). <b>Takeaway:</b> renewables replaced most, but not all, of the fossil/nuclear exit, so Germany generates less electricity overall than in 2000. Bioenergy is split out of “Other renewables” and oil is included, per the raw OWID source columns.</div>
     </div>
     <div class="panel">
       <h3>Waffle: Germany's 2024 electricity mix (1 square = 1%)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
@@ -196,7 +196,7 @@ footer a{color:var(--accent)}
   <div class="panel">
     <h3>Data source</h3>
     <div class="srcgrid">
-      <div><div class="k">Source</div><strong>Our World in Data, Energy</strong> (OWID energy dataset, built on Ember &amp; EI data)</div>
+      <div><div class="k">Source</div><strong>Our World in Data: Energy</strong> (OWID energy dataset, built on Ember &amp; EI data)</div>
       <div><div class="k">Dataset</div><a href="https://github.com/owid/energy-data" target="_blank" rel="noopener">github.com/owid/energy-data</a> · <a href="https://ourworldindata.org/energy" target="_blank" rel="noopener">ourworldindata.org/energy</a></div>
       <div><div class="k">Coverage</div>213 countries · focus period 2000–2024 · <strong>36,897 fact rows</strong> (country × year × source) in the Power BI model</div>
       <div><div class="k">Consistency</div>Every figure on this page matches the linked scientific paper <em>“Germany's Renewable Energy Transition, 2000–2024”</em> (same extract, cross-checked).</div>
@@ -205,7 +205,7 @@ footer a{color:var(--accent)}
 
   <footer>
     Built by <strong>Rashed Rana</strong> as the interactive companion to the research paper
-    <em>“Germany's Renewable Energy Transition, 2000–2024”</em>, the full analysis, SQL queries and paper live in the
+    <em>“Germany's Renewable Energy Transition, 2000–2024”</em>. The full analysis, SQL queries and paper live in the
     <a href="https://github.com/rashedrana/germany-renewable-energy-analysis" target="_blank" rel="noopener">GitHub project</a>.
     This web edition mirrors the Power BI report (star-schema model, DAX measures and page layout in the repo under
     <code>dashboard/powerbi/</code>). Data: Our World in Data energy &amp; CO₂ datasets, accessed 2026.
@@ -232,11 +232,16 @@ Chart.defaults.color = "#6d6879";
 const yi = y => YEARS.indexOf(y);
 const S = c => DATA.series[c];
 
+/* language helpers (provided by assets/i18n.js) */
+function ctry(n){ return window.translateCountry ? window.translateCountry(n) : n; }
+function T(s){ return window.translateText ? window.translateText(s) : s; }
+function isDE(){ return window.siteLang ? window.siteLang() === "de" : false; }
+
 /* ---------- controls ---------- */
 const cb = document.getElementById("countryBtns");
 DATA.countries.forEach(c=>{
-  const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c;
-  b.onclick=()=>{ primary=c; cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.textContent===c)); refresh(); };
+  const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c; b.dataset.en=c;
+  b.onclick=()=>{ primary=c; cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.dataset.en===c)); refresh(); };
   cb.appendChild(b);
 });
 const tt = document.getElementById("trendToggles");
@@ -269,15 +274,15 @@ function kpiHTML(){
     const cls = !up && !dn ? "flat" : ((up && c.goodUp) || (dn && !c.goodUp) ? "up" : "dn");
     const arrow = up ? "▲" : dn ? "▼" : "■";
     const dv = (c.fmt===0 ? Math.round(c.d) : c.d.toFixed(1));
-    return `<div class="kpi"><div><span class="v">${c.v}</span> <span class="u">${c.u}</span></div><div class="l">${c.l}, ${primary}, ${focusYear}</div><div class="d ${cls}">${arrow} ${dv>0?"+":""}${dv} ${c.du}</div></div>`;
+    return `<div class="kpi"><div><span class="v">${c.v}</span> <span class="u">${c.u}</span></div><div class="l">${c.l}<br>${primary}, ${focusYear}</div><div class="d ${cls}">${arrow} ${dv>0?"+":""}${dv} ${c.du}</div></div>`;
   }).join("");
 }
 
 /* ---------- charts ---------- */
-let trendChart, compareChart, mixChart, srcChart, ciChart;
+let trendChart, compareChart, mixChart, srcChart, ciChart, wfChart;
 function drawTrend(){
   const ds = DATA.countries.filter(c=>trendOn[c]).map(c=>({
-    label:c, data:S(c)[metric], borderColor:CCOLORS[c], backgroundColor:CCOLORS[c],
+    label:ctry(c), data:S(c)[metric], borderColor:CCOLORS[c], backgroundColor:CCOLORS[c],
     borderWidth: c===primary?3:2, pointRadius:0, pointHoverRadius:4, tension:.25
   }));
   document.getElementById("trendTitle").textContent = METRICS[metric].label;
@@ -289,44 +294,44 @@ function drawTrend(){
       plugins:{legend:{position:"bottom"}}}});
 }
 function drawCompare(){
-  document.getElementById("compareTitle").textContent = `Renewable share by country, ${focusYear}`;
+  document.getElementById("compareTitle").textContent = `Renewable share by country: ${focusYear}`;
   const vals = DATA.countries.map(c=>S(c).ren[yi(focusYear)]);
   if(compareChart) compareChart.destroy();
   compareChart = new Chart(document.getElementById("compareChart"), {type:"bar",
-    data:{labels:DATA.countries, datasets:[{data:vals, backgroundColor:DATA.countries.map(c=>CCOLORS[c]), borderRadius:6}]},
+    data:{labels:DATA.countries.map(ctry), datasets:[{data:vals, backgroundColor:DATA.countries.map(c=>CCOLORS[c]), borderRadius:6}]},
     options:{responsive:true, maintainAspectRatio:false,
-      scales:{y:{beginAtZero:true, max:100, title:{display:true, text:"% of electricity"}}, x:{grid:{display:false}}},
+      scales:{y:{beginAtZero:true, max:100, title:{display:true, text:T("% of electricity")}}, x:{grid:{display:false}}},
       plugins:{legend:{display:false}},
       onClick:(e,els)=>{ if(els.length){ const c=DATA.countries[els[0].index]; primary=c;
-        cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.textContent===c)); refresh(); } }}});
+        cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.dataset.en===c)); refresh(); } }}});
 }
 function drawMix(){
-  document.getElementById("mixTitle").textContent = `Electricity mix, ${primary} (TWh, stacked)`;
+  document.getElementById("mixTitle").textContent = `Electricity mix: ${primary} (TWh, stacked)`;
   const names = Object.keys(SCOLORS);
   if(mixChart) mixChart.destroy();
   mixChart = new Chart(document.getElementById("mixChart"), {type:"bar",
-    data:{labels:YEARS, datasets:names.map(n=>({label:n, data:S(primary).sources[n], backgroundColor:SCOLORS[n], stack:"m", borderWidth:0}))},
+    data:{labels:YEARS, datasets:names.map(n=>({label:T(n), data:S(primary).sources[n], backgroundColor:SCOLORS[n], stack:"m", borderWidth:0}))},
     options:{responsive:true, maintainAspectRatio:false,
       scales:{x:{stacked:true, grid:{display:false}, ticks:{maxTicksLimit:9}}, y:{stacked:true, title:{display:true, text:"TWh"}}},
       plugins:{legend:{position:"bottom", labels:{boxWidth:11, font:{size:10.5}}}}}});
 }
 function drawSrc(){
-  document.getElementById("srcTitle").textContent = `Generation by source, ${primary}, ${focusYear} (TWh)`;
+  document.getElementById("srcTitle").textContent = `Generation by source: ${primary}, ${focusYear} (TWh)`;
   const names = Object.keys(SCOLORS);
   const pairs = names.map(n=>[n, S(primary).sources[n][yi(focusYear)]]).sort((a,b)=>b[1]-a[1]);
   if(srcChart) srcChart.destroy();
   srcChart = new Chart(document.getElementById("srcChart"), {type:"bar",
-    data:{labels:pairs.map(p=>p[0]), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>SCOLORS[p[0]]), borderRadius:6}]},
+    data:{labels:pairs.map(p=>T(p[0])), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>SCOLORS[p[0]]), borderRadius:6}]},
     options:{indexAxis:"y", responsive:true, maintainAspectRatio:false,
       scales:{x:{title:{display:true, text:"TWh"}}, y:{grid:{display:false}}}, plugins:{legend:{display:false}}}});
 }
 function drawCI(){
-  document.getElementById("ciTitle").textContent = `Carbon intensity vs renewable share, ${primary}`;
+  document.getElementById("ciTitle").textContent = `Carbon intensity vs renewable share: ${primary}`;
   if(ciChart) ciChart.destroy();
   ciChart = new Chart(document.getElementById("ciChart"), {type:"line",
     data:{labels:YEARS, datasets:[
-      {label:"Carbon intensity (gCO₂/kWh)", data:S(primary).ci, borderColor:"#dc2626", backgroundColor:"#dc2626", yAxisID:"y", borderWidth:2.5, pointRadius:0, tension:.25},
-      {label:"Renewable share (%)", data:S(primary).ren, borderColor:"#059669", backgroundColor:"#059669", yAxisID:"y1", borderWidth:2.5, pointRadius:0, tension:.25}]},
+      {label:T("Carbon intensity (gCO₂/kWh)"), data:S(primary).ci, borderColor:"#dc2626", backgroundColor:"#dc2626", yAxisID:"y", borderWidth:2.5, pointRadius:0, tension:.25},
+      {label:T("Renewable share (%)"), data:S(primary).ren, borderColor:"#059669", backgroundColor:"#059669", yAxisID:"y1", borderWidth:2.5, pointRadius:0, tension:.25}]},
     options:{responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
       scales:{y:{position:"left", title:{display:true, text:"gCO₂/kWh"}}, y1:{position:"right", min:0, max:100, grid:{drawOnChartArea:false}, title:{display:true, text:"%"}},
         x:{grid:{display:false}, ticks:{maxTicksLimit:11}}},
@@ -416,8 +421,9 @@ function renColor(v){ // 0..100 -> #e9f5ef .. #046c4e
 }
 
 /* choropleth (SVG, equirectangular) */
-(function drawMap(){
+function drawMap(){
   const box = document.getElementById("mapBox"), tip = document.getElementById("mapTip");
+  const oldSvg = box.querySelector("svg"); if (oldSvg) oldSvg.remove();
   const W=960, H=470, X=lon=>(lon+180)/360*W, Y=lat=>(90-lat)/180*H;
   const ring = pts => pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("")+"Z";
   const geom = g => g.type==="Polygon" ? g.coordinates.map(ring).join("") :
@@ -427,7 +433,7 @@ function renColor(v){ // 0..100 -> #e9f5ef .. #046c4e
     const v = R.renMap2024[f.id];
     const fill = v===undefined ? "#e3e0ec" : renColor(v);
     const name = R.mapNames[f.id] || f.id;
-    paths += `<path d="${geom(f.geometry)}" fill="${fill}" stroke="#ffffff" stroke-width="0.4" data-iso="${f.id}"><title>${name}${v===undefined?": no 2024 data":": "+v.toFixed(1)+"% renewable (2024)"}</title></path>`;
+    paths += `<path d="${geom(f.geometry)}" fill="${fill}" stroke="#ffffff" stroke-width="0.4" data-iso="${f.id}"><title>${ctry(name)}${v===undefined?": "+(isDE()?"keine Daten für 2024":"no 2024 data"):": "+v.toFixed(1)+"% "+(isDE()?"erneuerbar":"renewable")+" (2024)"}</title></path>`;
   });
   const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML = paths;
@@ -435,30 +441,30 @@ function renColor(v){ // 0..100 -> #e9f5ef .. #046c4e
   svg.addEventListener("mousemove", e=>{
     const t = e.target.closest("path"); if(!t){ tip.style.opacity=0; return; }
     const v = R.renMap2024[t.dataset.iso], name = R.mapNames[t.dataset.iso] || t.dataset.iso;
-    tip.textContent = v===undefined ? `${name}, no data` : `${name}: ${v.toFixed(1)}% renewable`;
+    tip.textContent = v===undefined ? `${ctry(name)}: ${isDE()?"keine Daten":"no data"}` : `${ctry(name)}: ${v.toFixed(1)}% ${isDE()?"erneuerbar":"renewable"}`;
     const r = box.getBoundingClientRect();
     tip.style.left = (e.clientX-r.left+12)+"px"; tip.style.top = (e.clientY-r.top-8)+"px"; tip.style.opacity=1;
   });
   svg.addEventListener("mouseleave", ()=> tip.style.opacity=0);
-})();
+}
 
 /* heatmap */
-(function drawHeat(){
+function drawHeat(){
   const H = R.heatmap;
-  let html = `<table class="hm"><tr><th class="cn">Country</th>${H.years.map(y=>`<th>${y}</th>`).join("")}</tr>`;
+  let html = `<table class="hm"><tr><th class="cn">${T("Country")}</th>${H.years.map(y=>`<th>${y}</th>`).join("")}</tr>`;
   H.countries.forEach(c=>{
     html += `<tr><th class="cn">${c}<div style="font-weight:400;font-size:10.5px;color:var(--muted)">${H.gen2024[c].toLocaleString()} TWh in 2024</div></th>`;
     H.values[c].forEach(v=>{
       const bg = renColor(v), dark = v>52;
-      html += `<td style="background:${bg};color:${dark?"#ffffff":"#17352a"}" title="${c}: ${v.toFixed(1)}% renewable">${v.toFixed(0)}</td>`;
+      html += `<td style="background:${bg};color:${dark?"#ffffff":"#17352a"}" title="${ctry(c)}: ${v.toFixed(1)}% ${isDE()?"erneuerbar":"renewable"}">${v.toFixed(0)}</td>`;
     });
     html += "</tr>";
   });
   document.getElementById("heatmap").innerHTML = html + "</table>";
-})();
+}
 
 /* slope chart (SVG) */
-(function drawSlope(){
+function drawSlope(){
   const W=460, H=300, PL=86, PR=86, PT=18, PB=14;
   const X0=PL, X1=W-PR, Y=v=> PT+(100-v)/100*(H-PT-PB);
   let s = "";
@@ -466,42 +472,56 @@ function renColor(v){ // 0..100 -> #e9f5ef .. #046c4e
     const col = CCOLORS[d.country];
     s += `<line x1="${X0}" y1="${Y(d.v2000)}" x2="${X1}" y2="${Y(d.v2024)}" stroke="${col}" stroke-width="2.5"/>`;
     s += `<circle cx="${X0}" cy="${Y(d.v2000)}" r="4" fill="${col}"/><circle cx="${X1}" cy="${Y(d.v2024)}" r="4" fill="${col}"/>`;
-    s += `<text x="${X0-8}" y="${Y(d.v2000)+4}" text-anchor="end" font-size="11.5" font-weight="700" fill="${col}">${d.country} ${d.v2000.toFixed(1)}</text>`;
-    s += `<text x="${X1+8}" y="${Y(d.v2024)+4}" font-size="11.5" font-weight="700" fill="${col}">${d.v2024.toFixed(1)} ${d.country}</text>`;
+    s += `<text x="${X0-8}" y="${Y(d.v2000)+4}" text-anchor="end" font-size="11.5" font-weight="700" fill="${col}">${ctry(d.country)} ${d.v2000.toFixed(1)}</text>`;
+    s += `<text x="${X1+8}" y="${Y(d.v2024)+4}" font-size="11.5" font-weight="700" fill="${col}">${d.v2024.toFixed(1)} ${ctry(d.country)}</text>`;
   });
   s += `<text x="${X0}" y="${H-1}" text-anchor="middle" font-size="11" fill="#6d6879">2000</text><text x="${X1}" y="${H-1}" text-anchor="middle" font-size="11" fill="#6d6879">2024</text>`;
   document.getElementById("slopeBox").innerHTML =
     `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${s}</svg>`;
-})();
+}
 
 /* waterfall (Chart.js floating bars) */
-(function drawWaterfall(){
-  const wf = R.waterfall, labels=["2000 total"], bars=[[0, wf.start]], colors=["#7c3aed"];
+function drawWaterfall(){
+  const wf = R.waterfall, labels=[isDE()?"Gesamt 2000":"2000 total"], bars=[[0, wf.start]], colors=["#7c3aed"];
   let run = wf.start;
   wf.steps.forEach(st=>{
     const from = st.delta>=0 ? run : run+st.delta, to = st.delta>=0 ? run+st.delta : run;
-    bars.push([from,to]); labels.push(`${st.label} ${st.delta>=0?"+":""}${st.delta.toFixed(0)}`);
+    bars.push([from,to]); labels.push(`${T(st.label)} ${st.delta>=0?"+":""}${st.delta.toFixed(0)}`);
     colors.push(st.delta>=0 ? "#059669" : "#dc2626"); run = to;
   });
-  bars.push([0, wf.end]); labels.push("2024 total"); colors.push("#7c3aed");
-  new Chart(document.getElementById("wfChart"), {type:"bar",
+  bars.push([0, wf.end]); labels.push(isDE()?"Gesamt 2024":"2024 total"); colors.push("#7c3aed");
+  if(wfChart) wfChart.destroy();
+  wfChart = new Chart(document.getElementById("wfChart"), {type:"bar",
     data:{labels, datasets:[{data:bars, backgroundColor:colors, borderRadius:4}]},
     options:{responsive:true, maintainAspectRatio:false,
       scales:{y:{title:{display:true, text:"TWh"}, grid:{color:"#eee9f7"}}, x:{grid:{display:false}, ticks:{font:{size:10}, maxRotation:55, minRotation:40}}},
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>{
-        const v=c.raw; return c.dataIndex===0||c.dataIndex===bars.length-1 ? `Total: ${v[1].toFixed(0)} TWh` : `Change: ${(v[1]-v[0]).toFixed(1)} TWh`;}}}}}});
-})();
+        const v=c.raw; return c.dataIndex===0||c.dataIndex===bars.length-1 ? `${isDE()?"Gesamt":"Total"}: ${v[1].toFixed(0)} TWh` : `${isDE()?"Änderung":"Change"}: ${(v[1]-v[0]).toFixed(1)} TWh`;}}}}}});
+}
 
 /* waffle */
-(function drawWaffle(){
+function drawWaffle(){
   const cells = [];
   R.waffle.forEach(w=>{ for(let i=0;i<w.squares;i++) cells.push(w); });
   document.getElementById("waffle").innerHTML =
-    cells.map(w=>`<i style="background:${WCOLORS[w.label]}" title="${w.label}: ${w.share.toFixed(1)}%"></i>`).join("");
+    cells.map(w=>`<i style="background:${WCOLORS[w.label]}" title="${T(w.label)}: ${w.share.toFixed(1)}%"></i>`).join("");
   document.getElementById("waffleLegend").innerHTML =
-    R.waffle.map(w=>`<span><span class="sw" style="background:${WCOLORS[w.label]}"></span><b>${w.label}</b> ${w.squares}%</span>`).join("") +
-    `<span><span class="sw" style="background:${WCOLORS.Nuclear}"></span><b>Nuclear</b> 0%</span>`;
-})();
+    R.waffle.map(w=>`<span><span class="sw" style="background:${WCOLORS[w.label]}"></span><b>${T(w.label)}</b> ${w.squares}%</span>`).join("") +
+    `<span><span class="sw" style="background:${WCOLORS.Nuclear}"></span><b>${T("Nuclear")}</b> 0%</span>`;
+}
+
+drawMap(); drawHeat(); drawSlope(); drawWaterfall(); drawWaffle();
+
+/* re-render charts when the site language changes
+   Chart.js draws on canvas, so the i18n text-node walker cannot reach it.
+   i18n.js fires "site-lang-change" once on load (initial: true) and on
+   every DE/EN toggle; rebuild from DATA so labels, tooltips and titles
+   pick up the current language. Slicer state (primary, focusYear, metric,
+   trendOn) is kept in module variables and survives the rebuild. */
+window.addEventListener("site-lang-change", function (e) {
+  if (e.detail && e.detail.initial && !isDE()) return;
+  refresh(); drawMap(); drawHeat(); drawSlope(); drawWaterfall(); drawWaffle();
+});
 
 </script>
 <script src="../../assets/i18n.js"></script>

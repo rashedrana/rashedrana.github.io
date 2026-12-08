@@ -6,7 +6,6 @@
 <title>Germany EV Adoption Dashboard: From 140 Cars to 860,000, 2010–2025</title>
 <meta name="description" content="Interactive dashboard on Germany's electric-car adoption 2010–2025: sales, market share, the 2023–24 subsidy shock, the 2025 rebound and the road to 15 million EVs by 2030, with nine peer countries. Real data: Our World in Data / IEA. Companion to the research paper by Rashed Rana.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="../../assets/i18n.js"></script>
 <style>
 :root{
   --bg:#f7f6fa; --card:#ffffff; --ink:#1e1b26; --muted:#6d6879; --border:#e4e0ee;
@@ -43,9 +42,6 @@ input[type=range]{width:100%;accent-color:var(--accent);margin-top:8px}
 .grid2b{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .chartbox{position:relative;height:300px}
 .chartbox.sm{height:262px}
-.fixed-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:none;color:var(--muted);border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
-.statline{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
-.statline b{color:var(--ink)}
 /* retrofit visuals (Q15–Q19) */
 .slope-wrap svg{width:100%;height:auto;display:block}
 .hm{border-collapse:separate;border-spacing:2px;width:100%;font-size:10.5px}
@@ -84,7 +80,7 @@ footer a{color:var(--accent)}
     <div class="links">
       <a href="model.html">Data Model</a>
       <a href="https://github.com/rashedrana/germany-electric-vehicle-adoption" target="_blank" rel="noopener">GitHub Project</a>
-      <a href="https://github.com/rashedrana/germany-electric-vehicle-adoption" target="_blank" rel="noopener">Research Paper (repo)</a>
+      <a href="https://github.com/rashedrana/germany-electric-vehicle-adoption" target="_blank" rel="noopener">Research papers</a>
       <a href="https://rashedrana.github.io">Home</a>
     </div>
   </header>
@@ -126,13 +122,10 @@ footer a{color:var(--accent)}
       <h3 id="trendTitle">Electric cars sold per year</h3>
       <div style="margin-bottom:8px" class="btnrow" id="trendToggles"></div>
       <div class="chartbox"><canvas id="trendChart"></canvas></div>
-      <div class="statline" id="statTrend"></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px">Full 2010–2025 series by design: the year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
     </div>
     <div class="panel">
       <h3 id="compareTitle">EV share of new cars by country: 2025</h3>
       <div class="chartbox"><canvas id="compareChart"></canvas></div>
-      <div class="statline" id="statCompare"></div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">Click a bar to make that country the main view. Countries without data for the focus year are hidden.</div>
     </div>
   </div>
@@ -142,97 +135,87 @@ footer a{color:var(--accent)}
     <div class="panel">
       <h3 id="growthTitle">Year-on-year sales growth: Germany</h3>
       <div class="chartbox sm"><canvas id="growthChart"></canvas></div>
-      <div class="statline" id="statGrowth"></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px" id="growthCaption">Year-on-year change in Germany's EV sales. Strongest year: 2011 (+1071.4%); weakest: 2024 (−18.6%); latest: 2025 (+50.9%).</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">The boom (2020: +261%), the subsidy shock (2023: −16%, 2024: −19%) and the rebound (2025: +51%), the paper's central episode.</div>
     </div>
     <div class="panel">
       <h3 id="marketTitle">The whole car market: Germany (implied)</h3>
       <div class="chartbox sm"><canvas id="marketChart"></canvas></div>
-      <div class="statline" id="statMarket"></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px" id="marketCaption">Total market implied by sales ÷ share. Germany: 2,857,143 cars (2010) → 2,866,667 (2025), +0.3%; EV sales 140 → 860,000. In 2022→2024 the total market grew +6.4% while EV sales fell −31.3%. The dip was a share collapse, not a shrinking market.</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Total market implied by sales ÷ share. The market itself grew 2022→2024 (+6.4%). The EV dip was a share collapse, not a shrinking market.</div>
     </div>
   </div>
 
   <!-- ============ CHARTS ROW 3 ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3>The road to 15 million: Germany's EV fleet (cumulative sales)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <h3>The road to 15 million: Germany's EV fleet (cumulative sales)</h3>
       <div class="chartbox sm"><canvas id="targetChart"></canvas></div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">Fleet proxied by cumulative sales (the paper's method). Hitting 15m by 2030 needs 2,131,704 sales a year, 2.48× the 2025 pace. At the flat 2025 pace Germany reaches only ~8.6m.</div>
-      <div class="statline"><b>Stat:</b> Cumulative sales reach 4,341,480 by end-2025, 28.9% of the 15m target. The gap is 10,658,520 cars, needing 2,131,704 sales a year (2.48× the 2025 pace); at a flat 2025 pace the fleet reaches only about 8.6m by 2030. <b>Takeaway:</b> the target is out of reach on the current trajectory, sales would have to run at two-and-a-half times the record 2025 pace for five straight years.</div>
     </div>
     <div class="panel">
-      <h3>EV share league table: top 12 countries, 2025<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <h3>EV share league table: top 12 countries, 2025</h3>
       <div class="chartbox sm"><canvas id="rankChart"></canvas></div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">Germany's 30.0% ranks only #19 of 59 countries, but its 860,000 cars rank #3 in the world by volume.</div>
-      <div class="statline"><b>Stat:</b> the top 12 run from Norway (97.0%) through Denmark (71.0%), Nepal (68.0%), Iceland (62.0%), Sweden (61.0%), the Netherlands (58.0%), Finland (57.0%) and China (53.0%) to Belgium (44.0%), Vietnam (40.0%), Portugal (38.0%) and Singapore (37.0%). Germany, at 30.0%, is not in the top 12 at all, yet its 860,000 cars are the world's third-largest volume. <b>Takeaway:</b> share rank and volume rank tell opposite stories, a big market at a middling adoption rate.</div>
     </div>
   </div>
 
   <!-- ============ CROSS-SECTION ============ -->
   <div class="panel">
-    <h3>Does income explain EV adoption? EV share vs GDP per capita, 59 countries (2022)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+    <h3>Does income explain EV adoption? EV share vs GDP per capita, 59 countries (2022)</h3>
     <div class="chartbox sm"><canvas id="crossChart"></canvas></div>
     <div style="font-size:12px;color:var(--muted);margin-top:8px">Each dot is a country (2022, the paper's regression sample). Richer countries adopt more (slope +10.6 pp per log unit of GDP per capita), but income explains only 19% of the variation (R² = 0.189), and Germany (purple) sits 11.2 pp above its income-predicted share.</div>
-    <div class="statline"><b>Stat:</b> across 59 countries in 2022, income explains only 18.9% of the variation in EV share (OLS slope +10.63 pp per log unit of GDP per capita, p = 0.0006). Germany (31.0% at $46,495 per capita) sits +11.2 pp above its income-predicted share (19.8%); Nepal is the famous outlier (29.0% on $3,229 per capita). <b>Takeaway:</b> policy, not wealth, does the heavy lifting, a rich country does not automatically electrify, and a poor one can.</div>
   </div>
 
   <!-- ============ ADVANCED VISUALS (Q15–Q19) ============ -->
   <div class="grid2b">
     <div class="panel">
-      <h3>A decade of catch-up: EV share 2015 vs 2025 (slope chart)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <h3>A decade of catch-up: EV share 2015 vs 2025 (slope chart)</h3>
       <div class="slope-wrap" id="slopeChart"></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px">In 2015 only Norway (22.0%) was past take-off, every other peer sat at or below 3.5%. Norway also gained the most (+75.0 pp), ahead of Denmark (+68.7 pp) and Sweden (+58.6 pp). Germany gained +29.3 pp; the United States the least (+9.3 pp).</div>
-      <div class="statline"><b>Stat:</b> Norway gained most (+75.0 pp, 22.0% to 97.0%), then Denmark (+68.7 pp), Sweden (+58.6 pp), the Netherlands (+54.5 pp) and China (+51.9 pp); Germany gained +29.3 pp (0.73% to 30.0%, a 41× relative increase) and the United States the least (+9.3 pp). In 2015 nine of the ten peers sat at or below 3.5%; by 2025 five peers were at 50% or more. <b>Takeaway:</b> every peer started from near zero in 2015, the decade's story is how fast each one moved, not where it started.</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">In 2015 only Norway (22.0%) was past take-off. Every other peer sat at or below 3.5%. Norway also gained the most (+75.0 pp), ahead of Denmark (+68.7 pp) and Sweden (+58.6 pp). Germany gained +29.3 pp; the United States the least (+9.3 pp).</div>
     </div>
     <div class="panel">
-      <h3>Out of every 100 new cars: Germany, 2025 (waffle chart)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <h3>Out of every 100 new cars: Germany, 2025 (waffle chart)</h3>
       <div class="waffle" id="waffle"></div>
       <div class="wlegend" id="waffleLegend"></div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">Each square is one car in 100. In 2015 the same grid would have shown fewer than one filled square (0.7%); even the 2022 peak year filled only 31.</div>
-      <div class="statline"><b>Stat:</b> 30 of every 100 new cars sold in Germany in 2025 were electric (BEV + PHEV combined), 70 were not. In 2015 the same grid would have shown fewer than one filled square (0.73%); even the 2022 peak year filled only 31. <b>Takeaway:</b> the 2025 rebound essentially restored the 2022 peak share, on a bigger market.</div>
     </div>
   </div>
 
   <div class="panel">
-    <h3>The heat of adoption: EV share (%) by country and year (heatmap)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+    <h3>The heat of adoption: EV share (%) by country and year (heatmap)</h3>
     <div style="overflow-x:auto"><table class="hm" id="heatmap"></table></div>
     <div class="legend-scale"><span>0%</span><div class="legend-bar"></div><span>100% of new cars electric</span><span style="margin-left:10px">Grey = no data (Denmark before 2011)</span></div>
-    <div style="font-size:12px;color:var(--muted);margin-top:8px">The tipping year clusters on 2020, Germany, France, the UK, Denmark and the EU27 all first crossed 10% that year. Norway crossed 50% first (2019); by 2025 five of the ten peers sat at 50% or more. The panel median rose from 1.2% (2015) to 44.0% (2025).</div>
-    <div class="statline"><b>Stat:</b> the tipping year clusters on 2020, Germany, France, the UK, Denmark and the EU27 all first crossed 10% that year (Norway 2014, the Netherlands 2016, Sweden 2019; the United States only in 2024). Norway crossed 50% first (2019), followed by Sweden (2022), Denmark (2024) and the Netherlands and China (2025). The panel median rose from 1.2% (2015) to 44.0% (2025); in 2010 the highest share anywhere in the panel was 0.28% (Norway). Denmark has no 2010 value, the cell stays empty, never filled. <b>Takeaway:</b> adoption tipped almost everywhere at once in 2020, then the leaders pulled away.</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">The tipping year clusters on 2020. Germany, France, the UK, Denmark and the EU27 all first crossed 10% that year. Norway crossed 50% first (2019); by 2025 five of the ten peers sat at 50% or more. The panel median rose from 1.2% (2015) to 44.0% (2025).</div>
   </div>
 
   <div class="grid2b">
     <div class="panel">
-      <h3>Step by step to 15 million: fleet vs the required path (step line)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <h3>Step by step to 15 million: fleet vs the required path (step line)</h3>
       <div class="chartbox sm"><canvas id="stepChart"></canvas></div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">Each step is one year of sales added to the fleet. The actual staircase reaches 4,341,480 by end-2025, 28.9% of the target. The required straight-line path (2,131,704 added every year) would need the fleet to almost double by 2027 (8,604,888).</div>
-      <div class="statline"><b>Stat:</b> the actual staircase reaches 4,341,480 by end-2025, 28.9% of the target. The required path adds a constant 2,131,704 cars every year, so the fleet would have to almost double by 2027 (8,604,888) and land exactly on 15,000,000 at end-2030. Every year run at the 2025 pace (860,000) instead of the required pace widens the final gap by a further about 1.27 million cars. <b>Takeaway:</b> each year at the 2025 pace costs another about 1.27m cars of the 2030 target, the gap compounds.</div>
     </div>
     <div class="panel">
-      <h3>Europe 2025: EV share by country (tile map)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <h3>Europe 2025: EV share by country (tile map)</h3>
       <div class="tilemap" id="tilemap"></div>
       <div class="legend-scale"><span>0%</span><div class="legend-bar"></div><span>100% of new cars electric</span></div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">One tile per country, placed roughly where it sits on the map. The six countries at 50%+ are all northern; Germany (outlined) ranks #14 of the 31 European countries in the panel, above the European median of 22.0%. The bottom is south-eastern: Croatia 5.4%, Romania 5.6%, Bulgaria 6.0%.</div>
-      <div class="statline"><b>Stat:</b> Norway (97.0%) tops Europe, then Denmark (71.0%), Iceland (62.0%), Sweden (61.0%), the Netherlands (58.0%) and Finland (57.0%), all six countries above 50% are northern. Germany's 30.0% ranks #14 of the 31 European countries in the panel, above the European median of 22.0%; 15 of the 31 are at 25% or more. The bottom is south-eastern: Croatia 5.4%, Romania 5.6%, Bulgaria 6.0% and Slovakia 9.1%. <b>Takeaway:</b> Europe's EV map is a north-south divide, the north is past halfway while the south-east has barely started.</div>
     </div>
   </div>
 
   <!-- ============ DATA SOURCE ============ -->
   <div class="panel src">
     <h3>Data source</h3>
-    <p><strong>Our World in Data</strong>, electric car sales and market-share data, sourced by OWID from the <strong>IEA Global EV Outlook</strong>:
+    <p><strong>Our World in Data</strong>: electric car sales and market-share data, sourced by OWID from the <strong>IEA Global EV Outlook</strong>:
     <a href="https://ourworldindata.org/grapher/electric-car-sales" target="_blank" rel="noopener">ourworldindata.org/grapher/electric-car-sales</a></p>
-    <p>Coverage: <strong>64 countries/aggregates, 2010–2025, 2,999 fact rows</strong> in the Power BI star schema in this repo (10-country peer panel plus the full 64-entity dataset). Every figure on this page matches the linked scientific paper, <em>“From 140 to 860,000: Electric Vehicle Adoption in Germany, 2010–2025”</em>, number for number.</p>
+    <p>Coverage: <strong>64 countries/aggregates, 2010–2025: 2,999 fact rows</strong> in the Power BI star schema in this repo (10-country peer panel plus the full 64-entity dataset). Every figure on this page matches the linked scientific paper, <em>“From 140 to 860,000: Electric Vehicle Adoption in Germany, 2010–2025”</em>, number for number.</p>
     <p>Electric cars are battery-electric (BEV) and plug-in hybrid (PHEV) cars combined, <strong>the source data has no BEV/PHEV split</strong>, so no chart here invents one. Cumulative sales (fleet proxy) and the implied total market (sales ÷ share) are derived exactly as documented in the paper.</p>
   </div>
 
   <footer>
     Built by <strong>Rashed Rana</strong> as the interactive companion to the research paper
-    <em>“From 140 to 860,000: Electric Vehicle Adoption in Germany, 2010–2025, Growth, the Subsidy Shock, and the European Comparison”</em>, the full analysis, SQL queries and paper live in the
+    <em>“From 140 to 860,000: Electric Vehicle Adoption in Germany, 2010–2025: Growth, the Subsidy Shock, and the European Comparison”</em>. The full analysis, SQL queries and paper live in the
     <a href="https://github.com/rashedrana/germany-electric-vehicle-adoption" target="_blank" rel="noopener">GitHub project</a>.
     This web edition mirrors the Power BI report (star-schema model, DAX measures and page layout in the repo under
-    <code>dashboard/powerbi/</code>). Data: Our World in Data (based on IEA Global EV Outlook), electric cars are
+    <code>dashboard/powerbi/</code>). Data: Our World in Data (based on IEA Global EV Outlook). Electric cars are
     battery-electric and plug-in hybrid cars combined; the source data has no BEV/PHEV split. Total market and fleet
     figures are derived (sales ÷ share; cumulative sales) exactly as documented in the paper.
   </footer>
@@ -2253,11 +2236,16 @@ const fmt = v => v>=1e6 ? (v/1e6).toFixed(2)+"m" : v>=1e3 ? Math.round(v/1e3)+"k
 const fmtFull = v => Math.round(v).toLocaleString("en-US");
 const worldCum = []; { let r=0; DATA.worldSales.forEach(v=>{ r += (v||0); worldCum.push(r); }); }
 
+/* Language helpers (provided by assets/i18n.js) */
+function ctry(n){ return window.translateCountry ? window.translateCountry(n) : n; }
+function T(s){ return window.translateText ? window.translateText(s) : s; }
+function isDE(){ return window.siteLang ? window.siteLang() === "de" : false; }
+
 /* ---------- controls ---------- */
 const cb = document.getElementById("countryBtns");
 DATA.countries.forEach(c=>{
-  const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c;
-  b.onclick=()=>{ primary=c; cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.textContent===c)); refresh(); };
+  const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c; b.dataset.en=c;
+  b.onclick=()=>{ primary=c; cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.dataset.en===c)); refresh(); };
   cb.appendChild(b);
 });
 const tt = document.getElementById("trendToggles");
@@ -2287,17 +2275,17 @@ function kpiHTML(){
   const wShare = (sales!==null && DATA.worldSales[i]) ? sales/DATA.worldSales[i]*100 : null;
   const wShare0 = (s.evSales[i0]!==null && DATA.worldSales[i0]) ? s.evSales[i0]/DATA.worldSales[i0]*100 : null;
   const cards = [];
-  cards.push(`<div class="kpi"><div><span class="v">${sales===null?"—":fmtFull(sales)}</span></div><div class="l">EV sales, ${primary}, ${focusYear}</div>${deltaHTML(sales&&s.evSales[i0] ? (sales/s.evSales[i0]-1)*100 : null, "%", true)}</div>`);
-  cards.push(`<div class="kpi"><div><span class="v">${share===null?"—":share.toFixed(1)}</span> <span class="u">%</span></div><div class="l">EV share of new cars, ${primary}, ${focusYear}</div>${deltaHTML(share!==null&&s.evShare[i0]!==null ? share-s.evShare[i0] : null, " pp", true)}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${sales===null?"n/a":fmtFull(sales)}</span></div><div class="l">EV sales<br>${primary}, ${focusYear}</div>${deltaHTML(sales&&s.evSales[i0] ? (sales/s.evSales[i0]-1)*100 : null, "%", true)}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${share===null?"n/a":share.toFixed(1)}</span> <span class="u">%</span></div><div class="l">EV share of new cars<br>${primary}, ${focusYear}</div>${deltaHTML(share!==null&&s.evShare[i0]!==null ? share-s.evShare[i0] : null, " pp", true)}</div>`);
   let cumDelta;
   if(primary==="Germany"){ const pct = cum/DATA.germanyTarget.target2030*100; cumDelta = `<div class="d flat">■ ${pct.toFixed(1)}% of the 15m-by-2030 fleet target</div>`; }
   else { const pct = worldCum[i] ? cum/worldCum[i]*100 : 0; cumDelta = `<div class="d flat">■ ${pct.toFixed(1)}% of world cumulative sales</div>`; }
-  cards.push(`<div class="kpi"><div><span class="v">${cum===null?"—":fmt(cum)}</span></div><div class="l">Cumulative EV sales since 2010, ${primary}</div>${cumDelta}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${cum===null?"n/a":fmt(cum)}</span></div><div class="l">Cumulative EV sales since 2010<br>${primary}</div>${cumDelta}</div>`);
   let yoyDelta = `<div class="d flat">■ first year</div>`;
   if(i>1 && s.yoyPct[i-1]!==null && yoy!==null){ const dpp = yoy - s.yoyPct[i-1]; yoyDelta = `<div class="d ${dpp>0?"up":dpp<0?"dn":"flat"}">${dpp>0?"▲":dpp<0?"▼":"■"} ${dpp>0?"+":""}${dpp.toFixed(1)} pp vs ${focusYear-1} growth</div>`; }
-  cards.push(`<div class="kpi"><div><span class="v">${yoy===null?"—":(yoy>0?"+":"")+yoy.toFixed(1)}</span> <span class="u">%</span></div><div class="l">Sales growth year-on-year, ${primary}, ${focusYear}</div>${yoyDelta}</div>`);
-  cards.push(`<div class="kpi"><div><span class="v">${tot===null?"—":fmt(tot)}</span></div><div class="l">Implied total car market, ${primary}, ${focusYear}</div>${deltaHTML(tot&&s.totalMarket[i0] ? (tot/s.totalMarket[i0]-1)*100 : null, "%", true)}</div>`);
-  cards.push(`<div class="kpi"><div><span class="v">${wShare===null?"—":wShare.toFixed(1)}</span> <span class="u">%</span></div><div class="l">Share of world EV sales, ${primary}, ${focusYear}</div>${deltaHTML(wShare!==null&&wShare0!==null ? wShare-wShare0 : null, " pp", true)}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${yoy===null?"n/a":(yoy>0?"+":"")+yoy.toFixed(1)}</span> <span class="u">%</span></div><div class="l">Sales growth year-on-year<br>${primary}, ${focusYear}</div>${yoyDelta}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${tot===null?"n/a":fmt(tot)}</span></div><div class="l">Implied total car market<br>${primary}, ${focusYear}</div>${deltaHTML(tot&&s.totalMarket[i0] ? (tot/s.totalMarket[i0]-1)*100 : null, "%", true)}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${wShare===null?"n/a":wShare.toFixed(1)}</span> <span class="u">%</span></div><div class="l">Share of world EV sales<br>${primary}, ${focusYear}</div>${deltaHTML(wShare!==null&&wShare0!==null ? wShare-wShare0 : null, " pp", true)}</div>`);
   return cards.join("");
 }
 
@@ -2305,11 +2293,10 @@ function kpiHTML(){
 let trendChart, compareChart, growthChart, marketChart, targetChart, rankChart, crossChart;
 function drawTrend(){
   const ds = DATA.countries.filter(c=>trendOn[c]).map(c=>({
-    label:c, data:S(c)[metric], borderColor:CCOLORS[c], backgroundColor:CCOLORS[c],
+    label:ctry(c), data:S(c)[metric], borderColor:CCOLORS[c], backgroundColor:CCOLORS[c],
     borderWidth: c===primary?3:2, pointRadius:0, pointHoverRadius:4, tension:.25, spanGaps:true
   }));
   document.getElementById("trendTitle").textContent = METRICS[metric].label;
-  updateStatTrend();
   if(trendChart) trendChart.destroy();
   trendChart = new Chart(document.getElementById("trendChart"), {type:"line",
     data:{labels:YEARS, datasets:ds},
@@ -2318,40 +2305,40 @@ function drawTrend(){
       plugins:{legend:{position:"bottom"}}}});
 }
 function drawCompare(){
-  document.getElementById("compareTitle").textContent = `EV share of new cars by country, ${focusYear}`;
+  document.getElementById("compareTitle").textContent = `EV share of new cars by country: ${focusYear}`;
   const pairs = DATA.countries.map(c=>[c, S(c).evShare[yi(focusYear)]]).filter(p=>p[1]!==null && p[1]!==undefined);
   if(compareChart) compareChart.destroy();
   compareChart = new Chart(document.getElementById("compareChart"), {type:"bar",
-    data:{labels:pairs.map(p=>p[0]), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>CCOLORS[p[0]]), borderRadius:6}]},
+    data:{labels:pairs.map(p=>ctry(p[0])), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>CCOLORS[p[0]]), borderRadius:6}]},
     options:{responsive:true, maintainAspectRatio:false,
-      scales:{y:{beginAtZero:true, title:{display:true, text:"% of new cars"}}, x:{grid:{display:false}}},
+      scales:{y:{beginAtZero:true, title:{display:true, text:T("% of new cars")}}, x:{grid:{display:false}}},
       plugins:{legend:{display:false}},
       onClick:(e,els)=>{ if(els.length){ const c=pairs[els[0].index][0]; primary=c;
-        cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.textContent===c)); refresh(); } }}});
+        cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.dataset.en===c)); refresh(); } }}});
 }
 function drawGrowth(){
-  document.getElementById("growthTitle").textContent = `Year-on-year sales growth, ${primary}`;
+  document.getElementById("growthTitle").textContent = `Year-on-year sales growth: ${primary}`;
   const s=S(primary);
   if(growthChart) growthChart.destroy();
   growthChart = new Chart(document.getElementById("growthChart"), {type:"bar",
     data:{labels:YEARS, datasets:[{data:s.yoyPct,
       backgroundColor:s.yoyPct.map(v=>v===null?"#ccc":v<0?"#dc2626":"#059669"), borderRadius:4}]},
     options:{responsive:true, maintainAspectRatio:false,
-      scales:{y:{title:{display:true, text:"% change vs previous year"}, ticks:{callback:v=>v+"%"}},
+      scales:{y:{title:{display:true, text:T("% change vs previous year")}, ticks:{callback:v=>v+"%"}},
               x:{grid:{display:false}, ticks:{maxTicksLimit:9}}},
       plugins:{legend:{display:false}}}});
 }
 function drawMarket(){
-  document.getElementById("marketTitle").textContent = `The whole car market, ${primary} (implied)`;
+  document.getElementById("marketTitle").textContent = `The whole car market: ${primary} (implied)`;
   const s=S(primary);
   if(marketChart) marketChart.destroy();
   marketChart = new Chart(document.getElementById("marketChart"), {type:"bar",
     data:{labels:YEARS, datasets:[
-      {label:"Electric (BEV + PHEV)", data:s.evSales, backgroundColor:"#7c3aed", stack:"m", borderWidth:0},
-      {label:"Other cars", data:s.nonEV, backgroundColor:"#c9c2dd", stack:"m", borderWidth:0}]},
+      {label:T("Electric (BEV + PHEV)"), data:s.evSales, backgroundColor:"#7c3aed", stack:"m", borderWidth:0},
+      {label:T("Other cars"), data:s.nonEV, backgroundColor:"#c9c2dd", stack:"m", borderWidth:0}]},
     options:{responsive:true, maintainAspectRatio:false,
       scales:{x:{stacked:true, grid:{display:false}, ticks:{maxTicksLimit:9}},
-              y:{stacked:true, title:{display:true, text:"cars sold"}, ticks:{callback:v=>fmt(v)}}},
+              y:{stacked:true, title:{display:true, text:T("cars sold")}, ticks:{callback:v=>fmt(v)}}},
       plugins:{legend:{position:"bottom", labels:{boxWidth:11, font:{size:10.5}}}}}});
 }
 function drawTarget(){
@@ -2363,21 +2350,21 @@ function drawTarget(){
   if(targetChart) targetChart.destroy();
   targetChart = new Chart(document.getElementById("targetChart"), {
     data:{labels, datasets:[
-      {type:"bar", label:"Cumulative EV sales (fleet proxy)", data:bars, backgroundColor:"#7c3aed", borderRadius:3},
-      {type:"line", label:"Required pace (2,131,704 / yr)", data:req, borderColor:"#dc2626", backgroundColor:"#dc2626", borderWidth:2.5, pointRadius:0, tension:0},
-      {type:"line", label:"Flat 2025 pace (860,000 / yr)", data:flat, borderColor:"#d97706", backgroundColor:"#d97706", borderWidth:2.5, borderDash:[6,4], pointRadius:0, tension:0}]},
+      {type:"bar", label:T("Cumulative EV sales (fleet proxy)"), data:bars, backgroundColor:"#7c3aed", borderRadius:3},
+      {type:"line", label:T("Required pace (2,131,704 / yr)"), data:req, borderColor:"#dc2626", backgroundColor:"#dc2626", borderWidth:2.5, pointRadius:0, tension:0},
+      {type:"line", label:T("Flat 2025 pace (860,000 / yr)"), data:flat, borderColor:"#d97706", backgroundColor:"#d97706", borderWidth:2.5, borderDash:[6,4], pointRadius:0, tension:0}]},
     options:{responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
-      scales:{y:{title:{display:true, text:"cumulative cars"}, ticks:{callback:v=>fmt(v)}}, x:{grid:{display:false}, ticks:{maxTicksLimit:11}}},
+      scales:{y:{title:{display:true, text:T("cumulative cars")}, ticks:{callback:v=>fmt(v)}}, x:{grid:{display:false}, ticks:{maxTicksLimit:11}}},
       plugins:{legend:{position:"bottom", labels:{boxWidth:11, font:{size:10.5}}}}}});
 }
 function drawRank(){
   const top = DATA.cross2025.filter(d=>!d.agg).sort((a,b)=>b.evShare-a.evShare).slice(0,12);
   if(rankChart) rankChart.destroy();
   rankChart = new Chart(document.getElementById("rankChart"), {type:"bar",
-    data:{labels:top.map(d=>d.country), datasets:[{data:top.map(d=>d.evShare),
+    data:{labels:top.map(d=>ctry(d.country)), datasets:[{data:top.map(d=>d.evShare),
       backgroundColor:top.map(d=>d.country==="Germany"?"#7c3aed":"#b7a6e8"), borderRadius:5}]},
     options:{indexAxis:"y", responsive:true, maintainAspectRatio:false,
-      scales:{x:{title:{display:true, text:"% of new cars electric, 2025"}}, y:{grid:{display:false}}},
+      scales:{x:{title:{display:true, text:T("% of new cars electric, 2025")}}, y:{grid:{display:false}}},
       plugins:{legend:{display:false}}}});
 }
 function drawCross(){
@@ -2386,13 +2373,13 @@ function drawCross(){
   if(crossChart) crossChart.destroy();
   crossChart = new Chart(document.getElementById("crossChart"), {type:"scatter",
     data:{datasets:[
-      {label:"Countries (2022)", data:rest, backgroundColor:"rgba(0,120,212,.45)", pointRadius:3.5},
-      {label:"Germany", data:deu, backgroundColor:"#7c3aed", pointRadius:7, pointStyle:"rectRot"}]},
+      {label:T("Countries (2022)"), data:rest, backgroundColor:"rgba(0,120,212,.45)", pointRadius:3.5},
+      {label:ctry("Germany"), data:deu, backgroundColor:"#7c3aed", pointRadius:7, pointStyle:"rectRot"}]},
     options:{responsive:true, maintainAspectRatio:false,
-      scales:{x:{type:"logarithmic", title:{display:true, text:"GDP per capita (2011 intl-$, log scale)"}},
-              y:{title:{display:true, text:"EV share of new cars (%)"}}},
+      scales:{x:{type:"logarithmic", title:{display:true, text:T("GDP per capita (2011 intl-$, log scale)")}},
+              y:{title:{display:true, text:T("EV share of new cars (%)")}}},
       plugins:{legend:{position:"bottom"},
-        tooltip:{callbacks:{label:(c)=>`${c.raw.country}: ${c.raw.y}% EV share, $${Math.round(c.raw.x).toLocaleString("en-US")} per capita`}}}}});
+        tooltip:{callbacks:{label:(c)=> isDE() ? `${ctry(c.raw.country)}: ${c.raw.y}% E-Auto-Anteil, $${Math.round(c.raw.x).toLocaleString("en-US")} pro Kopf` : `${c.raw.country}: ${c.raw.y}% EV share, $${Math.round(c.raw.x).toLocaleString("en-US")} per capita`}}}}});
 }
 /* ---------- retrofit visuals (Q15–Q19) ---------- */
 function shareColor(v){
@@ -2403,7 +2390,7 @@ function shareColor(v){
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 const shareText = v => (v!==null && v!==undefined && v>=55) ? "#ffffff" : "#4c1d95";
-const fmtShare = v => (v===null || v===undefined) ? "—" : v>=10 ? ""+Math.round(v) : v.toFixed(1);
+const fmtShare = v => (v===null || v===undefined) ? "n/a" : v>=10 ? ""+Math.round(v) : v.toFixed(1);
 
 /* Q15, slope chart (SVG): EV share 2015 vs 2025, 10 peers */
 function drawSlope(){
@@ -2428,20 +2415,20 @@ function drawSlope(){
     const col = CCOLORS[r.c];
     s += `<line x1="${xL}" y1="${Y(r.a)}" x2="${xR}" y2="${Y(r.b)}" stroke="${col}" stroke-width="2.2" opacity="0.85"/>`;
     s += `<circle cx="${xL}" cy="${Y(r.a)}" r="3.4" fill="${col}"/><circle cx="${xR}" cy="${Y(r.b)}" r="3.4" fill="${col}"/>`;
-    s += `<text x="${xL-10}" y="${left.get(r.c)+4}" text-anchor="end" font-size="11.5" fill="#1e1b26">${r.c} <tspan font-weight="700">${fmtShare(r.a)}%</tspan></text>`;
-    s += `<text x="${xR+10}" y="${right.get(r.c)+4}" font-size="11.5" fill="#1e1b26"><tspan font-weight="700">${fmtShare(r.b)}%</tspan> ${r.c}</text>`;
+    s += `<text x="${xL-10}" y="${left.get(r.c)+4}" text-anchor="end" font-size="11.5" fill="#1e1b26">${ctry(r.c)} <tspan font-weight="700">${fmtShare(r.a)}%</tspan></text>`;
+    s += `<text x="${xR+10}" y="${right.get(r.c)+4}" font-size="11.5" fill="#1e1b26"><tspan font-weight="700">${fmtShare(r.b)}%</tspan> ${ctry(r.c)}</text>`;
   });
   s += `</svg>`;
   document.getElementById("slopeChart").innerHTML = s;
 }
 /* Q16, heatmap: EV share by peer country × year */
 function drawHeatmap(){
-  let h = `<tr><th class="cn">Country</th>` + YEARS.map(y=>`<th>${y}</th>`).join("") + `</tr>`;
+  let h = `<tr><th class="cn">${T("Country")}</th>` + YEARS.map(y=>`<th>${y}</th>`).join("") + `</tr>`;
   DATA.countries.forEach(c=>{
-    h += `<tr><th class="cn">${c}</th>`;
+    h += `<tr><th class="cn">${ctry(c)}</th>`;
     S(c).evShare.forEach((v,j)=>{
-      if(v===null || v===undefined) h += `<td class="na" title="${c}, ${YEARS[j]}: no data">—</td>`;
-      else h += `<td style="background:${shareColor(v)};color:${shareText(v)}" title="${c}, ${YEARS[j]}: ${v}%">${fmtShare(v)}</td>`;
+      if(v===null || v===undefined) h += `<td class="na" title="${ctry(c)}, ${YEARS[j]}: ${T("no data")}"></td>`;
+      else h += `<td style="background:${shareColor(v)};color:${shareText(v)}" title="${ctry(c)}, ${YEARS[j]}: ${v}%">${fmtShare(v)}</td>`;
     });
     h += `</tr>`;
   });
@@ -2463,12 +2450,13 @@ function drawStep(){
   const labels = []; for(let y=2010;y<=2030;y++) labels.push(y);
   const actual = labels.map(y=> y<=2025 ? g.cumSales[yi(y)] : null);
   const req = labels.map(y=> y>=2025 ? t.requiredPath[y-2025] : null);
+  if(stepChart) stepChart.destroy();
   stepChart = new Chart(document.getElementById("stepChart"), {type:"line",
     data:{labels, datasets:[
-      {label:"Actual fleet (cumulative sales)", data:actual, borderColor:"#7c3aed", backgroundColor:"#7c3aed", stepped:"before", borderWidth:2.5, pointRadius:0, pointHoverRadius:4},
-      {label:"Required path (2,131,704 / yr)", data:req, borderColor:"#dc2626", backgroundColor:"#dc2626", stepped:"before", borderWidth:2.5, pointRadius:0, pointHoverRadius:4}]},
+      {label:T("Actual fleet (cumulative sales)"), data:actual, borderColor:"#7c3aed", backgroundColor:"#7c3aed", stepped:"before", borderWidth:2.5, pointRadius:0, pointHoverRadius:4},
+      {label:T("Required path (2,131,704 / yr)"), data:req, borderColor:"#dc2626", backgroundColor:"#dc2626", stepped:"before", borderWidth:2.5, pointRadius:0, pointHoverRadius:4}]},
     options:{responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
-      scales:{y:{title:{display:true, text:"cumulative cars"}, ticks:{callback:v=>fmt(v)}}, x:{grid:{display:false}, ticks:{maxTicksLimit:11}}},
+      scales:{y:{title:{display:true, text:T("cumulative cars")}, ticks:{callback:v=>fmt(v)}}, x:{grid:{display:false}, ticks:{maxTicksLimit:11}}},
       plugins:{legend:{position:"bottom", labels:{boxWidth:11, font:{size:10.5}}}}}});
 }
 /* Q19, tile-grid map: EV share 2025, European countries */
@@ -2479,122 +2467,30 @@ function drawTilemap(){
   Object.keys(EURO_TILES).forEach(iso=>{
     const d = byIso[iso]; if(!d) return;
     const pos = EURO_TILES[iso];
-    h += `<div class="tile${iso==="DEU"?" deu":""}" style="grid-column:${pos[0]+1};grid-row:${pos[1]+1};background:${shareColor(d.evShare)};color:${shareText(d.evShare)}" title="${d.country}: ${d.evShare}% of new cars electric, 2025">${iso}<small>${fmtShare(d.evShare)}%</small></div>`;
+    h += `<div class="tile${iso==="DEU"?" deu":""}" style="grid-column:${pos[0]+1};grid-row:${pos[1]+1};background:${shareColor(d.evShare)};color:${shareText(d.evShare)}" title="${ctry(d.country)}: ${d.evShare}% ${isDE()?"der Neuwagen elektrisch":"of new cars electric"}, 2025">${iso}<small>${fmtShare(d.evShare)}%</small></div>`;
   });
   document.getElementById("tilemap").innerHTML = h;
-}
-/* ---------- statistics lines (live, computed from the embedded series) ---------- */
-function olsFit(xs, ys){
-  const pts = xs.map((x,i)=>[x, ys[i]]).filter(p=>p[1]!==null && p[1]!==undefined && !isNaN(p[1]));
-  if(pts.length < 2) return null;
-  const n = pts.length, mx = pts.reduce((a,p)=>a+p[0],0)/n, my = pts.reduce((a,p)=>a+p[1],0)/n;
-  let sxy=0, sxx=0, sst=0;
-  pts.forEach(p=>{ sxy += (p[0]-mx)*(p[1]-my); sxx += (p[0]-mx)*(p[0]-mx); sst += (p[1]-my)*(p[1]-my); });
-  const slope = sxy/sxx, inter = my - slope*mx;
-  let sse=0; pts.forEach(p=>{ const r = p[1]-(slope*p[0]+inter); sse += r*r; });
-  return {slope, r2: sst ? 1-sse/sst : 0, n};
-}
-const sgn = (v, dp=1) => (v<0 ? "\u2212" : "+") + Math.abs(v).toFixed(dp);
-const sgnCars = v => (v<0 ? "\u2212" : "+") + Math.round(Math.abs(v)).toLocaleString("en-US");
-const fmtPct = v => (v===null || v===undefined) ? "\u2014" : v>=1 ? v.toFixed(1) : v>=0.01 ? v.toFixed(2) : v.toFixed(3);
-function firstWith(arr){ for(let i=0;i<arr.length;i++) if(arr[i]!==null && arr[i]!==undefined) return i; return -1; }
-function lastWith(arr){ for(let i=arr.length-1;i>=0;i--) if(arr[i]!==null && arr[i]!==undefined) return i; return -1; }
-function updateStatTrend(){
-  const el = document.getElementById("statTrend");
-  const s = S(primary), fit = olsFit(YEARS, s[metric]);
-  if(!fit){ el.innerHTML = `<b>Stat:</b> Not enough points to fit a trend for ${primary}.`; return; }
-  const i0 = firstWith(s[metric]), i1 = lastWith(s[metric]);
-  let slopeTxt, spanTxt;
-  if(metric === "evShare"){
-    slopeTxt = `${sgn(fit.slope)} pp/yr`;
-    spanTxt = `share ${fmtPct(s[metric][i0])}% (${YEARS[i0]}) to ${fmtPct(s[metric][i1])}% (${YEARS[i1]}), ${sgn(s[metric][i1]-s[metric][i0])} pp`;
-  } else if(metric === "evSales"){
-    slopeTxt = `${sgnCars(fit.slope)} cars/yr`;
-    const mult = s[metric][i1]/s[metric][i0];
-    spanTxt = `${fmtFull(s[metric][i0])} cars (${YEARS[i0]}) to ${fmtFull(s[metric][i1])} (${YEARS[i1]}), a ${mult>=100 ? Math.round(mult).toLocaleString("en-US") : mult.toFixed(1)}\u00d7 increase`;
-  } else {
-    slopeTxt = `${sgnCars(fit.slope)} cars/yr`;
-    spanTxt = `cumulative sales ${fmtFull(s[metric][i0])} (${YEARS[i0]}) to ${fmtFull(s[metric][i1])} (${YEARS[i1]})`;
-  }
-  el.innerHTML = `<b>Stat:</b> Trend (OLS, ${YEARS[i0]} to ${YEARS[i1]}) for ${primary}: ${slopeTxt}, R\u00b2 = ${fit.r2.toFixed(2)}. ${spanTxt}.`;
-}
-function updateStatCompare(){
-  const el = document.getElementById("statCompare");
-  const j = yi(focusYear);
-  const pairs = DATA.countries.map(c=>[c, S(c).evShare[j]]).filter(p=>p[1]!==null && p[1]!==undefined).sort((a,b)=>b[1]-a[1]);
-  const mine = S(primary).evShare[j];
-  if(mine===null || mine===undefined){
-    const k = firstWith(S(primary).evShare);
-    el.innerHTML = `<b>Stat:</b> ${primary} has no EV-share data for ${focusYear}, it enters the panel in ${YEARS[k]}.`;
-    return;
-  }
-  const rank = pairs.findIndex(p=>p[0]===primary)+1;
-  if(rank === 1){
-    const second = pairs[1];
-    el.innerHTML = `<b>Stat:</b> ${primary} leads the ${pairs.length}-country panel in ${focusYear} at ${fmtPct(mine)}%, ${(mine-second[1]).toFixed(1)} pp ahead of ${second[0]} (${fmtPct(second[1])}%).`;
-  } else {
-    const leader = pairs[0];
-    el.innerHTML = `<b>Stat:</b> ${primary} ranks #${rank} of ${pairs.length} panel countries in ${focusYear} (${fmtPct(mine)}%), ${(leader[1]-mine).toFixed(1)} pp behind ${leader[0]} (${fmtPct(leader[1])}%).`;
-  }
-}
-function yoyPairs(c){
-  return YEARS.map((y,i)=>[y, S(c).yoyPct[i]]).filter(p=>p[1]!==null && p[1]!==undefined);
-}
-function updateStatGrowth(){
-  const el = document.getElementById("statGrowth");
-  const yoy = yoyPairs(primary);
-  if(!yoy.length){ el.innerHTML = `<b>Stat:</b> No year-on-year growth data for ${primary}.`; return; }
-  const best = yoy.reduce((a,b)=>b[1]>a[1]?b:a);
-  const worst = yoy.reduce((a,b)=>b[1]<a[1]?b:a);
-  const neg = yoy.filter(p=>p[1]<0);
-  let txt = `<b>Stat:</b> Strongest year: ${best[0]} (${sgn(best[1])}%); weakest: ${worst[0]} (${sgn(worst[1])}%). `;
-  txt += neg.length ? `${neg.length} of ${yoy.length} years negative (${neg.map(p=>p[0]).join(", ")}).`
-                    : `No year of decline, sales rose every year.`;
-  el.innerHTML = txt;
-}
-function updateStatMarket(){
-  const el = document.getElementById("statMarket");
-  const s = S(primary);
-  const i0 = firstWith(s.totalMarket), i1 = lastWith(s.totalMarket);
-  const j0 = firstWith(s.evShare), j1 = lastWith(s.evShare);
-  const mChg = 100*(s.totalMarket[i1]/s.totalMarket[i0]-1);
-  const sChg = s.evShare[j1]-s.evShare[j0];
-  const mWord = Math.abs(mChg)<1 ? "barely moved" : mChg>0 ? "grew" : "shrank";
-  el.innerHTML = `<b>Stat:</b> Total market ${fmtFull(s.totalMarket[i0])} (${YEARS[i0]}) to ${fmtFull(s.totalMarket[i1])} (${YEARS[i1]}), ${sgn(mChg)}%; EV share ${fmtPct(s.evShare[j0])}% to ${fmtPct(s.evShare[j1])}% (${sgn(sChg)} pp). The market ${mWord} while EVs took ${Math.abs(sChg).toFixed(1)} pp of it.`;
-}
-function updateCaptions(){
-  const s = S(primary);
-  const yoy = yoyPairs(primary);
-  if(yoy.length){
-    const best = yoy.reduce((a,b)=>b[1]>a[1]?b:a);
-    const worst = yoy.reduce((a,b)=>b[1]<a[1]?b:a);
-    const latest = yoy[yoy.length-1];
-    document.getElementById("growthCaption").innerHTML =
-      `Year-on-year change in ${primary}'s EV sales. Strongest year: ${best[0]} (${sgn(best[1])}%); weakest: ${worst[0]} (${sgn(worst[1])}%); latest: ${latest[0]} (${sgn(latest[1])}%).`;
-  }
-  const i0 = firstWith(s.totalMarket), i1 = lastWith(s.totalMarket);
-  const mChg = 100*(s.totalMarket[i1]/s.totalMarket[i0]-1);
-  const e0 = firstWith(s.evSales), e1 = lastWith(s.evSales);
-  let tail = "";
-  const i22 = yi(2022), i24 = yi(2024);
-  if(s.totalMarket[i22]!==null && s.totalMarket[i22]!==undefined && s.totalMarket[i24]!==null && s.totalMarket[i24]!==undefined
-     && s.evSales[i22]!==null && s.evSales[i22]!==undefined && s.evSales[i24]!==null && s.evSales[i24]!==undefined){
-    const mc = 100*(s.totalMarket[i24]/s.totalMarket[i22]-1);
-    const ec = 100*(s.evSales[i24]/s.evSales[i22]-1);
-    tail = ` In 2022 to 2024 the total market ${mc>=0?"grew":"fell"} ${sgn(mc)}% while EV sales ${ec>=0?"rose":"fell"} ${sgn(ec)}%.`;
-    if(primary === "Germany") tail += " The dip was a share collapse, not a shrinking market.";
-  }
-  document.getElementById("marketCaption").innerHTML =
-    `Total market implied by sales \u00f7 share. ${primary}: ${fmtFull(s.totalMarket[i0])} cars (${YEARS[i0]}) to ${fmtFull(s.totalMarket[i1])} (${YEARS[i1]}), ${sgn(mChg)}%; EV sales ${fmtFull(s.evSales[e0])} to ${fmtFull(s.evSales[e1])}.${tail}`;
 }
 function refresh(){
   document.getElementById("kpis").innerHTML = kpiHTML();
   drawTrend(); drawCompare(); drawGrowth(); drawMarket();
-  updateStatCompare(); updateStatGrowth(); updateStatMarket(); updateCaptions();
 }
 refresh();
 drawTarget(); drawRank(); drawCross();
 drawSlope(); drawHeatmap(); drawWaffle(); drawStep(); drawTilemap();
+
+/* Re-render charts when the site language changes.
+   Chart.js draws on canvas, so the i18n text-node walker cannot reach it.
+   i18n.js fires "site-lang-change" once on load (initial: true) and on
+   every DE/EN toggle; rebuild from DATA so labels, tooltips and titles
+   pick up the current language. Slicer state (primary, focusYear, metric,
+   trendOn) is kept in module variables and survives the rebuild. */
+window.addEventListener("site-lang-change", function (e) {
+  if (e.detail && e.detail.initial && !isDE()) return;
+  refresh(); drawTarget(); drawRank(); drawCross();
+  drawSlope(); drawHeatmap(); drawWaffle(); drawStep(); drawTilemap();
+});
 </script>
+<script src="../../assets/i18n.js"></script>
 </body>
 </html>

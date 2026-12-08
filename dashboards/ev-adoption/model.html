@@ -83,7 +83,7 @@ footer a{color:var(--primary-hover)}
     </div>
   </header>
 
-  <p class="lead">Star schema &middot; <b>4 fact tables</b> &middot; <b>4 dimensions</b> &middot; <b>2,999 fact rows</b> &mdash; stated openly, nothing padded &middot; Source: Our World in Data, based on the IEA Global EV Outlook</p>
+  <p class="lead">Star schema &middot; <b>4 fact tables</b> &middot; <b>4 dimensions</b> &middot; <b>2,999 fact rows</b>, stated openly, nothing padded &middot; Source: Our World in Data, based on the IEA Global EV Outlook</p>
 
   <div class="card">
     <h3>Star schema</h3>
@@ -96,33 +96,33 @@ footer a{color:var(--primary-hover)}
     <div class="scrollx"><table class="dict">
       <tr><th>Table</th><th>Grain</th><th style="text-align:right">Rows</th><th>Key columns &amp; contents</th></tr>
           <tr><td class="t">FactCountryYear<span class="tag fact">Fact</span></td><td>country &times; year</td><td class="n">159</td><td>CountryKey, YearKey <span class='k'>(FKs)</span> &middot; EVSales, EVShare_Pct, CumulativeEVSales, ImpliedTotalMarket, YoYGrowth_Pct</td></tr>
-          <tr><td class="t">FactIndicator<span class="tag fact">Fact</span></td><td>country &times; year &times; indicator</td><td class="n">318</td><td>CountryKey, YearKey, IndicatorKey <span class='k'>(FKs)</span> &middot; Value &mdash; the 2 source indicators</td></tr>
+          <tr><td class="t">FactIndicator<span class="tag fact">Fact</span></td><td>country &times; year &times; indicator</td><td class="n">318</td><td>CountryKey, YearKey, IndicatorKey <span class='k'>(FKs)</span> &middot; Value: the 2 source indicators</td></tr>
           <tr><td class="t">FactCountryYear_Full<span class="tag fact">Fact</span></td><td>country &times; year</td><td class="n">823</td><td><span class='k'>Wide table for all 64 entities in the OWID extract (2010&ndash;2025), same measures</span></td></tr>
           <tr><td class="t">FactIndicator_Full<span class="tag fact">Fact</span></td><td>country &times; year &times; indicator</td><td class="n">1,699</td><td><span class='k'>EV sales (822 rows) + EV share (816) + the 2022 GDP-per-capita cross-section (59)</span></td></tr>
-          <tr><td class="t">DimCountry<span class="tag">Dim</span></td><td>country</td><td class="n">10</td><td>CountryKey <span class='k'>(PK)</span> &middot; Country, ISO_Code, EntityType &mdash; Germany, France, UK, Netherlands, Denmark, Norway, Sweden, China, US, EU (27)</td></tr>
+          <tr><td class="t">DimCountry<span class="tag">Dim</span></td><td>country</td><td class="n">10</td><td>CountryKey <span class='k'>(PK)</span> &middot; Country, ISO_Code, EntityType: Germany, France, UK, Netherlands, Denmark, Norway, Sweden, China, US, EU (27)</td></tr>
           <tr><td class="t">DimCountry_Full<span class="tag">Dim</span></td><td>country</td><td class="n">64</td><td>CountryKey <span class='k'>(PK)</span> &middot; every country/aggregate, flagged Country vs Aggregate (Europe, EU27, Rest of World, World)</td></tr>
-          <tr><td class="t">DimYear<span class="tag">Dim</span></td><td>year</td><td class="n">16</td><td>YearKey <span class='k'>(PK)</span> &middot; Year, Phase &mdash; 2010&ndash;2025: Take-off 2010&ndash;19 &middot; Boom 2020&ndash;22 &middot; Subsidy shock 2023&ndash;24 &middot; Rebound 2025</td></tr>
-          <tr><td class="t">DimIndicator<span class="tag">Dim</span></td><td>indicator</td><td class="n">3</td><td>IndicatorKey <span class='k'>(PK)</span> &middot; Indicator, IndicatorCode, Category, Unit &mdash; EV sales, EV share, GDP per capita 2022</td></tr>
+          <tr><td class="t">DimYear<span class="tag">Dim</span></td><td>year</td><td class="n">16</td><td>YearKey <span class='k'>(PK)</span> &middot; Year, Phase: 2010&ndash;2025: Take-off 2010&ndash;19 &middot; Boom 2020&ndash;22 &middot; Subsidy shock 2023&ndash;24 &middot; Rebound 2025</td></tr>
+          <tr><td class="t">DimIndicator<span class="tag">Dim</span></td><td>indicator</td><td class="n">3</td><td>IndicatorKey <span class='k'>(PK)</span> &middot; Indicator, IndicatorCode, Category, Unit: EV sales, EV share, GDP per capita 2022</td></tr>
     </table></div>
   </div>
 
   <div class="card">
     <h3>Structured &amp; unstructured data</h3>
     <div class="cols">
-      <div class="subbox"><h4>Structured data</h4><p>A fully structured annual panel: two source series &mdash; EV sales and EV share of new cars &mdash; from Our World in Data (based on the IEA Global EV Outlook), keyed by country and year, plus the paper&rsquo;s 2022 income cross-section. Wide and long shapes of the same data are kept side by side, as in Projects 1 and 2.</p></div>
-      <div class="subbox"><h4>Unstructured data</h4><p>Fully structured source &mdash; no free text. The OWID/IEA panel carries numeric series only; there is no unstructured content to process.</p></div>
+      <div class="subbox"><h4>Structured data</h4><p>A fully structured annual panel: two source series, EV sales and EV share of new cars, from Our World in Data (based on the IEA Global EV Outlook), keyed by country and year, plus the paper&rsquo;s 2022 income cross-section. Wide and long shapes of the same data are kept side by side, as in Projects 1 and 2.</p></div>
+      <div class="subbox"><h4>Unstructured data</h4><p>Fully structured source: no free text. The OWID/IEA panel carries numeric series only; there is no unstructured content to process.</p></div>
     </div>
   </div>
 
   <div class="card">
     <h3>How the data was cleaned</h3>
     <ul class="clean">
-      <li>Derived columns are computed in data prep exactly as in the paper, and labelled derivations, not source data: cumulative sales (running sum &mdash; the fleet proxy behind the 15-million target), implied total market (EV sales &divide; EV share) and YoY growth.</li><li>Coverage gaps are real source gaps, kept as missing rows: a few small markets enter the OWID panel after 2010, and 6 entity-years carry sales without a published share, so no implied market is computed for them.</li><li>The source carries no BEV/PHEV split &mdash; &ldquo;EV&rdquo; means battery-electric and plug-in hybrid combined, and no chart pretends otherwise.</li><li>Total fact rows: 2,999. The panel is intrinsically smaller than Projects 1&ndash;2 (16 years &times; 64 entities is everything the source holds) &mdash; the count is stated openly, and no rows are padded or interpolated.</li>
+      <li>Derived columns are computed in data prep exactly as in the paper, and labelled derivations, not source data: cumulative sales (running sum, the fleet proxy behind the 15-million target), implied total market (EV sales &divide; EV share) and YoY growth.</li><li>Coverage gaps are real source gaps, kept as missing rows: a few small markets enter the OWID panel after 2010, and 6 entity-years carry sales without a published share, so no implied market is computed for them.</li><li>The source carries no BEV/PHEV split. &ldquo;EV&rdquo; means battery-electric and plug-in hybrid combined, and no chart pretends otherwise.</li><li>Total fact rows: 2,999. The panel is intrinsically smaller than Projects 1&ndash;2 (16 years &times; 64 entities is everything the source holds), the count is stated openly, and no rows are padded or interpolated.</li>
     </ul>
   </div>
 
   <footer>
-    Model documentation for the Power BI edition of this dashboard &mdash; the star-schema CSVs, DAX measures,
+    Model documentation for the Power BI edition of this dashboard: the star-schema CSVs, DAX measures,
     business questions and page layout live in the <a href="https://github.com/rashedrana/germany-electric-vehicle-adoption" target="_blank" rel="noopener">GitHub project</a> under
     <code>dashboard/powerbi/</code>. Built by <strong>Rashed Rana</strong> &middot; <a href="index.html">Back to the dashboard</a>
   </footer>

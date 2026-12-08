@@ -99,30 +99,30 @@ footer a{color:var(--primary-hover)}
           <tr><td class="t">FactIndicator<span class="tag fact">Fact</span></td><td>country &times; year &times; indicator</td><td class="n">4,870</td><td>CountryKey, YearKey, IndicatorKey <span class='k'>(FKs)</span> &middot; Value</td></tr>
           <tr><td class="t">FactCountryYear_Full<span class="tag fact">Fact</span></td><td>country (2023)</td><td class="n">183</td><td>CountryKey, YearKey = 2023 <span class='k'>(FKs)</span> &middot; ManufShare_Pct, GDPperCapita_PPP2021</td></tr>
           <tr><td class="t">FactIndicator_Full<span class="tag fact">Fact</span></td><td>country &times; year &times; indicator</td><td class="n">5,339</td><td><span class='k'>Long table for all 261 dimension countries: the panel series + the 2023 cross-section indicators</span></td></tr>
-          <tr><td class="t">DimCountry<span class="tag">Dim</span></td><td>country</td><td class="n">10</td><td>CountryKey <span class='k'>(PK)</span> &middot; Country, ISO_Code, Region &mdash; Germany, France, Italy, Poland, UK, US, China, Japan, EU, World</td></tr>
+          <tr><td class="t">DimCountry<span class="tag">Dim</span></td><td>country</td><td class="n">10</td><td>CountryKey <span class='k'>(PK)</span> &middot; Country, ISO_Code, Region: Germany, France, Italy, Poland, UK, US, China, Japan, EU, World</td></tr>
           <tr><td class="t">DimCountry_Full<span class="tag">Dim</span></td><td>country</td><td class="n">261</td><td>CountryKey <span class='k'>(PK)</span> &middot; every country/aggregate in the WDI extract, with World Bank region</td></tr>
-          <tr><td class="t">DimYear<span class="tag">Dim</span></td><td>year</td><td class="n">34</td><td>YearKey <span class='k'>(PK)</span> &middot; Year, Decade &mdash; 1991&ndash;2024</td></tr>
-          <tr><td class="t">DimIndicator<span class="tag">Dim</span></td><td>indicator</td><td class="n">17</td><td>IndicatorKey <span class='k'>(PK)</span> &middot; Indicator, IndicatorCode, Category, Unit &mdash; 13 WDI indicators + GDP per capita PPP + 3 derived</td></tr>
+          <tr><td class="t">DimYear<span class="tag">Dim</span></td><td>year</td><td class="n">34</td><td>YearKey <span class='k'>(PK)</span> &middot; Year, Decade: 1991&ndash;2024</td></tr>
+          <tr><td class="t">DimIndicator<span class="tag">Dim</span></td><td>indicator</td><td class="n">17</td><td>IndicatorKey <span class='k'>(PK)</span> &middot; Indicator, IndicatorCode, Category, Unit: 13 WDI indicators + GDP per capita PPP + 3 derived</td></tr>
     </table></div>
   </div>
 
   <div class="card">
     <h3>Structured &amp; unstructured data</h3>
     <div class="cols">
-      <div class="subbox"><h4>Structured data</h4><p>The World Bank WDI is a fully structured statistical panel &mdash; published indicators keyed by country and year. The model keeps two shapes: a wide country-year table for the headline measures, and a long indicator table so any WDI series can be sliced by DimIndicator[Category].</p></div>
-      <div class="subbox"><h4>Unstructured data</h4><p>Fully structured source &mdash; no free text. WDI publishes numeric indicators only; there are no comments, documents or other unstructured content to process.</p></div>
+      <div class="subbox"><h4>Structured data</h4><p>The World Bank WDI is a fully structured statistical panel: published indicators keyed by country and year. The model keeps two shapes: a wide country-year table for the headline measures, and a long indicator table so any WDI series can be sliced by DimIndicator[Category].</p></div>
+      <div class="subbox"><h4>Unstructured data</h4><p>Fully structured source: no free text. WDI publishes numeric indicators only; there are no comments, documents or other unstructured content to process.</p></div>
     </div>
   </div>
 
   <div class="card">
     <h3>How the data was cleaned</h3>
     <ul class="clean">
-      <li>Three derived indicators (DimIndicator keys 14&ndash;16) are computed in data prep exactly as in the paper: industrial employment = labour force &times; (1 &minus; unemployment rate) &times; industry employment share; manufacturing VA per industrial worker uses industry employment as a proxy for manufacturing employment and is labelled an approximation.</li><li>Coverage gaps are real WDI gaps, kept as missing rows rather than filled: Poland&rsquo;s manufacturing share starts 1995, Japan&rsquo;s 1994, the US&rsquo;s 1997, China&rsquo;s 2004; high-technology exports start 2007.</li><li>Constant-price manufacturing VA for the US, China and the world exists for 2015 only in this WDI vintage &mdash; kept as published, not interpolated.</li><li>The 183-country 2023 cross-section excludes regional aggregates &mdash; it is the research paper&rsquo;s regression sample; the full 261-row dimension keeps every country and aggregate in the extract.</li>
+      <li>Three derived indicators (DimIndicator keys 14&ndash;16) are computed in data prep exactly as in the paper: industrial employment = labour force &times; (1 &minus; unemployment rate) &times; industry employment share; manufacturing VA per industrial worker uses industry employment as a proxy for manufacturing employment and is labelled an approximation.</li><li>Coverage gaps are real WDI gaps, kept as missing rows rather than filled: Poland&rsquo;s manufacturing share starts 1995, Japan&rsquo;s 1994, the US&rsquo;s 1997, China&rsquo;s 2004; high-technology exports start 2007.</li><li>Constant-price manufacturing VA for the US, China and the world exists for 2015 only in this WDI vintage, kept as published, not interpolated.</li><li>The 183-country 2023 cross-section excludes regional aggregates, it is the research paper&rsquo;s regression sample; the full 261-row dimension keeps every country and aggregate in the extract.</li>
     </ul>
   </div>
 
   <footer>
-    Model documentation for the Power BI edition of this dashboard &mdash; the star-schema CSVs, DAX measures,
+    Model documentation for the Power BI edition of this dashboard: the star-schema CSVs, DAX measures,
     business questions and page layout live in the <a href="https://github.com/rashedrana/germany-industrial-transition" target="_blank" rel="noopener">GitHub project</a> under
     <code>dashboard/powerbi/</code>. Built by <strong>Rashed Rana</strong> &middot; <a href="index.html">Back to the dashboard</a>
   </footer>

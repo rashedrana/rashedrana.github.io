@@ -57,6 +57,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .funnel{display:flex;flex-direction:column;gap:8px;align-items:center;padding-top:6px}
 .fstage{color:#fff;text-align:center;border-radius:8px;padding:10px 6px;font-weight:700;font-size:13px;line-height:1.35}
 .fstage small{display:block;font-weight:600;font-size:11px;opacity:.85}
+.frow{display:flex;align-items:center;gap:8px;justify-content:center}
+.flab{color:var(--ink);font-weight:700;font-size:13px;line-height:1.35;text-align:left}
+.flab small{display:block;font-weight:600;font-size:11px;opacity:.85}
 .waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:300px;margin:4px auto}
 .waffle i{aspect-ratio:1;border-radius:3px;background:#ead9d2}
 .waffle i.s2{background:#e8a13a}.waffle i.s1{background:#b91c1c}
@@ -81,10 +84,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px;line-
     grew year by year and is complete (all 16 Länder) from 2020, early years are labelled wherever they appear.</div>
   </div>
   <div class="links">
-    <a href="model.html">Data Model</a>
     <a href="#source">Data source</a>
     <a href="#mapPanel">Black-spot map</a>
-    <a href="https://github.com/rashedrana/germany-accident-blackspots" target="_blank" rel="noopener">GitHub Project</a>
     <a href="https://rashedrana.github.io">Home</a>
   </div>
 </header>
@@ -217,7 +218,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px;line-
   </div>
   <div class="panel">
     <h3>Which Länder moved?: total accidents 2019 → 2024 (slope)</h3>
-    <canvas id="slope" style="width:100%;height:300px;display:block"></canvas>
+    <canvas id="slope" style="width:100%;height:520px;display:block"></canvas>
     <div class="note">All 15 Länder covered in 2019 (Mecklenburg-Vorpommern joined in 2020 and is excluded here).
     Nordrhein-Westfalen remains the largest in absolute terms; most Länder ended 2024 close to their 2019 level.</div>
   </div>
@@ -357,8 +358,14 @@ function renderFunnel(){
     [c.fatal + c.serious, 'Serious or fatal injury', '#e8a13a', Math.max(14, (c.fatal + c.serious) / c.n * 100)],
     [c.fatal, 'Fatal accidents', RED, Math.max(9, c.fatal / c.n * 100)],
   ];
-  document.getElementById('funnel').innerHTML = stages.map(([v, l, col, w]) =>
-    `<div class="fstage" style="background:${col};width:${w}%">${fmt(v)}<small>${l} · ${(v / c.n * 100).toFixed(1)}%</small></div>`).join('');
+  document.getElementById('funnel').innerHTML = stages.map(([v, l, col, w]) => {
+    const txt = `${fmt(v)}<small>${l} · ${(v / c.n * 100).toFixed(1)}%</small>`;
+    // a bar narrower than ~14% cannot hold its own text: keep the bar
+    // proportional, put the label beside it instead of clipping it
+    return w < 14
+      ? `<div class="frow"><div class="fstage" style="background:${col};width:56px;flex:none"></div><div class="flab">${txt}</div></div>`
+      : `<div class="fstage" style="background:${col};width:${w}%">${txt}</div>`;
+  }).join('');
 }
 function renderWaffle(){
   const c = cell(); if (!c) return;
@@ -468,15 +475,33 @@ function renderTreemap(){
 }
 
 /* ---------- slope chart ---------- */
+// spread label positions so no two labels on the same side sit closer
+// than minGap px (small Länder cluster within a few px on the true scale)
+function spread(ys, minGap, lo, hi){
+  const out = ys.slice();
+  for (let i = 1; i < out.length; i++) out[i] = Math.max(out[i], out[i-1] + minGap);
+  for (let i = out.length - 2; i >= 0; i--) out[i] = Math.min(out[i], out[i+1] - minGap);
+  // shift the whole block to fit, never clamp single labels, that piles
+  // them all onto the same line (the bug the first version had)
+  const over = out[out.length - 1] - hi;
+  if (over > 0){ for (let i = 0; i < out.length; i++) out[i] -= over; }
+  const under = lo - out[0];
+  if (under > 0){ for (let i = 0; i < out.length; i++) out[i] += under; }
+  return out;
+}
 function renderSlope(){
   const cv = document.getElementById('slope'), dpr = window.devicePixelRatio || 1;
-  const W = cv.clientWidth, H = 300;
+  const W = cv.clientWidth, H = 520;
   cv.width = W * dpr; cv.height = H * dpr;
   const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
   const rows = DATA.slope.slice().sort((a, b) => b.y2019 - a.y2019);
   const max = Math.max(...rows.map(r => Math.max(r.y2019, r.y2024))) * 1.05;
-  const x1 = 118, x2 = W - 118, top = 14, bot = H - 14;
+  const x1 = 162, x2 = W - 118, top = 14, bot = H - 14;
   const Y = v => top + (1 - v / max) * (bot - top);
+  const leftY = spread(rows.map(r => Y(r.y2019)), 13, top, bot - 4);
+  const rightIdx = rows.map((r, i) => i).sort((a, b) => rows[b].y2024 - rows[a].y2024);
+  const rightY = new Array(rows.length);
+  spread(rightIdx.map(i => Y(rows[i].y2024)), 13, top, bot - 4).forEach((y, k) => { rightY[rightIdx[k]] = y; });
   ctx.font = '600 11px sans-serif';
   rows.forEach((r, i) => {
     const col = r.chg > 0.5 ? RED : (r.chg < -0.5 ? '#059669' : SLATE);
@@ -484,8 +509,12 @@ function renderSlope(){
     ctx.beginPath(); ctx.moveTo(x1, Y(r.y2019)); ctx.lineTo(x2, Y(r.y2024)); ctx.stroke();
     ctx.fillStyle = col;
     ctx.beginPath(); ctx.arc(x1, Y(r.y2019), 3, 0, 7); ctx.arc(x2, Y(r.y2024), 3, 0, 7); ctx.fill();
-    ctx.textAlign = 'right'; ctx.fillText(`${r.land} ${fmt(r.y2019)}`, x1 - 8, Y(r.y2019) + 4);
-    ctx.textAlign = 'left'; ctx.fillText(`${fmt(r.y2024)} (${r.chg > 0 ? '+' : ''}${r.chg}%)`, x2 + 8, Y(r.y2024) + 4);
+    // leader tick when the label had to move away from its dot
+    ctx.strokeStyle = col; ctx.lineWidth = 1;
+    if (Math.abs(leftY[i] - Y(r.y2019)) > 2){ ctx.beginPath(); ctx.moveTo(x1 - 3, Y(r.y2019)); ctx.lineTo(x1 - 8, leftY[i] + 4); ctx.stroke(); }
+    if (Math.abs(rightY[i] - Y(r.y2024)) > 2){ ctx.beginPath(); ctx.moveTo(x2 + 3, Y(r.y2024)); ctx.lineTo(x2 + 8, rightY[i] + 4); ctx.stroke(); }
+    ctx.textAlign = 'right'; ctx.fillText(`${r.land} ${fmt(r.y2019)}`, x1 - 8, leftY[i] + 4);
+    ctx.textAlign = 'left'; ctx.fillText(`${fmt(r.y2024)} (${r.chg > 0 ? '+' : ''}${r.chg}%)`, x2 + 8, rightY[i] + 4);
   });
   ctx.fillStyle = '#7a6f68'; ctx.textAlign = 'center';
   ctx.fillText('2019', x1, H - 1); ctx.fillText('2024', x2, H - 1);
@@ -575,6 +604,5 @@ fillTable('topRateTbl', DATA.topRate, true);
 fillTable('topCountTbl', DATA.topCount, false);
 let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { drawMap(); renderTreemap(); renderSlope(); }, 250); });
 </script>
-<script src="../../assets/i18n.js"></script>
 </body>
 </html>
