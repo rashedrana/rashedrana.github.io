@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Germany EV Adoption Dashboard: From 140 Cars to 860,000, 2010–2025</title>
+<meta name="description" content="Interactive dashboard on Germany's electric-car adoption 2010–2025: sales, market share, the 2023–24 subsidy shock, the 2025 rebound and the road to 15 million EVs by 2030, with nine peer countries. Real data: Our World in Data / IEA. Companion to the research paper by Rashed Rana.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="../../assets/i18n.js"></script>
+<style>
+:root{
+  --bg:#f7f6fa; --card:#ffffff; --ink:#1e1b26; --muted:#6d6879; --border:#e4e0ee;
+  --accent:#7c3aed; --accent2:#0078d4; --good:#059669; --bad:#dc2626;
+  --shadow:0 6px 22px rgba(30,20,60,.08); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 46px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{font-size:25px;line-height:1.2}
+h1 .thin{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.links{display:flex;gap:8px}
+.links a{font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--card);padding:7px 12px;border-radius:999px;color:var(--ink);text-decoration:none}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.panel h3{font-size:13px;letter-spacing:1.1px;color:var(--muted);margin-bottom:10px;text-transform:uppercase}
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap}
+.cbtn{border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.cbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cbtn.tgl.on{background:var(--accent2);border-color:var(--accent2)}
+input[type=range]{width:100%;accent-color:var(--accent);margin-top:8px}
+.yearbig{font-size:30px;font-weight:800;color:var(--accent);line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.kpi .v{font-size:23px;font-weight:800}
+.kpi .u{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .l{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi .d{font-size:11.5px;font-weight:700;margin-top:6px}
+.d.up{color:var(--good)} .d.dn{color:var(--bad)} .d.flat{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chartbox{position:relative;height:300px}
+.chartbox.sm{height:262px}
+.fixed-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:none;color:var(--muted);border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.statline{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.statline b{color:var(--ink)}
+/* retrofit visuals (Q15–Q19) */
+.slope-wrap svg{width:100%;height:auto;display:block}
+.hm{border-collapse:separate;border-spacing:2px;width:100%;font-size:10.5px}
+.hm th{color:var(--muted);font-weight:600;padding:2px 1px;text-align:center;white-space:nowrap}
+.hm th.cn{text-align:left;font-size:11.5px;color:var(--ink);padding-right:6px}
+.hm td{border-radius:4px;text-align:center;padding:4px 0;min-width:29px;font-weight:600}
+.hm td.na{background:#f0edf6;color:#b6b0c6}
+.legend-scale{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend-bar{flex:0 0 130px;height:9px;border-radius:5px;background:linear-gradient(90deg,#f3effc,#7c3aed)}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:320px;margin:8px auto}
+.wcell{aspect-ratio:1;border-radius:4px;background:#e9e4f5}
+.wcell.on{background:var(--accent)}
+.wlegend{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--muted);margin-top:4px}
+.wlegend b{color:var(--ink)}
+.tilemap{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:4px}
+.tile{border-radius:6px;padding:5px 1px 4px;text-align:center;font-size:9.5px;line-height:1.3;font-weight:700;min-width:0}
+.tile small{display:block;font-weight:600;font-size:10px}
+.tile.deu{outline:3px solid var(--ink);outline-offset:-1px}
+.src p{font-size:13px;line-height:1.65;margin-bottom:6px}
+.src p:last-child{margin-bottom:0}
+.src a{color:var(--accent)}
+footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px}
+footer a{color:var(--accent)}
+@media (max-width:980px){ .kpis{grid-template-columns:repeat(3,1fr)} .controls,.grid2,.grid2b{grid-template-columns:1fr} }
+@media (max-width:560px){ .kpis{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Germany's EV Adoption <span class="thin">Dashboard</span></h1>
+      <div class="sub">From 140 cars to 860,000: electric-car sales, market share, the subsidy shock and the road to 15 million by 2030 · 2010–2025 · Germany with France, the UK, the Netherlands, Denmark, Norway, Sweden, China, the US &amp; the EU · Data: Our World in Data / IEA</div>
+    </div>
+    <div class="links">
+      <a href="model.html">Data Model</a>
+      <a href="https://github.com/rashedrana/germany-electric-vehicle-adoption" target="_blank" rel="noopener">GitHub Project</a>
+      <a href="https://github.com/rashedrana/germany-electric-vehicle-adoption" target="_blank" rel="noopener">Research Paper (repo)</a>
+      <a href="https://rashedrana.github.io">Home</a>
+    </div>
+  </header>
+
+  <!-- ============ SLICERS ============ -->
+  <div class="panel">
+    <div class="controls">
+      <div>
+        <h3>Country (main view)</h3>
+        <div class="btnrow" id="countryBtns"></div>
+      </div>
+      <div>
+        <h3>Focus year</h3>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="yearbig" id="yearBig">2025</div>
+          <div style="flex:1">
+            <input type="range" id="yearSlider" min="2010" max="2025" step="1" value="2025">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>2010</span><span>2025</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Trend chart shows</h3>
+        <div class="btnrow" id="metricBtns">
+          <button class="cbtn on" data-m="evSales">EV sales</button>
+          <button class="cbtn" data-m="evShare">EV share</button>
+          <button class="cbtn" data-m="cumSales">Cumulative sales</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ KPI CARDS ============ -->
+  <div class="kpis" id="kpis"></div>
+
+  <!-- ============ CHARTS ROW 1 ============ -->
+  <div class="grid2">
+    <div class="panel">
+      <h3 id="trendTitle">Electric cars sold per year</h3>
+      <div style="margin-bottom:8px" class="btnrow" id="trendToggles"></div>
+      <div class="chartbox"><canvas id="trendChart"></canvas></div>
+      <div class="statline" id="statTrend"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Full 2010–2025 series by design: the year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
+    </div>
+    <div class="panel">
+      <h3 id="compareTitle">EV share of new cars by country: 2025</h3>
+      <div class="chartbox"><canvas id="compareChart"></canvas></div>
+      <div class="statline" id="statCompare"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Click a bar to make that country the main view. Countries without data for the focus year are hidden.</div>
+    </div>
+  </div>
+
+  <!-- ============ CHARTS ROW 2 ============ -->
+  <div class="grid2b">
+    <div class="panel">
+      <h3 id="growthTitle">Year-on-year sales growth: Germany</h3>
+      <div class="chartbox sm"><canvas id="growthChart"></canvas></div>
+      <div class="statline" id="statGrowth"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px" id="growthCaption">Year-on-year change in Germany's EV sales. Strongest year: 2011 (+1071.4%); weakest: 2024 (−18.6%); latest: 2025 (+50.9%).</div>
+    </div>
+    <div class="panel">
+      <h3 id="marketTitle">The whole car market: Germany (implied)</h3>
+      <div class="chartbox sm"><canvas id="marketChart"></canvas></div>
+      <div class="statline" id="statMarket"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px" id="marketCaption">Total market implied by sales ÷ share. Germany: 2,857,143 cars (2010) → 2,866,667 (2025), +0.3%; EV sales 140 → 860,000. In 2022→2024 the total market grew +6.4% while EV sales fell −31.3%. The dip was a share collapse, not a shrinking market.</div>
+    </div>
+  </div>
+
+  <!-- ============ CHARTS ROW 3 ============ -->
+  <div class="grid2b">
+    <div class="panel">
+      <h3>The road to 15 million: Germany's EV fleet (cumulative sales)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <div class="chartbox sm"><canvas id="targetChart"></canvas></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Fleet proxied by cumulative sales (the paper's method). Hitting 15m by 2030 needs 2,131,704 sales a year, 2.48× the 2025 pace. At the flat 2025 pace Germany reaches only ~8.6m.</div>
+      <div class="statline"><b>Stat:</b> Cumulative sales reach 4,341,480 by end-2025, 28.9% of the 15m target. The gap is 10,658,520 cars, needing 2,131,704 sales a year (2.48× the 2025 pace); at a flat 2025 pace the fleet reaches only about 8.6m by 2030. <b>Takeaway:</b> the target is out of reach on the current trajectory, sales would have to run at two-and-a-half times the record 2025 pace for five straight years.</div>
+    </div>
+    <div class="panel">
+      <h3>EV share league table: top 12 countries, 2025<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <div class="chartbox sm"><canvas id="rankChart"></canvas></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Germany's 30.0% ranks only #19 of 59 countries, but its 860,000 cars rank #3 in the world by volume.</div>
+      <div class="statline"><b>Stat:</b> the top 12 run from Norway (97.0%) through Denmark (71.0%), Nepal (68.0%), Iceland (62.0%), Sweden (61.0%), the Netherlands (58.0%), Finland (57.0%) and China (53.0%) to Belgium (44.0%), Vietnam (40.0%), Portugal (38.0%) and Singapore (37.0%). Germany, at 30.0%, is not in the top 12 at all, yet its 860,000 cars are the world's third-largest volume. <b>Takeaway:</b> share rank and volume rank tell opposite stories, a big market at a middling adoption rate.</div>
+    </div>
+  </div>
+
+  <!-- ============ CROSS-SECTION ============ -->
+  <div class="panel">
+    <h3>Does income explain EV adoption? EV share vs GDP per capita, 59 countries (2022)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+    <div class="chartbox sm"><canvas id="crossChart"></canvas></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">Each dot is a country (2022, the paper's regression sample). Richer countries adopt more (slope +10.6 pp per log unit of GDP per capita), but income explains only 19% of the variation (R² = 0.189), and Germany (purple) sits 11.2 pp above its income-predicted share.</div>
+    <div class="statline"><b>Stat:</b> across 59 countries in 2022, income explains only 18.9% of the variation in EV share (OLS slope +10.63 pp per log unit of GDP per capita, p = 0.0006). Germany (31.0% at $46,495 per capita) sits +11.2 pp above its income-predicted share (19.8%); Nepal is the famous outlier (29.0% on $3,229 per capita). <b>Takeaway:</b> policy, not wealth, does the heavy lifting, a rich country does not automatically electrify, and a poor one can.</div>
+  </div>
+
+  <!-- ============ ADVANCED VISUALS (Q15–Q19) ============ -->
+  <div class="grid2b">
+    <div class="panel">
+      <h3>A decade of catch-up: EV share 2015 vs 2025 (slope chart)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <div class="slope-wrap" id="slopeChart"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">In 2015 only Norway (22.0%) was past take-off, every other peer sat at or below 3.5%. Norway also gained the most (+75.0 pp), ahead of Denmark (+68.7 pp) and Sweden (+58.6 pp). Germany gained +29.3 pp; the United States the least (+9.3 pp).</div>
+      <div class="statline"><b>Stat:</b> Norway gained most (+75.0 pp, 22.0% to 97.0%), then Denmark (+68.7 pp), Sweden (+58.6 pp), the Netherlands (+54.5 pp) and China (+51.9 pp); Germany gained +29.3 pp (0.73% to 30.0%, a 41× relative increase) and the United States the least (+9.3 pp). In 2015 nine of the ten peers sat at or below 3.5%; by 2025 five peers were at 50% or more. <b>Takeaway:</b> every peer started from near zero in 2015, the decade's story is how fast each one moved, not where it started.</div>
+    </div>
+    <div class="panel">
+      <h3>Out of every 100 new cars: Germany, 2025 (waffle chart)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <div class="waffle" id="waffle"></div>
+      <div class="wlegend" id="waffleLegend"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Each square is one car in 100. In 2015 the same grid would have shown fewer than one filled square (0.7%); even the 2022 peak year filled only 31.</div>
+      <div class="statline"><b>Stat:</b> 30 of every 100 new cars sold in Germany in 2025 were electric (BEV + PHEV combined), 70 were not. In 2015 the same grid would have shown fewer than one filled square (0.73%); even the 2022 peak year filled only 31. <b>Takeaway:</b> the 2025 rebound essentially restored the 2022 peak share, on a bigger market.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>The heat of adoption: EV share (%) by country and year (heatmap)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+    <div style="overflow-x:auto"><table class="hm" id="heatmap"></table></div>
+    <div class="legend-scale"><span>0%</span><div class="legend-bar"></div><span>100% of new cars electric</span><span style="margin-left:10px">Grey = no data (Denmark before 2011)</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">The tipping year clusters on 2020, Germany, France, the UK, Denmark and the EU27 all first crossed 10% that year. Norway crossed 50% first (2019); by 2025 five of the ten peers sat at 50% or more. The panel median rose from 1.2% (2015) to 44.0% (2025).</div>
+    <div class="statline"><b>Stat:</b> the tipping year clusters on 2020, Germany, France, the UK, Denmark and the EU27 all first crossed 10% that year (Norway 2014, the Netherlands 2016, Sweden 2019; the United States only in 2024). Norway crossed 50% first (2019), followed by Sweden (2022), Denmark (2024) and the Netherlands and China (2025). The panel median rose from 1.2% (2015) to 44.0% (2025); in 2010 the highest share anywhere in the panel was 0.28% (Norway). Denmark has no 2010 value, the cell stays empty, never filled. <b>Takeaway:</b> adoption tipped almost everywhere at once in 2020, then the leaders pulled away.</div>
+  </div>
+
+  <div class="grid2b">
+    <div class="panel">
+      <h3>Step by step to 15 million: fleet vs the required path (step line)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <div class="chartbox sm"><canvas id="stepChart"></canvas></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Each step is one year of sales added to the fleet. The actual staircase reaches 4,341,480 by end-2025, 28.9% of the target. The required straight-line path (2,131,704 added every year) would need the fleet to almost double by 2027 (8,604,888).</div>
+      <div class="statline"><b>Stat:</b> the actual staircase reaches 4,341,480 by end-2025, 28.9% of the target. The required path adds a constant 2,131,704 cars every year, so the fleet would have to almost double by 2027 (8,604,888) and land exactly on 15,000,000 at end-2030. Every year run at the 2025 pace (860,000) instead of the required pace widens the final gap by a further about 1.27 million cars. <b>Takeaway:</b> each year at the 2025 pace costs another about 1.27m cars of the 2030 target, the gap compounds.</div>
+    </div>
+    <div class="panel">
+      <h3>Europe 2025: EV share by country (tile map)<span class="fixed-badge">Fixed comparison: ignores slicers by design</span></h3>
+      <div class="tilemap" id="tilemap"></div>
+      <div class="legend-scale"><span>0%</span><div class="legend-bar"></div><span>100% of new cars electric</span></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">One tile per country, placed roughly where it sits on the map. The six countries at 50%+ are all northern; Germany (outlined) ranks #14 of the 31 European countries in the panel, above the European median of 22.0%. The bottom is south-eastern: Croatia 5.4%, Romania 5.6%, Bulgaria 6.0%.</div>
+      <div class="statline"><b>Stat:</b> Norway (97.0%) tops Europe, then Denmark (71.0%), Iceland (62.0%), Sweden (61.0%), the Netherlands (58.0%) and Finland (57.0%), all six countries above 50% are northern. Germany's 30.0% ranks #14 of the 31 European countries in the panel, above the European median of 22.0%; 15 of the 31 are at 25% or more. The bottom is south-eastern: Croatia 5.4%, Romania 5.6%, Bulgaria 6.0% and Slovakia 9.1%. <b>Takeaway:</b> Europe's EV map is a north-south divide, the north is past halfway while the south-east has barely started.</div>
+    </div>
+  </div>
+
+  <!-- ============ DATA SOURCE ============ -->
+  <div class="panel src">
+    <h3>Data source</h3>
+    <p><strong>Our World in Data</strong>, electric car sales and market-share data, sourced by OWID from the <strong>IEA Global EV Outlook</strong>:
+    <a href="https://ourworldindata.org/grapher/electric-car-sales" target="_blank" rel="noopener">ourworldindata.org/grapher/electric-car-sales</a></p>
+    <p>Coverage: <strong>64 countries/aggregates, 2010–2025, 2,999 fact rows</strong> in the Power BI star schema in this repo (10-country peer panel plus the full 64-entity dataset). Every figure on this page matches the linked scientific paper, <em>“From 140 to 860,000: Electric Vehicle Adoption in Germany, 2010–2025”</em>, number for number.</p>
+    <p>Electric cars are battery-electric (BEV) and plug-in hybrid (PHEV) cars combined, <strong>the source data has no BEV/PHEV split</strong>, so no chart here invents one. Cumulative sales (fleet proxy) and the implied total market (sales ÷ share) are derived exactly as documented in the paper.</p>
+  </div>
+
+  <footer>
+    Built by <strong>Rashed Rana</strong> as the interactive companion to the research paper
+    <em>“From 140 to 860,000: Electric Vehicle Adoption in Germany, 2010–2025, Growth, the Subsidy Shock, and the European Comparison”</em>, the full analysis, SQL queries and paper live in the
+    <a href="https://github.com/rashedrana/germany-electric-vehicle-adoption" target="_blank" rel="noopener">GitHub project</a>.
+    This web edition mirrors the Power BI report (star-schema model, DAX measures and page layout in the repo under
+    <code>dashboard/powerbi/</code>). Data: Our World in Data (based on IEA Global EV Outlook), electric cars are
+    battery-electric and plug-in hybrid cars combined; the source data has no BEV/PHEV split. Total market and fleet
+    figures are derived (sales ÷ share; cumulative sales) exactly as documented in the paper.
+  </footer>
+</div>
+
+<script>
+const DATA = {
+ "years": [
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "countries": [
+  "Germany",
+  "France",
+  "United Kingdom",
+  "Netherlands",
+  "Denmark",
+  "Norway",
+  "Sweden",
+  "China",
+  "United States",
+  "European Union (27)"
+ ],
+ "iso": {
+  "Germany": "DEU",
+  "France": "FRA",
+  "United Kingdom": "GBR",
+  "Netherlands": "NLD",
+  "Denmark": "DNK",
+  "Norway": "NOR",
+  "Sweden": "SWE",
+  "China": "CHN",
+  "United States": "USA",
+  "European Union (27)": "OWID_EU27"
+ },
+ "series": {
+  "Germany": {
+   "evSales": [
+    140.0,
+    1640.0,
+    3400.0,
+    6800.0,
+    13500.0,
+    23000.0,
+    24000.0,
+    54000.0,
+    67000.0,
+    108000.0,
+    390000.0,
+    690000.0,
+    830000.0,
+    700000.0,
+    570000.0,
+    860000.0
+   ],
+   "evShare": [
+    0.0049,
+    0.052,
+    0.11,
+    0.23,
+    0.45,
+    0.73,
+    0.74,
+    1.6,
+    2.0,
+    3.0,
+    14.0,
+    26.0,
+    31.0,
+    24.0,
+    20.0,
+    30.0
+   ],
+   "cumSales": [
+    140.0,
+    1780.0,
+    5180.0,
+    11980.0,
+    25480.0,
+    48480.0,
+    72480.0,
+    126480.0,
+    193480.0,
+    301480.0,
+    691480.0,
+    1381480.0,
+    2211480.0,
+    2911480.0,
+    3481480.0,
+    4341480.0
+   ],
+   "yoyPct": [
+    null,
+    1071.4,
+    107.3,
+    100.0,
+    98.5,
+    70.4,
+    4.3,
+    125.0,
+    24.1,
+    61.2,
+    261.1,
+    76.9,
+    20.3,
+    -15.7,
+    -18.6,
+    50.9
+   ],
+   "totalMarket": [
+    2857143,
+    3153846,
+    3090909,
+    2956522,
+    3000000,
+    3150685,
+    3243243,
+    3375000,
+    3350000,
+    3600000,
+    2785714,
+    2653846,
+    2677419,
+    2916667,
+    2850000,
+    2866667
+   ],
+   "nonEV": [
+    2857003,
+    3152206,
+    3087509,
+    2949722,
+    2986500,
+    3127685,
+    3219243,
+    3321000,
+    3283000,
+    3492000,
+    2395714,
+    1963846,
+    1847419,
+    2216667,
+    2280000,
+    2006667
+   ]
+  },
+  "France": {
+   "evSales": [
+    272.0,
+    2656.0,
+    6360.0,
+    9750.0,
+    13100.0,
+    23800.0,
+    30600.0,
+    38000.0,
+    48000.0,
+    64000.0,
+    185000.0,
+    310000.0,
+    340000.0,
+    470000.0,
+    450000.0,
+    450000.0
+   ],
+   "evShare": [
+    0.012,
+    0.12,
+    0.33,
+    0.53,
+    0.69,
+    1.2,
+    1.4,
+    1.7,
+    2.0,
+    2.7,
+    11.0,
+    17.0,
+    20.0,
+    25.0,
+    24.0,
+    26.0
+   ],
+   "cumSales": [
+    272.0,
+    2928.0,
+    9288.0,
+    19038.0,
+    32138.0,
+    55938.0,
+    86538.0,
+    124538.0,
+    172538.0,
+    236538.0,
+    421538.0,
+    731538.0,
+    1071538.0,
+    1541538.0,
+    1991538.0,
+    2441538.0
+   ],
+   "yoyPct": [
+    null,
+    876.5,
+    139.5,
+    53.3,
+    34.4,
+    81.7,
+    28.6,
+    24.2,
+    26.3,
+    33.3,
+    189.1,
+    67.6,
+    9.7,
+    38.2,
+    -4.3,
+    0.0
+   ],
+   "totalMarket": [
+    2266667,
+    2213333,
+    1927273,
+    1839623,
+    1898551,
+    1983333,
+    2185714,
+    2235294,
+    2400000,
+    2370370,
+    1681818,
+    1823529,
+    1700000,
+    1880000,
+    1875000,
+    1730769
+   ],
+   "nonEV": [
+    2266395,
+    2210677,
+    1920913,
+    1829873,
+    1885451,
+    1959533,
+    2155114,
+    2197294,
+    2352000,
+    2306370,
+    1496818,
+    1513529,
+    1360000,
+    1410000,
+    1425000,
+    1280769
+   ]
+  },
+  "United Kingdom": {
+   "evSales": [
+    261.0,
+    1207.0,
+    2570.0,
+    3700.0,
+    14500.0,
+    29000.0,
+    39000.0,
+    49000.0,
+    62000.0,
+    75000.0,
+    178000.0,
+    310000.0,
+    370000.0,
+    450000.0,
+    550000.0,
+    700000.0
+   ],
+   "evShare": [
+    0.013,
+    0.062,
+    0.13,
+    0.16,
+    0.59,
+    1.1,
+    1.4,
+    1.9,
+    2.6,
+    3.2,
+    11.0,
+    18.0,
+    22.0,
+    23.0,
+    27.0,
+    35.0
+   ],
+   "cumSales": [
+    261.0,
+    1468.0,
+    4038.0,
+    7738.0,
+    22238.0,
+    51238.0,
+    90238.0,
+    139238.0,
+    201238.0,
+    276238.0,
+    454238.0,
+    764238.0,
+    1134238.0,
+    1584238.0,
+    2134238.0,
+    2834238.0
+   ],
+   "yoyPct": [
+    null,
+    362.5,
+    112.9,
+    44.0,
+    291.9,
+    100.0,
+    34.5,
+    25.6,
+    26.5,
+    21.0,
+    137.3,
+    74.2,
+    19.4,
+    21.6,
+    22.2,
+    27.3
+   ],
+   "totalMarket": [
+    2007692,
+    1946774,
+    1976923,
+    2312500,
+    2457627,
+    2636364,
+    2785714,
+    2578947,
+    2384615,
+    2343750,
+    1618182,
+    1722222,
+    1681818,
+    1956522,
+    2037037,
+    2000000
+   ],
+   "nonEV": [
+    2007431,
+    1945567,
+    1974353,
+    2308800,
+    2443127,
+    2607364,
+    2746714,
+    2529947,
+    2322615,
+    2268750,
+    1440182,
+    1412222,
+    1311818,
+    1506522,
+    1487037,
+    1300000
+   ]
+  },
+  "Netherlands": {
+   "evSales": [
+    120.0,
+    877.0,
+    5090.0,
+    22600.0,
+    14700.0,
+    15400.0,
+    43000.0,
+    26000.0,
+    27600.0,
+    66500.0,
+    87000.0,
+    94000.0,
+    107000.0,
+    156000.0,
+    182000.0,
+    228000.0
+   ],
+   "evShare": [
+    0.025,
+    0.16,
+    1.0,
+    5.5,
+    3.9,
+    3.5,
+    11.0,
+    6.4,
+    6.2,
+    15.0,
+    25.0,
+    29.0,
+    35.0,
+    44.0,
+    48.0,
+    58.0
+   ],
+   "cumSales": [
+    120.0,
+    997.0,
+    6087.0,
+    28687.0,
+    43387.0,
+    58787.0,
+    101787.0,
+    127787.0,
+    155387.0,
+    221887.0,
+    308887.0,
+    402887.0,
+    509887.0,
+    665887.0,
+    847887.0,
+    1075887.0
+   ],
+   "yoyPct": [
+    null,
+    630.8,
+    480.4,
+    344.0,
+    -35.0,
+    4.8,
+    179.2,
+    -39.5,
+    6.2,
+    140.9,
+    30.8,
+    8.0,
+    13.8,
+    45.8,
+    16.7,
+    25.3
+   ],
+   "totalMarket": [
+    480000,
+    548125,
+    509000,
+    410909,
+    376923,
+    440000,
+    390909,
+    406250,
+    445161,
+    443333,
+    348000,
+    324138,
+    305714,
+    354545,
+    379167,
+    393103
+   ],
+   "nonEV": [
+    479880,
+    547248,
+    503910,
+    388309,
+    362223,
+    424600,
+    347909,
+    380250,
+    417561,
+    376833,
+    261000,
+    230138,
+    198714,
+    198545,
+    197167,
+    165103
+   ]
+  },
+  "Denmark": {
+   "evSales": [
+    null,
+    422.0,
+    502.0,
+    510.0,
+    1690.0,
+    4720.0,
+    1870.0,
+    1330.0,
+    4600.0,
+    9400.0,
+    32000.0,
+    65000.0,
+    57000.0,
+    80000.0,
+    96100.0,
+    134700.0
+   ],
+   "evShare": [
+    null,
+    0.25,
+    0.29,
+    0.28,
+    0.91,
+    2.3,
+    0.85,
+    0.6,
+    2.1,
+    4.2,
+    16.0,
+    35.0,
+    38.0,
+    46.0,
+    56.0,
+    71.0
+   ],
+   "cumSales": [
+    null,
+    422.0,
+    924.0,
+    1434.0,
+    3124.0,
+    7844.0,
+    9714.0,
+    11044.0,
+    15644.0,
+    25044.0,
+    57044.0,
+    122044.0,
+    179044.0,
+    259044.0,
+    355144.0,
+    489844.0
+   ],
+   "yoyPct": [
+    null,
+    null,
+    19.0,
+    1.6,
+    231.4,
+    179.3,
+    -60.4,
+    -28.9,
+    245.9,
+    104.3,
+    240.4,
+    103.1,
+    -12.3,
+    40.4,
+    20.1,
+    40.2
+   ],
+   "totalMarket": [
+    null,
+    168800,
+    173103,
+    182143,
+    185714,
+    205217,
+    220000,
+    221667,
+    219048,
+    223810,
+    200000,
+    185714,
+    150000,
+    173913,
+    171607,
+    189718
+   ],
+   "nonEV": [
+    null,
+    168378,
+    172601,
+    181633,
+    184024,
+    200497,
+    218130,
+    220337,
+    214448,
+    214410,
+    168000,
+    120714,
+    93000,
+    93913,
+    75507,
+    55018
+   ]
+  },
+  "Norway": {
+   "evSales": [
+    360.0,
+    2000.0,
+    4220.0,
+    8240.0,
+    21700.0,
+    33900.0,
+    45000.0,
+    62000.0,
+    73000.0,
+    79000.0,
+    106000.0,
+    148000.0,
+    156000.0,
+    110000.0,
+    113500.0,
+    172800.0
+   ],
+   "evShare": [
+    0.28,
+    1.4,
+    3.1,
+    5.8,
+    15.0,
+    22.0,
+    29.0,
+    39.0,
+    49.0,
+    56.0,
+    75.0,
+    86.0,
+    89.0,
+    90.0,
+    92.0,
+    97.0
+   ],
+   "cumSales": [
+    360.0,
+    2360.0,
+    6580.0,
+    14820.0,
+    36520.0,
+    70420.0,
+    115420.0,
+    177420.0,
+    250420.0,
+    329420.0,
+    435420.0,
+    583420.0,
+    739420.0,
+    849420.0,
+    962920.0,
+    1135720.0
+   ],
+   "yoyPct": [
+    null,
+    455.6,
+    111.0,
+    95.3,
+    163.3,
+    56.2,
+    32.7,
+    37.8,
+    17.7,
+    8.2,
+    34.2,
+    39.6,
+    5.4,
+    -29.5,
+    3.2,
+    52.2
+   ],
+   "totalMarket": [
+    128571,
+    142857,
+    136129,
+    142069,
+    144667,
+    154091,
+    155172,
+    158974,
+    148980,
+    141071,
+    141333,
+    172093,
+    175281,
+    122222,
+    123370,
+    178144
+   ],
+   "nonEV": [
+    128211,
+    140857,
+    131909,
+    133829,
+    122967,
+    120191,
+    110172,
+    96974,
+    75980,
+    62071,
+    35333,
+    24093,
+    19281,
+    12222,
+    9870,
+    5344
+   ]
+  },
+  "Sweden": {
+   "evSales": [
+    4.0,
+    180.0,
+    930.0,
+    1530.0,
+    4600.0,
+    8700.0,
+    12900.0,
+    20400.0,
+    29100.0,
+    41000.0,
+    94000.0,
+    135000.0,
+    163000.0,
+    171000.0,
+    157000.0,
+    173000.0
+   ],
+   "evShare": [
+    0.0013,
+    0.054,
+    0.31,
+    0.53,
+    1.4,
+    2.4,
+    3.4,
+    5.1,
+    7.6,
+    11.0,
+    32.0,
+    43.0,
+    54.0,
+    60.0,
+    58.0,
+    61.0
+   ],
+   "cumSales": [
+    4.0,
+    184.0,
+    1114.0,
+    2644.0,
+    7244.0,
+    15944.0,
+    28844.0,
+    49244.0,
+    78344.0,
+    119344.0,
+    213344.0,
+    348344.0,
+    511344.0,
+    682344.0,
+    839344.0,
+    1012344.0
+   ],
+   "yoyPct": [
+    null,
+    4400.0,
+    416.7,
+    64.5,
+    200.7,
+    89.1,
+    48.3,
+    58.1,
+    42.6,
+    40.9,
+    129.3,
+    43.6,
+    20.7,
+    4.9,
+    -8.2,
+    10.2
+   ],
+   "totalMarket": [
+    307692,
+    333333,
+    300000,
+    288679,
+    328571,
+    362500,
+    379412,
+    400000,
+    382895,
+    372727,
+    293750,
+    313953,
+    301852,
+    285000,
+    270690,
+    283607
+   ],
+   "nonEV": [
+    307688,
+    333153,
+    299070,
+    287149,
+    323971,
+    353800,
+    366512,
+    379600,
+    353795,
+    331727,
+    199750,
+    178953,
+    138852,
+    114000,
+    113690,
+    110607
+   ]
+  },
+  "China": {
+   "evSales": [
+    1440.0,
+    5120.0,
+    9860.0,
+    15730.0,
+    74000.0,
+    211000.0,
+    339000.0,
+    580000.0,
+    1090000.0,
+    1070000.0,
+    1150000.0,
+    3250000.0,
+    6000000.0,
+    8200000.0,
+    11300000.0,
+    13300000.0
+   ],
+   "evShare": [
+    0.01,
+    0.034,
+    0.073,
+    0.096,
+    0.41,
+    1.1,
+    1.5,
+    2.4,
+    4.7,
+    5.0,
+    5.7,
+    16.0,
+    29.0,
+    38.0,
+    48.0,
+    53.0
+   ],
+   "cumSales": [
+    1440.0,
+    6560.0,
+    16420.0,
+    32150.0,
+    106150.0,
+    317150.0,
+    656150.0,
+    1236150.0,
+    2326150.0,
+    3396150.0,
+    4546150.0,
+    7796150.0,
+    13796150.0,
+    21996150.0,
+    33296150.0,
+    46596150.0
+   ],
+   "yoyPct": [
+    null,
+    255.6,
+    92.6,
+    59.5,
+    370.4,
+    185.1,
+    60.7,
+    71.1,
+    87.9,
+    -1.8,
+    7.5,
+    182.6,
+    84.6,
+    36.7,
+    37.8,
+    17.7
+   ],
+   "totalMarket": [
+    14400000,
+    15058824,
+    13506849,
+    16385417,
+    18048780,
+    19181818,
+    22600000,
+    24166667,
+    23191489,
+    21400000,
+    20175439,
+    20312500,
+    20689655,
+    21578947,
+    23541667,
+    25094340
+   ],
+   "nonEV": [
+    14398560,
+    15053704,
+    13496989,
+    16369687,
+    17974780,
+    18970818,
+    22261000,
+    23586667,
+    22101489,
+    20330000,
+    19025439,
+    17062500,
+    14689655,
+    13378947,
+    12241667,
+    11794340
+   ]
+  },
+  "United States": {
+   "evSales": [
+    1200.0,
+    17800.0,
+    54000.0,
+    97000.0,
+    118000.0,
+    114000.0,
+    160000.0,
+    194000.0,
+    360000.0,
+    325000.0,
+    294000.0,
+    630000.0,
+    990000.0,
+    1390000.0,
+    1520000.0,
+    1530000.0
+   ],
+   "evShare": [
+    0.012,
+    0.15,
+    0.42,
+    0.71,
+    0.77,
+    0.7,
+    0.99,
+    1.3,
+    2.3,
+    2.1,
+    2.3,
+    4.7,
+    7.7,
+    9.7,
+    10.0,
+    10.0
+   ],
+   "cumSales": [
+    1200.0,
+    19000.0,
+    73000.0,
+    170000.0,
+    288000.0,
+    402000.0,
+    562000.0,
+    756000.0,
+    1116000.0,
+    1441000.0,
+    1735000.0,
+    2365000.0,
+    3355000.0,
+    4745000.0,
+    6265000.0,
+    7795000.0
+   ],
+   "yoyPct": [
+    null,
+    1383.3,
+    203.4,
+    79.6,
+    21.6,
+    -3.4,
+    40.4,
+    21.2,
+    85.6,
+    -9.7,
+    -9.5,
+    114.3,
+    57.1,
+    40.4,
+    9.4,
+    0.7
+   ],
+   "totalMarket": [
+    10000000,
+    11866667,
+    12857143,
+    13661972,
+    15324675,
+    16285714,
+    16161616,
+    14923077,
+    15652174,
+    15476190,
+    12782609,
+    13404255,
+    12857143,
+    14329897,
+    15200000,
+    15300000
+   ],
+   "nonEV": [
+    9998800,
+    11848867,
+    12803143,
+    13564972,
+    15206675,
+    16171714,
+    16001616,
+    14729077,
+    15292174,
+    15151190,
+    12488609,
+    12774255,
+    11867143,
+    12939897,
+    13680000,
+    13770000
+   ]
+  },
+  "European Union (27)": {
+   "evSales": [
+    1191.0,
+    7460.0,
+    19500.0,
+    45000.0,
+    57000.0,
+    92000.0,
+    140000.0,
+    185000.0,
+    250000.0,
+    390000.0,
+    1050000.0,
+    1760000.0,
+    1980000.0,
+    2420000.0,
+    2270000.0,
+    2900000.0
+   ],
+   "evShare": [
+    0.01,
+    0.066,
+    0.19,
+    0.47,
+    0.56,
+    0.82,
+    1.1,
+    1.5,
+    1.9,
+    2.9,
+    10.0,
+    18.0,
+    21.0,
+    22.0,
+    21.0,
+    27.0
+   ],
+   "cumSales": [
+    1191.0,
+    8651.0,
+    28151.0,
+    73151.0,
+    130151.0,
+    222151.0,
+    362151.0,
+    547151.0,
+    797151.0,
+    1187151.0,
+    2237151.0,
+    3997151.0,
+    5977151.0,
+    8397151.0,
+    10667151.0,
+    13567151.0
+   ],
+   "yoyPct": [
+    null,
+    526.4,
+    161.4,
+    130.8,
+    26.7,
+    61.4,
+    52.2,
+    32.1,
+    35.1,
+    56.0,
+    169.2,
+    67.6,
+    12.5,
+    22.2,
+    -6.2,
+    27.8
+   ],
+   "totalMarket": [
+    11910000,
+    11303030,
+    10263158,
+    9574468,
+    10178571,
+    11219512,
+    12727273,
+    12333333,
+    13157895,
+    13448276,
+    10500000,
+    9777778,
+    9428571,
+    11000000,
+    10809524,
+    10740741
+   ],
+   "nonEV": [
+    11908809,
+    11295570,
+    10243658,
+    9529468,
+    10121571,
+    11127512,
+    12587273,
+    12148333,
+    12907895,
+    13058276,
+    9450000,
+    8017778,
+    7448571,
+    8580000,
+    8539524,
+    7840741
+   ]
+  }
+ },
+ "worldSales": [
+  7450.0,
+  49000.0,
+  119000.0,
+  201000.0,
+  330000.0,
+  520000.0,
+  780000.0,
+  1200000.0,
+  2050000.0,
+  2080000.0,
+  2980000.0,
+  6600000.0,
+  10200000.0,
+  13700000.0,
+  17500000.0,
+  21200000.0
+ ],
+ "germanyTarget": {
+  "fleet2025": 4341480.0,
+  "target2030": 15000000,
+  "gap": 10658520.0,
+  "requiredPerYear": 2131704,
+  "multipleOf2025": 2.48,
+  "projYears": [
+   2025,
+   2026,
+   2027,
+   2028,
+   2029,
+   2030
+  ],
+  "requiredPath": [
+   4341480.0,
+   6473184.0,
+   8604888.0,
+   10736592.0,
+   12868296.0,
+   15000000.0
+  ],
+  "flatPath": [
+   4341480.0,
+   5201480.0,
+   6061480.0,
+   6921480.0,
+   7781480.0,
+   8641480.0
+  ],
+  "flat2030": 8641480.0
+ },
+ "cross2025": [
+  {
+   "iso": "AUS",
+   "country": "Australia",
+   "evShare": 15.0,
+   "evSales": 133000.0,
+   "agg": false
+  },
+  {
+   "iso": "AUT",
+   "country": "Austria",
+   "evShare": 31.0,
+   "evSales": 90000.0,
+   "agg": false
+  },
+  {
+   "iso": "BEL",
+   "country": "Belgium",
+   "evShare": 44.0,
+   "evSales": 180000.0,
+   "agg": false
+  },
+  {
+   "iso": "BRA",
+   "country": "Brazil",
+   "evShare": 9.0,
+   "evSales": 178000.0,
+   "agg": false
+  },
+  {
+   "iso": "BGR",
+   "country": "Bulgaria",
+   "evShare": 6.0,
+   "evSales": 2970.0,
+   "agg": false
+  },
+  {
+   "iso": "KHM",
+   "country": "Cambodia",
+   "evShare": 5.0,
+   "evSales": 4210.0,
+   "agg": false
+  },
+  {
+   "iso": "CAN",
+   "country": "Canada",
+   "evShare": 11.0,
+   "evSales": 168000.0,
+   "agg": false
+  },
+  {
+   "iso": "CHL",
+   "country": "Chile",
+   "evShare": 4.0,
+   "evSales": 8700.0,
+   "agg": false
+  },
+  {
+   "iso": "CHN",
+   "country": "China",
+   "evShare": 53.0,
+   "evSales": 13300000.0,
+   "agg": false
+  },
+  {
+   "iso": "COL",
+   "country": "Colombia",
+   "evShare": 10.0,
+   "evSales": 21700.0,
+   "agg": false
+  },
+  {
+   "iso": "CRI",
+   "country": "Costa Rica",
+   "evShare": 17.0,
+   "evSales": 12190.0,
+   "agg": false
+  },
+  {
+   "iso": "HRV",
+   "country": "Croatia",
+   "evShare": 5.4,
+   "evSales": 3800.0,
+   "agg": false
+  },
+  {
+   "iso": "CYP",
+   "country": "Cyprus",
+   "evShare": 15.0,
+   "evSales": 2270.0,
+   "agg": false
+  },
+  {
+   "iso": "CZE",
+   "country": "Czechia",
+   "evShare": 10.0,
+   "evSales": 25000.0,
+   "agg": false
+  },
+  {
+   "iso": "DNK",
+   "country": "Denmark",
+   "evShare": 71.0,
+   "evSales": 134700.0,
+   "agg": false
+  },
+  {
+   "iso": "EST",
+   "country": "Estonia",
+   "evShare": 17.0,
+   "evSales": 2270.0,
+   "agg": false
+  },
+  {
+   "iso": "OWID_EUR",
+   "country": "Europe",
+   "evShare": 28.0,
+   "evSales": 4300000.0,
+   "agg": true
+  },
+  {
+   "iso": "OWID_EU27",
+   "country": "European Union (27)",
+   "evShare": 27.0,
+   "evSales": 2900000.0,
+   "agg": true
+  },
+  {
+   "iso": "FIN",
+   "country": "Finland",
+   "evShare": 57.0,
+   "evSales": 42000.0,
+   "agg": false
+  },
+  {
+   "iso": "FRA",
+   "country": "France",
+   "evShare": 26.0,
+   "evSales": 450000.0,
+   "agg": false
+  },
+  {
+   "iso": "DEU",
+   "country": "Germany",
+   "evShare": 30.0,
+   "evSales": 860000.0,
+   "agg": false
+  },
+  {
+   "iso": "GRC",
+   "country": "Greece",
+   "evShare": 14.0,
+   "evSales": 20900.0,
+   "agg": false
+  },
+  {
+   "iso": "HUN",
+   "country": "Hungary",
+   "evShare": 14.0,
+   "evSales": 18100.0,
+   "agg": false
+  },
+  {
+   "iso": "ISL",
+   "country": "Iceland",
+   "evShare": 62.0,
+   "evSales": 10200.0,
+   "agg": false
+  },
+  {
+   "iso": "IND",
+   "country": "India",
+   "evShare": 4.0,
+   "evSales": 170100.0,
+   "agg": false
+  },
+  {
+   "iso": "IDN",
+   "country": "Indonesia",
+   "evShare": 15.0,
+   "evSales": 115300.0,
+   "agg": false
+  },
+  {
+   "iso": "IRL",
+   "country": "Ireland",
+   "evShare": 34.0,
+   "evSales": 43000.0,
+   "agg": false
+  },
+  {
+   "iso": "ISR",
+   "country": "Israel",
+   "evShare": 21.0,
+   "evSales": 90000.0,
+   "agg": false
+  },
+  {
+   "iso": "ITA",
+   "country": "Italy",
+   "evShare": 13.0,
+   "evSales": 193000.0,
+   "agg": false
+  },
+  {
+   "iso": "JPN",
+   "country": "Japan",
+   "evShare": 3.0,
+   "evSales": 102000.0,
+   "agg": false
+  },
+  {
+   "iso": "JOR",
+   "country": "Jordan",
+   "evShare": 12.0,
+   "evSales": 2941.0,
+   "agg": false
+  },
+  {
+   "iso": "LAO",
+   "country": "Laos",
+   "evShare": 36.0,
+   "evSales": 6150.0,
+   "agg": false
+  },
+  {
+   "iso": "LVA",
+   "country": "Latvia",
+   "evShare": 19.0,
+   "evSales": 4300.0,
+   "agg": false
+  },
+  {
+   "iso": "LTU",
+   "country": "Lithuania",
+   "evShare": 18.0,
+   "evSales": 7600.0,
+   "agg": false
+  },
+  {
+   "iso": "LUX",
+   "country": "Luxembourg",
+   "evShare": 35.0,
+   "evSales": 16700.0,
+   "agg": false
+  },
+  {
+   "iso": "MYS",
+   "country": "Malaysia",
+   "evShare": 7.0,
+   "evSales": 54500.0,
+   "agg": false
+  },
+  {
+   "iso": "MEX",
+   "country": "Mexico",
+   "evShare": 7.0,
+   "evSales": 90000.0,
+   "agg": false
+  },
+  {
+   "iso": "NPL",
+   "country": "Nepal",
+   "evShare": 68.0,
+   "evSales": 13063.0,
+   "agg": false
+  },
+  {
+   "iso": "NLD",
+   "country": "Netherlands",
+   "evShare": 58.0,
+   "evSales": 228000.0,
+   "agg": false
+  },
+  {
+   "iso": "NZL",
+   "country": "New Zealand",
+   "evShare": 12.0,
+   "evSales": 11600.0,
+   "agg": false
+  },
+  {
+   "iso": "NOR",
+   "country": "Norway",
+   "evShare": 97.0,
+   "evSales": 172800.0,
+   "agg": false
+  },
+  {
+   "iso": "PHL",
+   "country": "Philippines",
+   "evShare": 10.0,
+   "evSales": 30000.0,
+   "agg": false
+  },
+  {
+   "iso": "POL",
+   "country": "Poland",
+   "evShare": 14.0,
+   "evSales": 84000.0,
+   "agg": false
+  },
+  {
+   "iso": "PRT",
+   "country": "Portugal",
+   "evShare": 38.0,
+   "evSales": 86000.0,
+   "agg": false
+  },
+  {
+   "iso": "",
+   "country": "Rest of World",
+   "evShare": 5.53,
+   "evSales": 378879.0,
+   "agg": true
+  },
+  {
+   "iso": "ROU",
+   "country": "Romania",
+   "evShare": 5.6,
+   "evSales": 8800.0,
+   "agg": false
+  },
+  {
+   "iso": "RUS",
+   "country": "Russia",
+   "evShare": 2.0,
+   "evSales": 31000.0,
+   "agg": false
+  },
+  {
+   "iso": "SGP",
+   "country": "Singapore",
+   "evShare": 37.0,
+   "evSales": 20580.0,
+   "agg": false
+  },
+  {
+   "iso": "SVK",
+   "country": "Slovakia",
+   "evShare": 9.1,
+   "evSales": 8500.0,
+   "agg": false
+  },
+  {
+   "iso": "SVN",
+   "country": "Slovenia",
+   "evShare": 15.0,
+   "evSales": 8300.0,
+   "agg": false
+  },
+  {
+   "iso": "ZAF",
+   "country": "South Africa",
+   "evShare": 0.88,
+   "evSales": 3800.0,
+   "agg": false
+  },
+  {
+   "iso": "KOR",
+   "country": "South Korea",
+   "evShare": 11.0,
+   "evSales": 217000.0,
+   "agg": false
+  },
+  {
+   "iso": "ESP",
+   "country": "Spain",
+   "evShare": 20.0,
+   "evSales": 230000.0,
+   "agg": false
+  },
+  {
+   "iso": "SWE",
+   "country": "Sweden",
+   "evShare": 61.0,
+   "evSales": 173000.0,
+   "agg": false
+  },
+  {
+   "iso": "CHE",
+   "country": "Switzerland",
+   "evShare": 34.0,
+   "evSales": 79000.0,
+   "agg": false
+  },
+  {
+   "iso": "THA",
+   "country": "Thailand",
+   "evShare": 23.0,
+   "evSales": 138000.0,
+   "agg": false
+  },
+  {
+   "iso": "TUR",
+   "country": "Turkey",
+   "evShare": 22.0,
+   "evSales": 237000.0,
+   "agg": false
+  },
+  {
+   "iso": "ARE",
+   "country": "United Arab Emirates",
+   "evShare": 9.0,
+   "evSales": 37000.0,
+   "agg": false
+  },
+  {
+   "iso": "GBR",
+   "country": "United Kingdom",
+   "evShare": 35.0,
+   "evSales": 700000.0,
+   "agg": false
+  },
+  {
+   "iso": "USA",
+   "country": "United States",
+   "evShare": 10.0,
+   "evSales": 1530000.0,
+   "agg": false
+  },
+  {
+   "iso": "UZB",
+   "country": "Uzbekistan",
+   "evShare": 6.0,
+   "evSales": 30000.0,
+   "agg": false
+  },
+  {
+   "iso": "VNM",
+   "country": "Vietnam",
+   "evShare": 40.0,
+   "evSales": 180077.0,
+   "agg": false
+  },
+  {
+   "iso": "OWID_WRL",
+   "country": "World",
+   "evShare": 25.0,
+   "evSales": 21200000.0,
+   "agg": true
+  }
+ ],
+ "cross2022": [
+  {
+   "iso": "AUS",
+   "country": "Australia",
+   "evShare": 5.1,
+   "gdppc": 51305
+  },
+  {
+   "iso": "AUT",
+   "country": "Austria",
+   "evShare": 22.0,
+   "gdppc": 43997
+  },
+  {
+   "iso": "BEL",
+   "country": "Belgium",
+   "evShare": 26.0,
+   "gdppc": 42062
+  },
+  {
+   "iso": "BRA",
+   "country": "Brazil",
+   "evShare": 1.2,
+   "gdppc": 15156
+  },
+  {
+   "iso": "BGR",
+   "country": "Bulgaria",
+   "evShare": 4.0,
+   "gdppc": 20274
+  },
+  {
+   "iso": "KHM",
+   "country": "Cambodia",
+   "evShare": 0.45,
+   "gdppc": 3787
+  },
+  {
+   "iso": "CAN",
+   "country": "Canada",
+   "evShare": 9.5,
+   "gdppc": 45369
+  },
+  {
+   "iso": "CHL",
+   "country": "Chile",
+   "evShare": 0.6,
+   "gdppc": 22929
+  },
+  {
+   "iso": "CHN",
+   "country": "China",
+   "evShare": 29.0,
+   "gdppc": 18921
+  },
+  {
+   "iso": "COL",
+   "country": "Colombia",
+   "evShare": 2.2,
+   "gdppc": 14355
+  },
+  {
+   "iso": "CRI",
+   "country": "Costa Rica",
+   "evShare": 7.6,
+   "gdppc": 15811
+  },
+  {
+   "iso": "HRV",
+   "country": "Croatia",
+   "evShare": 5.0,
+   "gdppc": 26180
+  },
+  {
+   "iso": "CYP",
+   "country": "Cyprus",
+   "evShare": 5.4,
+   "gdppc": 25729
+  },
+  {
+   "iso": "CZE",
+   "country": "Czechia",
+   "evShare": 3.9,
+   "gdppc": 32133
+  },
+  {
+   "iso": "DNK",
+   "country": "Denmark",
+   "evShare": 38.0,
+   "gdppc": 50726
+  },
+  {
+   "iso": "EST",
+   "country": "Estonia",
+   "evShare": 5.4,
+   "gdppc": 29627
+  },
+  {
+   "iso": "FIN",
+   "country": "Finland",
+   "evShare": 38.0,
+   "gdppc": 40607
+  },
+  {
+   "iso": "FRA",
+   "country": "France",
+   "evShare": 20.0,
+   "gdppc": 40309
+  },
+  {
+   "iso": "DEU",
+   "country": "Germany",
+   "evShare": 31.0,
+   "gdppc": 46495
+  },
+  {
+   "iso": "GRC",
+   "country": "Greece",
+   "evShare": 7.9,
+   "gdppc": 25344
+  },
+  {
+   "iso": "HUN",
+   "country": "Hungary",
+   "evShare": 8.6,
+   "gdppc": 29469
+  },
+  {
+   "iso": "ISL",
+   "country": "Iceland",
+   "evShare": 69.0,
+   "gdppc": 42116
+  },
+  {
+   "iso": "IND",
+   "country": "India",
+   "evShare": 1.4,
+   "gdppc": 7350
+  },
+  {
+   "iso": "IDN",
+   "country": "Indonesia",
+   "evShare": 1.4,
+   "gdppc": 12553
+  },
+  {
+   "iso": "IRL",
+   "country": "Ireland",
+   "evShare": 22.0,
+   "gdppc": 60350
+  },
+  {
+   "iso": "ISR",
+   "country": "Israel",
+   "evShare": 12.0,
+   "gdppc": 36990
+  },
+  {
+   "iso": "ITA",
+   "country": "Italy",
+   "evShare": 8.5,
+   "gdppc": 35828
+  },
+  {
+   "iso": "JPN",
+   "country": "Japan",
+   "evShare": 2.8,
+   "gdppc": 38197
+  },
+  {
+   "iso": "JOR",
+   "country": "Jordan",
+   "evShare": 7.2,
+   "gdppc": 8820
+  },
+  {
+   "iso": "LAO",
+   "country": "Laos",
+   "evShare": 3.2,
+   "gdppc": 7270
+  },
+  {
+   "iso": "LVA",
+   "country": "Latvia",
+   "evShare": 8.1,
+   "gdppc": 27244
+  },
+  {
+   "iso": "LTU",
+   "country": "Lithuania",
+   "evShare": 7.9,
+   "gdppc": 30109
+  },
+  {
+   "iso": "LUX",
+   "country": "Luxembourg",
+   "evShare": 24.0,
+   "gdppc": 55300
+  },
+  {
+   "iso": "MYS",
+   "country": "Malaysia",
+   "evShare": 0.49,
+   "gdppc": 25294
+  },
+  {
+   "iso": "MEX",
+   "country": "Mexico",
+   "evShare": 0.96,
+   "gdppc": 15810
+  },
+  {
+   "iso": "NPL",
+   "country": "Nepal",
+   "evShare": 29.0,
+   "gdppc": 3229
+  },
+  {
+   "iso": "NLD",
+   "country": "Netherlands",
+   "evShare": 35.0,
+   "gdppc": 49128
+  },
+  {
+   "iso": "NZL",
+   "country": "New Zealand",
+   "evShare": 24.0,
+   "gdppc": 39091
+  },
+  {
+   "iso": "NOR",
+   "country": "Norway",
+   "evShare": 89.0,
+   "gdppc": 88390
+  },
+  {
+   "iso": "PHL",
+   "country": "Philippines",
+   "evShare": 0.15,
+   "gdppc": 8905
+  },
+  {
+   "iso": "POL",
+   "country": "Poland",
+   "evShare": 5.9,
+   "gdppc": 32070
+  },
+  {
+   "iso": "PRT",
+   "country": "Portugal",
+   "evShare": 22.0,
+   "gdppc": 28387
+  },
+  {
+   "iso": "ROU",
+   "country": "Romania",
+   "evShare": 9.0,
+   "gdppc": 26334
+  },
+  {
+   "iso": "RUS",
+   "country": "Russia",
+   "evShare": 0.13,
+   "gdppc": 25632
+  },
+  {
+   "iso": "SYC",
+   "country": "Seychelles",
+   "evShare": 1.7,
+   "gdppc": 24323
+  },
+  {
+   "iso": "SGP",
+   "country": "Singapore",
+   "evShare": 15.0,
+   "gdppc": 81736
+  },
+  {
+   "iso": "SVK",
+   "country": "Slovakia",
+   "evShare": 3.7,
+   "gdppc": 27472
+  },
+  {
+   "iso": "SVN",
+   "country": "Slovenia",
+   "evShare": 6.2,
+   "gdppc": 32803
+  },
+  {
+   "iso": "ZAF",
+   "country": "South Africa",
+   "evShare": 0.17,
+   "gdppc": 11600
+  },
+  {
+   "iso": "KOR",
+   "country": "South Korea",
+   "evShare": 9.6,
+   "gdppc": 41280
+  },
+  {
+   "iso": "ESP",
+   "country": "Spain",
+   "evShare": 8.9,
+   "gdppc": 33979
+  },
+  {
+   "iso": "SWE",
+   "country": "Sweden",
+   "evShare": 54.0,
+   "gdppc": 47125
+  },
+  {
+   "iso": "CHE",
+   "country": "Switzerland",
+   "evShare": 26.0,
+   "gdppc": 63623
+  },
+  {
+   "iso": "THA",
+   "country": "Thailand",
+   "evShare": 2.3,
+   "gdppc": 15671
+  },
+  {
+   "iso": "TUR",
+   "country": "Turkey",
+   "evShare": 1.3,
+   "gdppc": 27407
+  },
+  {
+   "iso": "ARE",
+   "country": "United Arab Emirates",
+   "evShare": 5.8,
+   "gdppc": 76127
+  },
+  {
+   "iso": "GBR",
+   "country": "United Kingdom",
+   "evShare": 22.0,
+   "gdppc": 38358
+  },
+  {
+   "iso": "USA",
+   "country": "United States",
+   "evShare": 7.7,
+   "gdppc": 57075
+  },
+  {
+   "iso": "VNM",
+   "country": "Vietnam",
+   "evShare": 2.6,
+   "gdppc": 8365
+  }
+ ]
+};
+const YEARS = DATA.years;
+const CCOLORS = {"Germany":"#7c3aed","France":"#0078d4","United Kingdom":"#d97706","Netherlands":"#0891b2","Denmark":"#dc2626","Norway":"#059669","Sweden":"#65a30d","China":"#db2777","United States":"#475569","European Union (27)":"#a8a29e"};
+const METRICS = {
+  evSales:  {label:"Electric cars sold per year", unit:"cars"},
+  evShare:  {label:"EV share of new cars (%)", unit:"%"},
+  cumSales: {label:"Cumulative electric cars sold", unit:"cars"}
+};
+let primary = "Germany", focusYear = 2025, metric = "evSales";
+let trendOn = {}; DATA.countries.forEach(c=>trendOn[c]=true);
+
+Chart.defaults.font.family = "-apple-system,'Segoe UI',Roboto,sans-serif";
+Chart.defaults.color = "#6d6879";
+
+const yi = y => YEARS.indexOf(y);
+const S = c => DATA.series[c];
+const fmt = v => v>=1e6 ? (v/1e6).toFixed(2)+"m" : v>=1e3 ? Math.round(v/1e3)+"k" : ""+Math.round(v);
+const fmtFull = v => Math.round(v).toLocaleString("en-US");
+const worldCum = []; { let r=0; DATA.worldSales.forEach(v=>{ r += (v||0); worldCum.push(r); }); }
+
+/* ---------- controls ---------- */
+const cb = document.getElementById("countryBtns");
+DATA.countries.forEach(c=>{
+  const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c;
+  b.onclick=()=>{ primary=c; cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.textContent===c)); refresh(); };
+  cb.appendChild(b);
+});
+const tt = document.getElementById("trendToggles");
+DATA.countries.forEach(c=>{
+  const b=document.createElement("button"); b.className="cbtn tgl on"; b.textContent=c; b.style.borderColor=CCOLORS[c];
+  b.onclick=()=>{ trendOn[c]=!trendOn[c]; b.classList.toggle("on",trendOn[c]); drawTrend(); };
+  tt.appendChild(b);
+});
+document.getElementById("yearSlider").addEventListener("input", e=>{
+  focusYear = +e.target.value; document.getElementById("yearBig").textContent = focusYear; refresh();
+});
+document.querySelectorAll("#metricBtns .cbtn").forEach(b=>{
+  b.onclick=()=>{ metric=b.dataset.m; document.querySelectorAll("#metricBtns .cbtn").forEach(x=>x.classList.toggle("on",x===b)); drawTrend(); };
+});
+
+/* ---------- KPI cards ---------- */
+function deltaHTML(d, suffix, goodUp){
+  if(d===null || d===undefined || isNaN(d)) return `<div class="d flat">■ no 2010 base</div>`;
+  const up = d>0.05, dn = d<-0.05;
+  const cls = !up && !dn ? "flat" : ((up && goodUp) || (dn && !goodUp) ? "up" : "dn");
+  const arrow = up ? "▲" : dn ? "▼" : "■";
+  return `<div class="d ${cls}">${arrow} ${d>0?"+":""}${d.toFixed(1)}${suffix} vs 2010</div>`;
+}
+function kpiHTML(){
+  const s=S(primary), i=yi(focusYear), i0=0;
+  const sales=s.evSales[i], share=s.evShare[i], cum=s.cumSales[i], yoy=s.yoyPct[i], tot=s.totalMarket[i];
+  const wShare = (sales!==null && DATA.worldSales[i]) ? sales/DATA.worldSales[i]*100 : null;
+  const wShare0 = (s.evSales[i0]!==null && DATA.worldSales[i0]) ? s.evSales[i0]/DATA.worldSales[i0]*100 : null;
+  const cards = [];
+  cards.push(`<div class="kpi"><div><span class="v">${sales===null?"—":fmtFull(sales)}</span></div><div class="l">EV sales, ${primary}, ${focusYear}</div>${deltaHTML(sales&&s.evSales[i0] ? (sales/s.evSales[i0]-1)*100 : null, "%", true)}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${share===null?"—":share.toFixed(1)}</span> <span class="u">%</span></div><div class="l">EV share of new cars, ${primary}, ${focusYear}</div>${deltaHTML(share!==null&&s.evShare[i0]!==null ? share-s.evShare[i0] : null, " pp", true)}</div>`);
+  let cumDelta;
+  if(primary==="Germany"){ const pct = cum/DATA.germanyTarget.target2030*100; cumDelta = `<div class="d flat">■ ${pct.toFixed(1)}% of the 15m-by-2030 fleet target</div>`; }
+  else { const pct = worldCum[i] ? cum/worldCum[i]*100 : 0; cumDelta = `<div class="d flat">■ ${pct.toFixed(1)}% of world cumulative sales</div>`; }
+  cards.push(`<div class="kpi"><div><span class="v">${cum===null?"—":fmt(cum)}</span></div><div class="l">Cumulative EV sales since 2010, ${primary}</div>${cumDelta}</div>`);
+  let yoyDelta = `<div class="d flat">■ first year</div>`;
+  if(i>1 && s.yoyPct[i-1]!==null && yoy!==null){ const dpp = yoy - s.yoyPct[i-1]; yoyDelta = `<div class="d ${dpp>0?"up":dpp<0?"dn":"flat"}">${dpp>0?"▲":dpp<0?"▼":"■"} ${dpp>0?"+":""}${dpp.toFixed(1)} pp vs ${focusYear-1} growth</div>`; }
+  cards.push(`<div class="kpi"><div><span class="v">${yoy===null?"—":(yoy>0?"+":"")+yoy.toFixed(1)}</span> <span class="u">%</span></div><div class="l">Sales growth year-on-year, ${primary}, ${focusYear}</div>${yoyDelta}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${tot===null?"—":fmt(tot)}</span></div><div class="l">Implied total car market, ${primary}, ${focusYear}</div>${deltaHTML(tot&&s.totalMarket[i0] ? (tot/s.totalMarket[i0]-1)*100 : null, "%", true)}</div>`);
+  cards.push(`<div class="kpi"><div><span class="v">${wShare===null?"—":wShare.toFixed(1)}</span> <span class="u">%</span></div><div class="l">Share of world EV sales, ${primary}, ${focusYear}</div>${deltaHTML(wShare!==null&&wShare0!==null ? wShare-wShare0 : null, " pp", true)}</div>`);
+  return cards.join("");
+}
+
+/* ---------- charts ---------- */
+let trendChart, compareChart, growthChart, marketChart, targetChart, rankChart, crossChart;
+function drawTrend(){
+  const ds = DATA.countries.filter(c=>trendOn[c]).map(c=>({
+    label:c, data:S(c)[metric], borderColor:CCOLORS[c], backgroundColor:CCOLORS[c],
+    borderWidth: c===primary?3:2, pointRadius:0, pointHoverRadius:4, tension:.25, spanGaps:true
+  }));
+  document.getElementById("trendTitle").textContent = METRICS[metric].label;
+  updateStatTrend();
+  if(trendChart) trendChart.destroy();
+  trendChart = new Chart(document.getElementById("trendChart"), {type:"line",
+    data:{labels:YEARS, datasets:ds},
+    options:{responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
+      scales:{y:{grid:{color:"#eee9f7"}, ticks:{callback:v=>METRICS[metric].unit==="%"?v+"%":fmt(v)}}, x:{grid:{display:false}, ticks:{maxTicksLimit:9}}},
+      plugins:{legend:{position:"bottom"}}}});
+}
+function drawCompare(){
+  document.getElementById("compareTitle").textContent = `EV share of new cars by country, ${focusYear}`;
+  const pairs = DATA.countries.map(c=>[c, S(c).evShare[yi(focusYear)]]).filter(p=>p[1]!==null && p[1]!==undefined);
+  if(compareChart) compareChart.destroy();
+  compareChart = new Chart(document.getElementById("compareChart"), {type:"bar",
+    data:{labels:pairs.map(p=>p[0]), datasets:[{data:pairs.map(p=>p[1]), backgroundColor:pairs.map(p=>CCOLORS[p[0]]), borderRadius:6}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      scales:{y:{beginAtZero:true, title:{display:true, text:"% of new cars"}}, x:{grid:{display:false}}},
+      plugins:{legend:{display:false}},
+      onClick:(e,els)=>{ if(els.length){ const c=pairs[els[0].index][0]; primary=c;
+        cb.querySelectorAll(".cbtn").forEach(x=>x.classList.toggle("on",x.textContent===c)); refresh(); } }}});
+}
+function drawGrowth(){
+  document.getElementById("growthTitle").textContent = `Year-on-year sales growth, ${primary}`;
+  const s=S(primary);
+  if(growthChart) growthChart.destroy();
+  growthChart = new Chart(document.getElementById("growthChart"), {type:"bar",
+    data:{labels:YEARS, datasets:[{data:s.yoyPct,
+      backgroundColor:s.yoyPct.map(v=>v===null?"#ccc":v<0?"#dc2626":"#059669"), borderRadius:4}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      scales:{y:{title:{display:true, text:"% change vs previous year"}, ticks:{callback:v=>v+"%"}},
+              x:{grid:{display:false}, ticks:{maxTicksLimit:9}}},
+      plugins:{legend:{display:false}}}});
+}
+function drawMarket(){
+  document.getElementById("marketTitle").textContent = `The whole car market, ${primary} (implied)`;
+  const s=S(primary);
+  if(marketChart) marketChart.destroy();
+  marketChart = new Chart(document.getElementById("marketChart"), {type:"bar",
+    data:{labels:YEARS, datasets:[
+      {label:"Electric (BEV + PHEV)", data:s.evSales, backgroundColor:"#7c3aed", stack:"m", borderWidth:0},
+      {label:"Other cars", data:s.nonEV, backgroundColor:"#c9c2dd", stack:"m", borderWidth:0}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      scales:{x:{stacked:true, grid:{display:false}, ticks:{maxTicksLimit:9}},
+              y:{stacked:true, title:{display:true, text:"cars sold"}, ticks:{callback:v=>fmt(v)}}},
+      plugins:{legend:{position:"bottom", labels:{boxWidth:11, font:{size:10.5}}}}}});
+}
+function drawTarget(){
+  const t = DATA.germanyTarget, g = S("Germany");
+  const labels = []; for(let y=2010;y<=2030;y++) labels.push(y);
+  const bars = labels.map(y=> y<=2025 ? g.cumSales[yi(y)] : null);
+  const req = labels.map(y=> y>=2025 ? t.requiredPath[y-2025] : null);
+  const flat = labels.map(y=> y>=2025 ? t.flatPath[y-2025] : null);
+  if(targetChart) targetChart.destroy();
+  targetChart = new Chart(document.getElementById("targetChart"), {
+    data:{labels, datasets:[
+      {type:"bar", label:"Cumulative EV sales (fleet proxy)", data:bars, backgroundColor:"#7c3aed", borderRadius:3},
+      {type:"line", label:"Required pace (2,131,704 / yr)", data:req, borderColor:"#dc2626", backgroundColor:"#dc2626", borderWidth:2.5, pointRadius:0, tension:0},
+      {type:"line", label:"Flat 2025 pace (860,000 / yr)", data:flat, borderColor:"#d97706", backgroundColor:"#d97706", borderWidth:2.5, borderDash:[6,4], pointRadius:0, tension:0}]},
+    options:{responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
+      scales:{y:{title:{display:true, text:"cumulative cars"}, ticks:{callback:v=>fmt(v)}}, x:{grid:{display:false}, ticks:{maxTicksLimit:11}}},
+      plugins:{legend:{position:"bottom", labels:{boxWidth:11, font:{size:10.5}}}}}});
+}
+function drawRank(){
+  const top = DATA.cross2025.filter(d=>!d.agg).sort((a,b)=>b.evShare-a.evShare).slice(0,12);
+  if(rankChart) rankChart.destroy();
+  rankChart = new Chart(document.getElementById("rankChart"), {type:"bar",
+    data:{labels:top.map(d=>d.country), datasets:[{data:top.map(d=>d.evShare),
+      backgroundColor:top.map(d=>d.country==="Germany"?"#7c3aed":"#b7a6e8"), borderRadius:5}]},
+    options:{indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      scales:{x:{title:{display:true, text:"% of new cars electric, 2025"}}, y:{grid:{display:false}}},
+      plugins:{legend:{display:false}}}});
+}
+function drawCross(){
+  const pts = DATA.cross2022.map(d=>({x:d.gdppc, y:d.evShare, iso:d.iso, country:d.country}));
+  const deu = pts.filter(p=>p.iso==="DEU"), rest = pts.filter(p=>p.iso!=="DEU");
+  if(crossChart) crossChart.destroy();
+  crossChart = new Chart(document.getElementById("crossChart"), {type:"scatter",
+    data:{datasets:[
+      {label:"Countries (2022)", data:rest, backgroundColor:"rgba(0,120,212,.45)", pointRadius:3.5},
+      {label:"Germany", data:deu, backgroundColor:"#7c3aed", pointRadius:7, pointStyle:"rectRot"}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      scales:{x:{type:"logarithmic", title:{display:true, text:"GDP per capita (2011 intl-$, log scale)"}},
+              y:{title:{display:true, text:"EV share of new cars (%)"}}},
+      plugins:{legend:{position:"bottom"},
+        tooltip:{callbacks:{label:(c)=>`${c.raw.country}: ${c.raw.y}% EV share, $${Math.round(c.raw.x).toLocaleString("en-US")} per capita`}}}}});
+}
+/* ---------- retrofit visuals (Q15–Q19) ---------- */
+function shareColor(v){
+  if(v===null || v===undefined) return "#f0edf6";
+  const t = Math.pow(Math.min(v,100)/100, 0.75);
+  const c1=[243,239,252], c2=[124,58,237];
+  const c = c1.map((a,i)=>Math.round(a+(c2[i]-a)*t));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+const shareText = v => (v!==null && v!==undefined && v>=55) ? "#ffffff" : "#4c1d95";
+const fmtShare = v => (v===null || v===undefined) ? "—" : v>=10 ? ""+Math.round(v) : v.toFixed(1);
+
+/* Q15, slope chart (SVG): EV share 2015 vs 2025, 10 peers */
+function drawSlope(){
+  const i15 = yi(2015), i25 = yi(2025);
+  const rows = DATA.countries.map(c=>({c, a:S(c).evShare[i15], b:S(c).evShare[i25]}))
+    .filter(r=>r.a!==null && r.a!==undefined && r.b!==null && r.b!==undefined);
+  const W=640, H=372, xL=172, xR=460, yT=36, yB=350;
+  const Y = v => yB - (v/100)*(yB-yT);
+  function spread(items, key){
+    const sorted = [...items].sort((p,q)=>q[key]-p[key]);
+    const pos = sorted.map(r=>Y(r[key]));
+    for(let i=1;i<pos.length;i++) pos[i] = Math.max(pos[i], pos[i-1]+16);
+    if(pos[pos.length-1] > yB){ pos[pos.length-1] = yB; for(let i=pos.length-2;i>=0;i--) pos[i] = Math.min(pos[i], pos[i+1]-16); }
+    const out = new Map(); sorted.forEach((r,i)=>out.set(r.c, pos[i])); return out;
+  }
+  const left = spread(rows, "a"), right = spread(rows, "b");
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Slope chart: EV share of new cars, 2015 versus 2025">`;
+  s += `<text x="${xL}" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b26">2015</text>`;
+  s += `<text x="${xR}" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b26">2025</text>`;
+  [0,50,100].forEach(v=>{ s += `<line x1="${xL}" x2="${xR}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee9f7" stroke-width="1"/>`; });
+  rows.forEach(r=>{
+    const col = CCOLORS[r.c];
+    s += `<line x1="${xL}" y1="${Y(r.a)}" x2="${xR}" y2="${Y(r.b)}" stroke="${col}" stroke-width="2.2" opacity="0.85"/>`;
+    s += `<circle cx="${xL}" cy="${Y(r.a)}" r="3.4" fill="${col}"/><circle cx="${xR}" cy="${Y(r.b)}" r="3.4" fill="${col}"/>`;
+    s += `<text x="${xL-10}" y="${left.get(r.c)+4}" text-anchor="end" font-size="11.5" fill="#1e1b26">${r.c} <tspan font-weight="700">${fmtShare(r.a)}%</tspan></text>`;
+    s += `<text x="${xR+10}" y="${right.get(r.c)+4}" font-size="11.5" fill="#1e1b26"><tspan font-weight="700">${fmtShare(r.b)}%</tspan> ${r.c}</text>`;
+  });
+  s += `</svg>`;
+  document.getElementById("slopeChart").innerHTML = s;
+}
+/* Q16, heatmap: EV share by peer country × year */
+function drawHeatmap(){
+  let h = `<tr><th class="cn">Country</th>` + YEARS.map(y=>`<th>${y}</th>`).join("") + `</tr>`;
+  DATA.countries.forEach(c=>{
+    h += `<tr><th class="cn">${c}</th>`;
+    S(c).evShare.forEach((v,j)=>{
+      if(v===null || v===undefined) h += `<td class="na" title="${c}, ${YEARS[j]}: no data">—</td>`;
+      else h += `<td style="background:${shareColor(v)};color:${shareText(v)}" title="${c}, ${YEARS[j]}: ${v}%">${fmtShare(v)}</td>`;
+    });
+    h += `</tr>`;
+  });
+  document.getElementById("heatmap").innerHTML = h;
+}
+/* Q17, waffle: Germany 2025, cars per 100 */
+function drawWaffle(){
+  const n = Math.round(S("Germany").evShare[yi(2025)]);
+  let h = "";
+  for(let i=0;i<100;i++) h += `<div class="wcell${i<n?" on":""}"></div>`;
+  document.getElementById("waffle").innerHTML = h;
+  document.getElementById("waffleLegend").innerHTML =
+    `<span><b>${n}</b> electric (BEV + PHEV)</span><span><b>${100-n}</b> other cars</span>`;
+}
+/* Q18, step line: actual cumulative fleet vs required path to 15m */
+let stepChart;
+function drawStep(){
+  const g = S("Germany"), t = DATA.germanyTarget;
+  const labels = []; for(let y=2010;y<=2030;y++) labels.push(y);
+  const actual = labels.map(y=> y<=2025 ? g.cumSales[yi(y)] : null);
+  const req = labels.map(y=> y>=2025 ? t.requiredPath[y-2025] : null);
+  stepChart = new Chart(document.getElementById("stepChart"), {type:"line",
+    data:{labels, datasets:[
+      {label:"Actual fleet (cumulative sales)", data:actual, borderColor:"#7c3aed", backgroundColor:"#7c3aed", stepped:"before", borderWidth:2.5, pointRadius:0, pointHoverRadius:4},
+      {label:"Required path (2,131,704 / yr)", data:req, borderColor:"#dc2626", backgroundColor:"#dc2626", stepped:"before", borderWidth:2.5, pointRadius:0, pointHoverRadius:4}]},
+    options:{responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
+      scales:{y:{title:{display:true, text:"cumulative cars"}, ticks:{callback:v=>fmt(v)}}, x:{grid:{display:false}, ticks:{maxTicksLimit:11}}},
+      plugins:{legend:{position:"bottom", labels:{boxWidth:11, font:{size:10.5}}}}}});
+}
+/* Q19, tile-grid map: EV share 2025, European countries */
+const EURO_TILES = {ISL:[1,0],NOR:[4,1],SWE:[5,1],FIN:[7,1],GBR:[2,2],DNK:[4,2],EST:[7,2],IRL:[1,3],NLD:[3,3],DEU:[4,3],POL:[6,3],LVA:[7,3],BEL:[3,4],CZE:[5,4],LTU:[7,4],FRA:[2,5],LUX:[3,5],CHE:[4,5],AUT:[5,5],SVK:[6,5],PRT:[0,6],ESP:[1,6],ITA:[4,6],SVN:[5,6],HUN:[6,6],ROU:[7,6],HRV:[5,7],BGR:[7,7],TUR:[9,7],GRC:[6,8],CYP:[9,8]};
+function drawTilemap(){
+  const byIso = {}; DATA.cross2025.forEach(d=>{ if(!d.agg) byIso[d.iso] = d; });
+  let h = "";
+  Object.keys(EURO_TILES).forEach(iso=>{
+    const d = byIso[iso]; if(!d) return;
+    const pos = EURO_TILES[iso];
+    h += `<div class="tile${iso==="DEU"?" deu":""}" style="grid-column:${pos[0]+1};grid-row:${pos[1]+1};background:${shareColor(d.evShare)};color:${shareText(d.evShare)}" title="${d.country}: ${d.evShare}% of new cars electric, 2025">${iso}<small>${fmtShare(d.evShare)}%</small></div>`;
+  });
+  document.getElementById("tilemap").innerHTML = h;
+}
+/* ---------- statistics lines (live, computed from the embedded series) ---------- */
+function olsFit(xs, ys){
+  const pts = xs.map((x,i)=>[x, ys[i]]).filter(p=>p[1]!==null && p[1]!==undefined && !isNaN(p[1]));
+  if(pts.length < 2) return null;
+  const n = pts.length, mx = pts.reduce((a,p)=>a+p[0],0)/n, my = pts.reduce((a,p)=>a+p[1],0)/n;
+  let sxy=0, sxx=0, sst=0;
+  pts.forEach(p=>{ sxy += (p[0]-mx)*(p[1]-my); sxx += (p[0]-mx)*(p[0]-mx); sst += (p[1]-my)*(p[1]-my); });
+  const slope = sxy/sxx, inter = my - slope*mx;
+  let sse=0; pts.forEach(p=>{ const r = p[1]-(slope*p[0]+inter); sse += r*r; });
+  return {slope, r2: sst ? 1-sse/sst : 0, n};
+}
+const sgn = (v, dp=1) => (v<0 ? "\u2212" : "+") + Math.abs(v).toFixed(dp);
+const sgnCars = v => (v<0 ? "\u2212" : "+") + Math.round(Math.abs(v)).toLocaleString("en-US");
+const fmtPct = v => (v===null || v===undefined) ? "\u2014" : v>=1 ? v.toFixed(1) : v>=0.01 ? v.toFixed(2) : v.toFixed(3);
+function firstWith(arr){ for(let i=0;i<arr.length;i++) if(arr[i]!==null && arr[i]!==undefined) return i; return -1; }
+function lastWith(arr){ for(let i=arr.length-1;i>=0;i--) if(arr[i]!==null && arr[i]!==undefined) return i; return -1; }
+function updateStatTrend(){
+  const el = document.getElementById("statTrend");
+  const s = S(primary), fit = olsFit(YEARS, s[metric]);
+  if(!fit){ el.innerHTML = `<b>Stat:</b> Not enough points to fit a trend for ${primary}.`; return; }
+  const i0 = firstWith(s[metric]), i1 = lastWith(s[metric]);
+  let slopeTxt, spanTxt;
+  if(metric === "evShare"){
+    slopeTxt = `${sgn(fit.slope)} pp/yr`;
+    spanTxt = `share ${fmtPct(s[metric][i0])}% (${YEARS[i0]}) to ${fmtPct(s[metric][i1])}% (${YEARS[i1]}), ${sgn(s[metric][i1]-s[metric][i0])} pp`;
+  } else if(metric === "evSales"){
+    slopeTxt = `${sgnCars(fit.slope)} cars/yr`;
+    const mult = s[metric][i1]/s[metric][i0];
+    spanTxt = `${fmtFull(s[metric][i0])} cars (${YEARS[i0]}) to ${fmtFull(s[metric][i1])} (${YEARS[i1]}), a ${mult>=100 ? Math.round(mult).toLocaleString("en-US") : mult.toFixed(1)}\u00d7 increase`;
+  } else {
+    slopeTxt = `${sgnCars(fit.slope)} cars/yr`;
+    spanTxt = `cumulative sales ${fmtFull(s[metric][i0])} (${YEARS[i0]}) to ${fmtFull(s[metric][i1])} (${YEARS[i1]})`;
+  }
+  el.innerHTML = `<b>Stat:</b> Trend (OLS, ${YEARS[i0]} to ${YEARS[i1]}) for ${primary}: ${slopeTxt}, R\u00b2 = ${fit.r2.toFixed(2)}. ${spanTxt}.`;
+}
+function updateStatCompare(){
+  const el = document.getElementById("statCompare");
+  const j = yi(focusYear);
+  const pairs = DATA.countries.map(c=>[c, S(c).evShare[j]]).filter(p=>p[1]!==null && p[1]!==undefined).sort((a,b)=>b[1]-a[1]);
+  const mine = S(primary).evShare[j];
+  if(mine===null || mine===undefined){
+    const k = firstWith(S(primary).evShare);
+    el.innerHTML = `<b>Stat:</b> ${primary} has no EV-share data for ${focusYear}, it enters the panel in ${YEARS[k]}.`;
+    return;
+  }
+  const rank = pairs.findIndex(p=>p[0]===primary)+1;
+  if(rank === 1){
+    const second = pairs[1];
+    el.innerHTML = `<b>Stat:</b> ${primary} leads the ${pairs.length}-country panel in ${focusYear} at ${fmtPct(mine)}%, ${(mine-second[1]).toFixed(1)} pp ahead of ${second[0]} (${fmtPct(second[1])}%).`;
+  } else {
+    const leader = pairs[0];
+    el.innerHTML = `<b>Stat:</b> ${primary} ranks #${rank} of ${pairs.length} panel countries in ${focusYear} (${fmtPct(mine)}%), ${(leader[1]-mine).toFixed(1)} pp behind ${leader[0]} (${fmtPct(leader[1])}%).`;
+  }
+}
+function yoyPairs(c){
+  return YEARS.map((y,i)=>[y, S(c).yoyPct[i]]).filter(p=>p[1]!==null && p[1]!==undefined);
+}
+function updateStatGrowth(){
+  const el = document.getElementById("statGrowth");
+  const yoy = yoyPairs(primary);
+  if(!yoy.length){ el.innerHTML = `<b>Stat:</b> No year-on-year growth data for ${primary}.`; return; }
+  const best = yoy.reduce((a,b)=>b[1]>a[1]?b:a);
+  const worst = yoy.reduce((a,b)=>b[1]<a[1]?b:a);
+  const neg = yoy.filter(p=>p[1]<0);
+  let txt = `<b>Stat:</b> Strongest year: ${best[0]} (${sgn(best[1])}%); weakest: ${worst[0]} (${sgn(worst[1])}%). `;
+  txt += neg.length ? `${neg.length} of ${yoy.length} years negative (${neg.map(p=>p[0]).join(", ")}).`
+                    : `No year of decline, sales rose every year.`;
+  el.innerHTML = txt;
+}
+function updateStatMarket(){
+  const el = document.getElementById("statMarket");
+  const s = S(primary);
+  const i0 = firstWith(s.totalMarket), i1 = lastWith(s.totalMarket);
+  const j0 = firstWith(s.evShare), j1 = lastWith(s.evShare);
+  const mChg = 100*(s.totalMarket[i1]/s.totalMarket[i0]-1);
+  const sChg = s.evShare[j1]-s.evShare[j0];
+  const mWord = Math.abs(mChg)<1 ? "barely moved" : mChg>0 ? "grew" : "shrank";
+  el.innerHTML = `<b>Stat:</b> Total market ${fmtFull(s.totalMarket[i0])} (${YEARS[i0]}) to ${fmtFull(s.totalMarket[i1])} (${YEARS[i1]}), ${sgn(mChg)}%; EV share ${fmtPct(s.evShare[j0])}% to ${fmtPct(s.evShare[j1])}% (${sgn(sChg)} pp). The market ${mWord} while EVs took ${Math.abs(sChg).toFixed(1)} pp of it.`;
+}
+function updateCaptions(){
+  const s = S(primary);
+  const yoy = yoyPairs(primary);
+  if(yoy.length){
+    const best = yoy.reduce((a,b)=>b[1]>a[1]?b:a);
+    const worst = yoy.reduce((a,b)=>b[1]<a[1]?b:a);
+    const latest = yoy[yoy.length-1];
+    document.getElementById("growthCaption").innerHTML =
+      `Year-on-year change in ${primary}'s EV sales. Strongest year: ${best[0]} (${sgn(best[1])}%); weakest: ${worst[0]} (${sgn(worst[1])}%); latest: ${latest[0]} (${sgn(latest[1])}%).`;
+  }
+  const i0 = firstWith(s.totalMarket), i1 = lastWith(s.totalMarket);
+  const mChg = 100*(s.totalMarket[i1]/s.totalMarket[i0]-1);
+  const e0 = firstWith(s.evSales), e1 = lastWith(s.evSales);
+  let tail = "";
+  const i22 = yi(2022), i24 = yi(2024);
+  if(s.totalMarket[i22]!==null && s.totalMarket[i22]!==undefined && s.totalMarket[i24]!==null && s.totalMarket[i24]!==undefined
+     && s.evSales[i22]!==null && s.evSales[i22]!==undefined && s.evSales[i24]!==null && s.evSales[i24]!==undefined){
+    const mc = 100*(s.totalMarket[i24]/s.totalMarket[i22]-1);
+    const ec = 100*(s.evSales[i24]/s.evSales[i22]-1);
+    tail = ` In 2022 to 2024 the total market ${mc>=0?"grew":"fell"} ${sgn(mc)}% while EV sales ${ec>=0?"rose":"fell"} ${sgn(ec)}%.`;
+    if(primary === "Germany") tail += " The dip was a share collapse, not a shrinking market.";
+  }
+  document.getElementById("marketCaption").innerHTML =
+    `Total market implied by sales \u00f7 share. ${primary}: ${fmtFull(s.totalMarket[i0])} cars (${YEARS[i0]}) to ${fmtFull(s.totalMarket[i1])} (${YEARS[i1]}), ${sgn(mChg)}%; EV sales ${fmtFull(s.evSales[e0])} to ${fmtFull(s.evSales[e1])}.${tail}`;
+}
+function refresh(){
+  document.getElementById("kpis").innerHTML = kpiHTML();
+  drawTrend(); drawCompare(); drawGrowth(); drawMarket();
+  updateStatCompare(); updateStatGrowth(); updateStatMarket(); updateCaptions();
+}
+refresh();
+drawTarget(); drawRank(); drawCross();
+drawSlope(); drawHeatmap(); drawWaffle(); drawStep(); drawTilemap();
+</script>
+</body>
+</html>
