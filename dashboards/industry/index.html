@@ -262,7 +262,7 @@ function ctry(n){ return window.translateCountry ? window.translateCountry(n) : 
 function T(s){ return window.translateText ? window.translateText(s) : s; }
 function isDE(){ return window.siteLang ? window.siteLang() === "de" : false; }
 
-/* ---------- controls ---------- */
+/* controls */
 const cb = document.getElementById("countryBtns");
 DATA.countries.forEach(c=>{
   const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c; b.dataset.en=c;
@@ -282,7 +282,7 @@ document.querySelectorAll("#metricBtns .cbtn").forEach(b=>{
   b.onclick=()=>{ metric=b.dataset.m; document.querySelectorAll("#metricBtns .cbtn").forEach(x=>x.classList.toggle("on",x===b)); drawTrend(); drawStats(); };
 });
 
-/* ---------- KPI cards ---------- */
+/* KPI cards */
 function kpiHTML(){
   const s=S(primary), i=yi(focusYear);
   function card(key, valFmt, unit, label, goodUp, pct){
@@ -307,7 +307,7 @@ function kpiHTML(){
   ].join("");
 }
 
-/* ---------- charts ---------- */
+/* charts */
 let trendChart, compareChart, empChart, ojChart, prodChart, htChart, crossChart;
 function drawTrend(){
   const ds = DATA.countries.filter(c=>trendOn[c]).map(c=>({
@@ -395,7 +395,7 @@ function drawCross(){
       plugins:{legend:{position:"bottom"},
         tooltip:{callbacks:{label:(c)=> isDE() ? `${ctry(c.raw.country)}: ${c.raw.y}% des BIP, $${Math.round(c.raw.x).toLocaleString("en-US")} pro Kopf` : `${c.raw.country}: ${c.raw.y}% of GDP, $${Math.round(c.raw.x).toLocaleString("en-US")} per capita`}}}}});
 }
-/* ---------- retrofit visuals (Q15–Q19) ---------- */
+/* retrofit visuals (Q15–Q19) */
 function lastIdx(arr){ let i=arr.length-1; while(i>0 && (arr[i]===null||arr[i]===undefined)) i--; return i; }
 function shareColor(v, lo){ /* lo..32 -> #f3efff .. #7c3aed */
   const t=Math.max(0, Math.min(1, (v-lo)/(32-lo)));
@@ -488,7 +488,7 @@ function drawTiles(){
   }).join("");
 }
 
-/* ---------- panel statistics (computed live from the data) ---------- */
+/* panel statistics (computed live from the data) */
 function pairs(arr){ const out=[]; arr.forEach((v,i)=>{ if(v!==null&&v!==undefined) out.push([YEARS[i],v]); }); return out; }
 function ols(ps){
   if(ps.length<2) return null;

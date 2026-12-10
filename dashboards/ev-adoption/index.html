@@ -2241,7 +2241,7 @@ function ctry(n){ return window.translateCountry ? window.translateCountry(n) : 
 function T(s){ return window.translateText ? window.translateText(s) : s; }
 function isDE(){ return window.siteLang ? window.siteLang() === "de" : false; }
 
-/* ---------- controls ---------- */
+/* controls */
 const cb = document.getElementById("countryBtns");
 DATA.countries.forEach(c=>{
   const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c; b.dataset.en=c;
@@ -2261,7 +2261,7 @@ document.querySelectorAll("#metricBtns .cbtn").forEach(b=>{
   b.onclick=()=>{ metric=b.dataset.m; document.querySelectorAll("#metricBtns .cbtn").forEach(x=>x.classList.toggle("on",x===b)); drawTrend(); };
 });
 
-/* ---------- KPI cards ---------- */
+/* KPI cards */
 function deltaHTML(d, suffix, goodUp){
   if(d===null || d===undefined || isNaN(d)) return `<div class="d flat">■ no 2010 base</div>`;
   const up = d>0.05, dn = d<-0.05;
@@ -2289,7 +2289,7 @@ function kpiHTML(){
   return cards.join("");
 }
 
-/* ---------- charts ---------- */
+/* charts */
 let trendChart, compareChart, growthChart, marketChart, targetChart, rankChart, crossChart;
 function drawTrend(){
   const ds = DATA.countries.filter(c=>trendOn[c]).map(c=>({
@@ -2381,7 +2381,7 @@ function drawCross(){
       plugins:{legend:{position:"bottom"},
         tooltip:{callbacks:{label:(c)=> isDE() ? `${ctry(c.raw.country)}: ${c.raw.y}% E-Auto-Anteil, $${Math.round(c.raw.x).toLocaleString("en-US")} pro Kopf` : `${c.raw.country}: ${c.raw.y}% EV share, $${Math.round(c.raw.x).toLocaleString("en-US")} per capita`}}}}});
 }
-/* ---------- retrofit visuals (Q15–Q19) ---------- */
+/* retrofit visuals (Q15–Q19) */
 function shareColor(v){
   if(v===null || v===undefined) return "#f0edf6";
   const t = Math.pow(Math.min(v,100)/100, 0.75);

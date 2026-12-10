@@ -314,7 +314,7 @@ const fmtFull = v => "R$ " + Math.round(v).toLocaleString("en-US");
 const fmtN = v => Math.round(v).toLocaleString("en-US");
 const monthIdxForYear = y => y==="ALL" ? MONTHS.map((_,i)=>i) : MONTHS.map((m,i)=>m.startsWith(y)?i:-1).filter(i=>i>=0);
 
-/* ---------- controls ---------- */
+/* controls */
 /* The i18n text-node walker skips SELECT elements, so option labels are
    rebuilt here (and on every language change) instead of relying on DICT.
    State names are proper nouns and stay as-is; only the "All" options and
@@ -342,7 +342,7 @@ document.querySelectorAll("#whenBtns .cbtn").forEach(b=>{
   b.onclick = ()=>{ whenMode = b.dataset.w; document.querySelectorAll("#whenBtns .cbtn").forEach(x=>x.classList.toggle("on",x===b)); drawWhen(); };
 });
 
-/* ---------- KPI cards ---------- */
+/* KPI cards */
 function prevCell(){
   if(selYear==="2017") return cell("2016", selState, selCat);
   if(selYear==="2018") return cell("2017", selState, selCat);
@@ -384,7 +384,7 @@ function kpiHTML(){
   return cards.join("");
 }
 
-/* ---------- charts ---------- */
+/* charts */
 let trendChart, stateChart, catChart, seasonChart, delivChart, payChart, whenChart, cumChart;
 const METRIC_LABEL = {rev:"Item revenue per month", orders:"Delivered orders per month", aov:"Average order value per month"};
 function drawTrend(){
@@ -487,7 +487,7 @@ function drawCum(){
       scales:{y:{ticks:{callback:v=>fmtR(v)}}, x:{grid:{display:false}, ticks:{maxTicksLimit:10}}},
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:(t)=>fmtFull(t.parsed.y)+(isDE()?" kumuliert":" cumulative")}}}}});
 }
-/* ---------- retrofit visuals (Q15-Q20) ---------- */
+/* retrofit visuals (Q15-Q20) */
 const ZMATRIX = () => Array.from({length:7},()=>Array(24).fill(0));
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const mixc = (a,b,t)=>{ const A=[1,3,5].map(i=>parseInt(a.substr(i,2),16)), B=[1,3,5].map(i=>parseInt(b.substr(i,2),16));
@@ -657,7 +657,7 @@ function drawRfm(){
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:(t)=>t.parsed.x.toFixed(1)+(isDE()?"% des Artikelumsatzes":"% of item revenue")}}}}});
 }
 
-/* ---------- live statistics lines (upgrade pass) ---------- */
+/* live statistics lines (upgrade pass) */
 function ols(xs, ys){
   const n = xs.length; if(n < 2) return null;
   const mx = xs.reduce((a,b)=>a+b,0)/n, my = ys.reduce((a,b)=>a+b,0)/n;

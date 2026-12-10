@@ -287,7 +287,7 @@ const charts = {};
 function mkChart(id, cfg){ if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); }
 const RED = '#b91c1c', AMBER = '#d97706', SLATE = '#475569', GRID = '#eee5dd';
 
-/* ---------- controls ---------- */
+/* controls */
 function btnRow(elId, items, cur, cb){
   const el = document.getElementById(elId); el.innerHTML = '';
   items.forEach(([v, l]) => {
@@ -313,7 +313,7 @@ function drawControls(){
 document.querySelectorAll('[data-metric]').forEach(b => b.onclick = () => { state.metric = b.dataset.metric; drawControls(); renderTrend(); });
 document.querySelectorAll('[data-mapmetric]').forEach(b => b.onclick = () => { state.mapMetric = b.dataset.mapmetric; drawControls(); drawMap(); });
 
-/* ---------- KPIs ---------- */
+/* KPIs */
 function renderKpis(){
   const c = cell(); if (!c) return;
   let delta = null;
@@ -322,7 +322,7 @@ function renderKpis(){
     if (prev) delta = prev;
   }
   const dHtml = (cur, prv, invert) => {
-    if (!prv) return '<div class="d flat">—</div>';
+    if (!prv) return '<div class="d flat">-</div>';
     const p = (cur - prv) / prv * 100, up = p > 0.05, dn = p < -0.05;
     const cls = !up && !dn ? 'flat' : ((up !== !!invert) ? 'dn' : 'up');
     return `<div class="d ${cls}">${p > 0 ? '+' : ''}${p.toFixed(1)}% vs ${+state.year - 1}</div>`;
@@ -339,7 +339,7 @@ function renderKpis(){
     `<div class="kpi"><div class="v">${v}<span class="u"> ${u}</span></div><div class="l">${l}</div>${d}</div>`).join('');
 }
 
-/* ---------- trend ---------- */
+/* trend */
 function renderTrend(){
   const labels = YEARS.map(String);
   const vals = YEARS.map(y => { const c = DATA.cells[y + '|' + state.sev + '|' + state.ru]; return c ? c[state.metric] : null; });
@@ -350,7 +350,7 @@ function renderTrend(){
       scales: { y: { beginAtZero: true, grid: { color: GRID } }, x: { grid: { display: false } } } } });
 }
 
-/* ---------- funnel & waffle ---------- */
+/* funnel & waffle */
 function renderFunnel(){
   const c = cell(); if (!c) return;
   const stages = [
@@ -378,7 +378,7 @@ function renderWaffle(){
   document.getElementById('waffle').innerHTML = html;
 }
 
-/* ---------- heatmap ---------- */
+/* heatmap */
 function renderHeat(){
   const c = cell(); if (!c) return;
   const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -394,7 +394,7 @@ function renderHeat(){
   document.getElementById('heat').innerHTML = html;
 }
 
-/* ---------- simple charts ---------- */
+/* simple charts */
 function renderSimple(){
   const c = cell(); if (!c) return;
   mkChart('hourChart', { type: 'line',
@@ -427,7 +427,7 @@ function renderSimple(){
       scales: { y: { beginAtZero: true, grid: { color: GRID } }, x: { grid: { display: false } } } } });
 }
 
-/* ---------- treemap (squarify) ---------- */
+/* treemap (squarify) */
 function squarify(items, x, y, w, h){
   const total = items.reduce((s, i) => s + i.v, 0); if (!total) return [];
   const out = []; let cx = x, cy = y, cw = w, ch = h, rest = items.slice();
@@ -474,7 +474,7 @@ function renderTreemap(){
   });
 }
 
-/* ---------- slope chart ---------- */
+/* slope chart */
 // spread label positions so no two labels on the same side sit closer
 // than minGap px (small Länder cluster within a few px on the true scale)
 function spread(ys, minGap, lo, hi){
@@ -520,7 +520,7 @@ function renderSlope(){
   ctx.fillText('2019', x1, H - 1); ctx.fillText('2024', x2, H - 1);
 }
 
-/* ---------- COVID chart ---------- */
+/* COVID chart */
 function renderCovid(){
   mkChart('covidChart', { type: 'line',
     data: { labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -532,7 +532,7 @@ function renderCovid(){
       scales: { y: { beginAtZero: true, grid: { color: GRID } }, x: { grid: { display: false } } } } });
 }
 
-/* ---------- choropleth map ---------- */
+/* choropleth map */
 const mapByAgs = {}; DATA.kreisMap.forEach(r => mapByAgs[r[0]] = r);
 function drawMap(){
   const cv = document.getElementById('mapCanvas'), dpr = window.devicePixelRatio || 1;
@@ -586,7 +586,7 @@ mapCv.addEventListener('mousemove', e => {
 });
 mapCv.addEventListener('mouseleave', () => document.getElementById('mapTip').style.opacity = 0);
 
-/* ---------- tables ---------- */
+/* tables */
 function fillTable(id, rows, rateFirst){
   const el = document.getElementById(id);
   // topRate rows: [ags, name, rate, accidents] · topCount rows: [ags, name, accidents, rate]
@@ -597,7 +597,7 @@ function fillTable(id, rows, rateFirst){
       : `<tr><td>${r[1]}</td><td class="num">${fmt(r[2])}</td><td class="num">${r[3]}</td></tr>`).join('');
 }
 
-/* ---------- render all ---------- */
+/* render all */
 function render(){ renderKpis(); renderTrend(); renderFunnel(); renderHeat(); renderSimple(); renderTreemap(); renderWaffle(); }
 drawControls(); render(); renderSlope(); renderCovid(); drawMap();
 fillTable('topRateTbl', DATA.topRate, true);

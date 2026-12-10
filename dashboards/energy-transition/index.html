@@ -237,7 +237,7 @@ function ctry(n){ return window.translateCountry ? window.translateCountry(n) : 
 function T(s){ return window.translateText ? window.translateText(s) : s; }
 function isDE(){ return window.siteLang ? window.siteLang() === "de" : false; }
 
-/* ---------- controls ---------- */
+/* controls */
 const cb = document.getElementById("countryBtns");
 DATA.countries.forEach(c=>{
   const b=document.createElement("button"); b.className="cbtn"+(c===primary?" on":""); b.textContent=c; b.dataset.en=c;
@@ -257,7 +257,7 @@ document.querySelectorAll("#metricBtns .cbtn").forEach(b=>{
   b.onclick=()=>{ metric=b.dataset.m; document.querySelectorAll("#metricBtns .cbtn").forEach(x=>x.classList.toggle("on",x===b)); drawTrend(); drawStats(); };
 });
 
-/* ---------- KPI cards ---------- */
+/* KPI cards */
 function kpiHTML(){
   const s=S(primary), i=yi(focusYear), i0=yi(2000);
   const ws = s.shares.Wind[i]+s.shares.Solar[i], ws0 = s.shares.Wind[i0]+s.shares.Solar[i0];
@@ -278,7 +278,7 @@ function kpiHTML(){
   }).join("");
 }
 
-/* ---------- charts ---------- */
+/* charts */
 let trendChart, compareChart, mixChart, srcChart, ciChart, wfChart;
 function drawTrend(){
   const ds = DATA.countries.filter(c=>trendOn[c]).map(c=>({
@@ -342,7 +342,7 @@ function refresh(){
   drawTrend(); drawCompare(); drawMix(); drawSrc(); drawCI(); drawStats();
 }
 
-/* ---------- panel statistics (computed live from the data) ---------- */
+/* panel statistics (computed live from the data) */
 function ols(xs, ys){
   const n=xs.length, mx=xs.reduce((a,b)=>a+b,0)/n, my=ys.reduce((a,b)=>a+b,0)/n;
   let sxx=0, sxy=0, syy=0;
@@ -410,7 +410,7 @@ function drawStats(){
 }
 refresh();
 
-/* ---------- retrofit visuals (fixed exhibits, DATA.retrofit) ---------- */
+/* retrofit visuals (fixed exhibits, DATA.retrofit) */
 const R = DATA.retrofit;
 const WCOLORS = {Wind:"#059669", Solar:"#eab308", Bioenergy:"#84cc16", Hydro:"#0284c7",
                  Coal:"#57534e", Gas:"#d97706", "Oil & other":"#a8a29e", Nuclear:"#9333ea"};
