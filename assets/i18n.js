@@ -102,7 +102,7 @@
  "3,095 rows": "3,095 Zeilen",
  "31+ d": "31+ T",
  "315,977 fact rows": "315,977 Fakt-Zeilen",
- "315,977 rows": "315,977 Zeilen",
+ "3,919,015 rows": "3,919,015 Zeilen",
  "318 rows · × indicator": "318 Zeilen · × Indikator",
  "32,951 rows · 74 categories": "32,951 Zeilen · 74 Kategorien",
  "34 rows · 1991–2024": "34 Zeilen · 1991–2024",
